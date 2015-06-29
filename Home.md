@@ -1,6 +1,6 @@
 ##Docs
 
-[Base usage](https://github.com/bang590/JSPatch/wiki/Base-usage)
+[Base usage](https://github.com/bang590/JSPatch/wiki/Base-usage) 
 [Usage of defineClass](https://github.com/bang590/JSPatch/wiki/Usage-of-defineClass)
 
 ##Articles
