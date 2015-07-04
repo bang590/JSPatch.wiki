@@ -22,9 +22,9 @@ All extensions should extend `JPExtension`:
 ```
 ##Add support for struct
 
-Struct is represent as hash object in JS, which is `NSDictionary` in OC. So we should convert `struct` to `NSDictionary` when passing from OC to JS, and covert `NSDictionary` to `struct` when passing from JS to OC.  
+Struct is represented as hash object in JS, which is `NSDictionary` in OC. So we should convert `struct` to `NSDictionary` when passing from OC to JS, and covert `NSDictionary` to `struct` when passing from JS to OC.  
 
-Implement the three struct relate methods in `JPExtensionProtocol` to add support for the custom struct type, for example:
+Implement the 3 methods related with struct in `JPExtensionProtocol` to add support for the custom struct type, for example:
 
 ```objc
 @interface JPCGTransform : JPExtension
@@ -83,14 +83,12 @@ NSLog(@"%s", @encode(CGAffineTransform))    //{CGAffineTransform=dddddd}
 NSLog(@"%s", @encode(CustomStruct));    //{CustomStruct=i*}
 ```
 
-You can add multiple struct type support in an extension by distinguish `typeEncoding`.
-
 
 ##Add JS methods
 
 The `-main:` method in `JPExtension` will be executed when the extension added to `JPEngine`, so we can add JS methods in `-main:`. 
 
-The 4 `formatXXX` methods are use for tranlate types through OC and JS, use `-formatPointerJSToOC:` / `-formatJSToOC:` to convert params from JS to OC, use `-formatPointerOCToJS:` / `-formatOCToJS:` to convert return value from OC to JS. Example:
+The 4 `formatXXX` methods are used for tranlate types through OC and JS, use `-formatPointerJSToOC:` / `-formatJSToOC:` to convert params from JS to OC, use `-formatPointerOCToJS:` / `-formatOCToJS:` to convert return value from OC to JS. Example:
 
 
 ```objc
