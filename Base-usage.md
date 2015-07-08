@@ -40,6 +40,17 @@ var superView = UIView.alloc().init()
 superView.addSubview(view)
 ```
 
+Use `_` to seperate multi-params:
+```js
+var indexPath = require('NSIndexPath').indexPathForRow_inSection(0, 1);
+```
+
+Use `__` to represent `_` in the original Obj-C method name:
+```js
+// Obj-C: [JPObject _privateMethod];
+JPObject.__privateMethod()
+```
+
 Getting/Setting properties:
 ```js
 view.setBackgroundColor(redColor);
@@ -60,16 +71,6 @@ obj.setValue_forKey('JSPatch', '_testStr')
 var val = obj.valueForKey('_testStr')
 ```
 
-Use `_` to seperate multi-params:
-```js
-var indexPath = require('NSIndexPath').indexPathForRow_inSection(0, 1);
-```
-
-Use `__` to represent `_` in the original Obj-C method name:
-```js
-// Obj-C: [JPObject _privateMethod];
-JPObject.__privateMethod()
-```
 
 ##3. Special types
 
