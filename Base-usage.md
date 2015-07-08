@@ -46,6 +46,20 @@ view.setBackgroundColor(redColor);
 var bgColor = view.backgroundColor();
 ```
 
+Getting/Setting private variables:
+```objc
+//Obj-C
+@interface JPObject : NSObject {
+    NSString* _testStr;
+}
+```
+```js
+//JS
+var obj = require('JPObject').alloc().init()
+obj.setValue_forKey('JSPatch', '_testStr')
+var val = obj.valueForKey('_testStr')
+```
+
 Use `_` to seperate multi-params:
 ```js
 var indexPath = require('NSIndexPath').indexPathForRow_inSection(0, 1);
