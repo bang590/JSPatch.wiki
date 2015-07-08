@@ -241,23 +241,3 @@ dispatch_async_global_queue(function(){
   // do something
 })
 ```
-
-##7. Others
-
-use `free()` to release pointer:
-
-```objc
-// Obj-C
-@implementation JPObject
-+ (void *)genBytes
-{
-    void * bytes = malloc(sizeof(int));
-    return bytes;
-}
-@end
-```
-```js
-// JS
-var bytes = require('JPObject').genBytes()
-free(bytes)
-```
