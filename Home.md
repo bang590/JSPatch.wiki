@@ -7,7 +7,7 @@
 ##Articles
 
 [JSPatch实现原理详解](http://blog.cnbang.net/tech/2808/)
-
+[JSPatch实现原理详解<二>](http://blog.cnbang.net/tech/2855/)
 ##Contacts
 
 Email: bang590@gmail.com  
