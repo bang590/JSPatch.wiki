@@ -8,6 +8,7 @@
 
 [JSPatch实现原理详解](http://blog.cnbang.net/tech/2808/)   
 [JSPatch实现原理详解<二>](http://blog.cnbang.net/tech/2855/)
+[JSPatch总结(from Albert)](http://albert43.net/2015/07/12/JSPatch%E6%80%BB%E7%BB%93/)
 ##Contacts
 
 Email: bang590@gmail.com  
