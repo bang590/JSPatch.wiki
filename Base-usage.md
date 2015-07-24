@@ -228,3 +228,41 @@ dispatch_async_global_queue(function(){
   // do something
 })
 ```
+
+##7. Passing `id*` parameters
+
+If you are calling a method which have `id*` parameters like `NSError **`, you should follow  you can pass a
+pointer to it, follow these steps:
+
+1.use `malloc(sizeof(id))` to create a pointer.
+2.pass pointer to the method.
+3.use `pval()` to get the object.
+4.use `releaseTmpObj()` to release object after used.
+5.use `free()` to release pointer.
+
+For example:
+```
+//OC
+- (void)testPointer:(NSError **)error {
+    NSError *err = [[NSError alloc]initWithDomain:@"com.jspatch" code:42 userInfo:nil];
+    *error = err;
+}
+```
+```
+//JS
+//malloc() pval() free() is provided by JPMemory extension
+require('JPEngine').addExtensions([
+  require('JPMemory').instance(), 
+])
+
+var pError = malloc(8)
+self.testPointer(pError)
+var error = pval(pError)
+if (!error) {
+    console.log("success")
+} else {
+    console.log(error)
+}
+releaseTmpObj(pError)
+free(pError)
+```
