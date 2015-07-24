@@ -241,14 +241,14 @@ pointer to it, follow these steps:
 5.use `free()` to release pointer.
 
 For example:
-```
+```objc
 //OC
 - (void)testPointer:(NSError **)error {
     NSError *err = [[NSError alloc]initWithDomain:@"com.jspatch" code:42 userInfo:nil];
     *error = err;
 }
 ```
-```
+```js
 //JS
 //malloc() pval() free() is provided by JPMemory extension
 require('JPEngine').addExtensions([
