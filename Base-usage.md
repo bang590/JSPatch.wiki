@@ -255,7 +255,7 @@ require('JPEngine').addExtensions([
   require('JPMemory').instance(), 
 ])
 
-var pError = malloc(8)
+var pError = malloc(sizeof(id))
 self.testPointer(pError)
 var error = pval(pError)
 if (!error) {
