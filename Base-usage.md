@@ -194,7 +194,7 @@ blk({v: "0.0.1"});  //output: I'm JSPatch, version: 0.0.1
 
 There is 2 limitation when passing block from JS to Obj-C:
 
-A. Only supports up to 4 params. (you can modify the source code if you want more) 
+A. Only supports up to 4 params. (you can modify the source code if you want more)  
 B. Params types can not be `double`. 
 
 
