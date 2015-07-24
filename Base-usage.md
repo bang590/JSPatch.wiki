@@ -234,11 +234,11 @@ dispatch_async_global_queue(function(){
 If you are calling a method which have `id*` parameters like `NSError **`, you should follow  you can pass a
 pointer to it, follow these steps:
 
-1.use `malloc(sizeof(id))` to create a pointer.
-2.pass pointer to the method.
-3.use `pval()` to get the object.
-4.use `releaseTmpObj()` to release object after used.
-5.use `free()` to release pointer.
+1. use `malloc(sizeof(id))` to create a pointer.  
+2. pass pointer to the method.  
+3. use `pval()` to get the object.  
+4. use `releaseTmpObj()` to release object after used.  
+5. use `free()` to release pointer.  
 
 For example:
 ```objc
