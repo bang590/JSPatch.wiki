@@ -8,7 +8,7 @@
 
 ## 覆盖方法
 
-1. 在 defineClass 里定义 OC 已存在的方法即可覆盖，方法名规则与调用规则一样，使用 `_` 分隔:
+1.在 defineClass 里定义 OC 已存在的方法即可覆盖，方法名规则与调用规则一样，使用 `_` 分隔:
 
 ```objc
 // OC
@@ -27,7 +27,7 @@ defineClass("JPTableViewController", {
 })
 ```
 
-2. 使用双下划线 `__` 代表原OC方法名里的下划线 `_` :
+2.使用双下划线 `__` 代表原OC方法名里的下划线 `_` :
 
 ```objc
 // OC
@@ -45,7 +45,7 @@ defineClass("JPTableViewController", {
 })
 ```
 
-3. 在方法名前加 `ORIG` 即可调用未覆盖前的 OC 原方法:
+3.在方法名前加 `ORIG` 即可调用未覆盖前的 OC 原方法:
 
 ```objc
 // OC
@@ -66,7 +66,7 @@ defineClass("JPTableViewController", {
 
 ## Super / Property / Member variables
 
-1. 使用 `self.super()` 接口代表 super 关键字，调用 super 方法:
+1.使用 `self.super()` 接口代表 super 关键字，调用 super 方法:
 
 ```js
 // JS
@@ -77,7 +77,7 @@ defineClass("JPTableViewController", {
 })
 ```
 
-2. 用调用方法的方式获取/修改在 OC 定义的 Property:
+2.用调用方法的方式获取/修改在 OC 定义的 Property:
 
 ```objc
 // OC
@@ -97,7 +97,7 @@ defineClass("JPTableViewController", {
 })
 ```
 
-3. 使用 `getProp()` 和 `setProp_forKey()` 获取/添加/修改新的 Property:
+3.使用 `getProp()` 和 `setProp_forKey()` 获取/添加/修改新的 Property:
 
 ```objc
 // OC
@@ -120,7 +120,7 @@ defineClass("JPTableViewController", {
 })
 ```
 
-4. 使用 `valueForKey()` 和 `setValue_forKey()` 获取/修改私有成员变量:
+4.使用 `valueForKey()` 和 `setValue_forKey()` 获取/修改私有成员变量:
 
 ```objc
 // OC
