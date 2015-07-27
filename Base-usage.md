@@ -192,6 +192,20 @@ var blk = require('JPObject').genBlock();
 blk({v: "0.0.1"});  //output: I'm JSPatch, version: 0.0.1
 ```
 
+The `self` in `defineClass()` can't use in the async block, you should catch it if you want to use it in the block:
+
+```js
+defineClass("JPViewController", {
+  viewDidLoad: function() {
+    var slf = self;
+    dispatch_async_main(function(){
+      //`self` is not available here, use `slf` instead.
+      slf.doSomething();
+    });
+  }
+}
+```
+
 There is 2 limitation when passing block from JS to Obj-C:
 
 A. Only supports up to 4 params. (you can modify the source code if you want more)  
