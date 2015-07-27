@@ -198,7 +198,7 @@ The `self` in `defineClass()` can't use in the async block, you should catch it 
 defineClass("JPViewController", {
   viewDidLoad: function() {
     var slf = self;
-    dispatch_async_main(function(){
+    require("JPTestObject").callBlock(block(function(){
       //`self` is not available here, use `slf` instead.
       slf.doSomething();
     });
