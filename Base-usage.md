@@ -245,7 +245,7 @@ dispatch_async_global_queue(function(){
 
 ##7. Passing `id*` parameters
 
-If you are calling a method which have `id*` parameters like `NSError **`, you should follow  you can pass a
+If you are calling a method which have `id*` parameters like `NSError **`, you can pass a
 pointer to it, follow these steps:
 
 1. use `malloc(sizeof(id))` to create a pointer.  
