@@ -35,7 +35,7 @@ var blk = self.returnBlock()
 self.excuteBlock(block("NSString *", blk))
 ```
 
-###二、在JSPatch中表示nil和[NSNull null]和其他特殊类型
+###二、在JSPatch中表示nil和[NSNull null]及使用其他特殊类型
 1、在JSPatch中使用`null`或`undefined`来表示Objective-C的`nil`， 使用`nsnull`表示`[NSNull null]`
 
 2、在JSPatch中判断Objective-C对象是否为空时，使用`if(!obj){}`的形式而不能使用`if(obj == null){}`或`if(obj == undefined){}`
