@@ -15,6 +15,7 @@ var blk = block("BOOL, NSBlock *", function(b, blk){
 4、在 Objective-C 中传入到 JSPatch 中的 Block 会转换为 function，如果需要再将该 Block 传回到 OC，依旧需要用 `block(paramTypes, function)` 封装。
 
 ```objc
+//Objective-C代码
 - (void)excuteBlock:(JSBlock)block {
     if (block) {
         block(@"Hello, JSPatch");
@@ -29,8 +30,30 @@ var blk = block("BOOL, NSBlock *", function(b, blk){
 ```
 
 ```javascript
+//JSPatch脚本
 var blk = self.returnBlock()
 self.excuteBlock(block("NSString *", blk))
+```
+
+5、暂时不支持向OC端传递含有浮点型参数的block，比如如下的情况:
+
+```objc
+//Objective-C代码
+typedef void (^JSBlock)(CGFloat fl);
+
+- (void)doBlock:(JSBlock)blk {
+    if (blk) {
+        blk(123.456f);
+    }
+}
+```
+
+```javascript
+//JSPatch脚本
+self.doBlock(block("CGFloat",function(fl){
+        console.log(fl)  //得到的结果不会是你想要的结果
+     }
+))
 ```
 
 ##二、在 JSPatch 中表示 `nil` 和 `[NSNull null]` 及使用其他特殊类型
