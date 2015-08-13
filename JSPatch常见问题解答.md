@@ -123,6 +123,9 @@ var array = ["Objective-C", "Swift"]
 //这两者不能混用，因为他们是不同的类型。
 
 var wrongStr = nsarray[0] //得到的是一个不正确的对象，请不要使用取下标的方式获取NSArray/NSDictionar对象。
+
+var rightStr = nsarray.toJS()[0] //先unbox返回的对象，然后取出其中的数据
+或
 var rightStr = nsarray.objectAtIndex(0) //使用Objective-C方法获取NSArray/NSDictionary中的对象
 ```
 
