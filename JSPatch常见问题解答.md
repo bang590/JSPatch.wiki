@@ -96,7 +96,7 @@ self.p__privateMethod()
 ```
 
 不支持方法中含有双（或更多）下划线的方法，如 `- (void)p__privateMethod;`。
-但是如果是要获取含有双（或更多）下划线的property(这种情况比带有双下划线的方法更为常见一些)，可以使用 KVO 的 `valueForKey` 方法。例如:
+但是如果是要获取含有双（或更多）下划线的property(这种情况比带有双下划线的方法更为常见一些)，可以使用 KVC 的 `valueForKey` 方法。例如:
 
 ```objc
 @property (nonatomic, string) id __privateObject;
@@ -112,7 +112,7 @@ var obj = self.valueForKey("__privateObject")
 
 ```objc
 //Objective-C
-- (NSArray *)returnArray {
+- (NSArray *)returnNSArray {
     return @[@"Objective-C", @"Swift"];
 }
 ```
