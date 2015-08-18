@@ -1,5 +1,21 @@
 ##一、block使用规则
-1、在 JSPatch 若要向 Objective-C 传递 block，需要使用 `block(paramTypes, function)` 函数封装：[Block的详细使用方法](https://github.com/bang590/JSPatch/wiki/Base-usage#5-block)
+1、在 JSPatch 若要向 Objective-C 传递 block，需要使用 `block(paramTypes, function)` 函数封装：[Block的详细使用方法](https://github.com/bang590/JSPatch/wiki/Base-usage#5-block)，封装后的值已经不是 JS 函数，不能直接在 JS 上调用：
+
+```js
+var blk = block("BOOL", function(b){
+})
+blk(1) //crash
+```
+
+若想在 JS 上调用，请调用封装前的函数：
+
+```js
+var func = function(b){
+};
+var blk = block("BOOL", func)
+func(1) //it's OK
+```
+
 
 2、不允许在 JS 的 block 中传入含有 `undefined` 的数组或对象。比如传入 `["JSPatch", undefined]` 的数组或 `{obj: undefined}` 的对象，这种语法在 JavaScript 中没有错误，但是在 Objective-C 中是不允许的。
 
