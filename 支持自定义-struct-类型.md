@@ -67,7 +67,7 @@ struct JPDemoStruct {
 }
 ```
 
-想能在 JS 上使用，需要事先调用定义：
+想在 JS 上使用，需要事先调用定义：
 
 ```objc
 [JPEngine defineStruct:@{
