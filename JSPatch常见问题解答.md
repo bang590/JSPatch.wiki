@@ -131,3 +131,32 @@ var rightStr = nsarray.objectAtIndex(0) //使用Objective-C方法获取NSArray/N
 
 具体可参考[https://github.com/bang590/JSPatch/wiki/Base-usage#4-nsarray--nsstring--nsdictionary](https://github.com/bang590/JSPatch/wiki/Base-usage#4-nsarray--nsstring--nsdictionary)
 
+
+##七、常量与宏
+Objective-C 里的常量不能直接在 JS 上使用，可以直接在 JS 上用具体值代替，或者在 JS 上重新定义同名的全局变量：
+```js
+//js
+var UIRectEdgeNone   = 0,
+    UIRectEdgeTop    = 1 << 0,
+    UIRectEdgeLeft   = 1 << 1,
+    UIRectEdgeBottom = 1 << 2,
+    UIRectEdgeRight  = 1 << 3
+```
+
+Objective-C 里的宏同样不能直接在 JS 上使用，若定义的宏是一个值，可以在 JS 定义同样的全局变量代替，若定义的宏是程序，或者在底层才能获取到的值，例如 `CGFLOAT_MIN`，可以通过添加扩展的方式提供支持：
+
+```objc
+@implementation JPMacroSupport
++ (void)main:(JSContext *)context
+{
+  context[@"CGFLOAT_MIN"] = ^CGFloat() {
+    return CGFLOAT_MIN;
+  }
+}
+@end
+```
+
+```js
+require('JPEngine').addExtensions(['JPMacroSupport'])
+var floatMin = CGFLOAT_MIN();
+```
