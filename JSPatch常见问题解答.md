@@ -23,9 +23,9 @@ func(1) //it's OK
 
 ```javascript
 var blk = block("BOOL, NSBlock *", function(b, blk){
-	if (b) {
-		blk(true)
-	}
+  if (b) {
+    blk(true)
+  }
 })
 ```
 4、在 Objective-C 中传入到 JSPatch 中的 Block 会转换为 function，如果需要再将该 Block 传回到 OC，依旧需要用 `block(paramTypes, function)` 封装。
@@ -175,4 +175,25 @@ Objective-C 里的宏同样不能直接在 JS 上使用，若定义的宏是一�
 ```js
 require('JPEngine').addExtensions(['JPMacroSupport'])
 var floatMin = CGFLOAT_MIN();
+```
+
+##八、Property / 私有变量的获取和赋值
+
+详见 [defineClass使用文档](https://github.com/bang590/JSPatch/wiki/defineClass%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
+
+##九、类全局变量
+
+目前在类里定义的 `static` 全局变量无法在 JS 上获取到，若要在 JS 拿到这个变量，需要在 OC 有类方法或实例方法它返回：
+
+```objc
+static NSString *name;
+@implementation JPTestObject
++ (void)name {
+  return name;
+}
+@end
+```
+
+```js
+var name = JPTestObject.name() //拿到全局变量值
 ```
