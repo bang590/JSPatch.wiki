@@ -11,7 +11,9 @@
 [defineClass使用文档](https://github.com/bang590/JSPatch/wiki/defineClass%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
 [创建扩展](https://github.com/bang590/JSPatch/wiki/%E5%88%9B%E5%BB%BA%E6%89%A9%E5%B1%95)   
 [支持自定义 struct](https://github.com/bang590/JSPatch/wiki/%E6%94%AF%E6%8C%81%E8%87%AA%E5%AE%9A%E4%B9%89-struct-%E7%B1%BB%E5%9E%8B)  
-[JSPatch 常见问题解答](https://github.com/bang590/JSPatch/wiki/JSPatch%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94)
+[JS 断点调试](https://github.com/bang590/JSPatch/wiki/JS-%E6%96%AD%E7%82%B9%E8%B0%83%E8%AF%95)  
+[JSPatch 常见问题解答](https://github.com/bang590/JSPatch/wiki/JSPatch%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94)  
+
 ###文章
 
 [JSPatch实现原理详解](http://blog.cnbang.net/tech/2808/)   
