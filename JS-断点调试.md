@@ -14,6 +14,6 @@ JSPatch 支持使用 Safari 自带的调试工具对 JS 脚本进行断点调试
 
 资源列表列出了 JSPatch 所有执行中的脚本文件，点开文件后可以对其进行断点调试。
 
-资源列表的文件名可以通过 `+evaluateScript:withSourceURL:` 接口设置，`sourceURL` 参数即是这里的资源文件名。
+通过 `[JPEngine evaluateScript:script]` 接口执行的脚本，在资源列表里都表示为 `main.js`。
 
-若直接使用 `+evaluateScript:` 接口，没有设置 `sourceURL`，会自动分配一个随机文件名。
+通过 `[JPEngine evaluateScriptWithPath:filePath]` 接口执行的脚本，在资源列表里会以原文件名表示。
