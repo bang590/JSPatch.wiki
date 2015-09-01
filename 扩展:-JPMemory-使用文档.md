@@ -3,7 +3,7 @@ JPMemory 提供了内存操作相关的系列函数，使 JS 脚本可以进行�
 ##扩展加载
 
 1. 把 `JPMemory.h` / `JPMemory.m` 加入项目
-2. JS 脚本使用前调用 `require('JPEngine').addExtensions('JPMemory')`
+2. JS 脚本使用前调用 `require('JPEngine').addExtensions(['JPMemory'])`
 
 
 ##接口文档
