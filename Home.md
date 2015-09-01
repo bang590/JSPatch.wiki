@@ -16,9 +16,10 @@
 
 ###文章
 
-[JSPatch实现原理详解](http://blog.cnbang.net/tech/2808/)   
-[JSPatch实现原理详解<二>](http://blog.cnbang.net/tech/2855/)  
-[JSPatch总结(from Albert)](http://albert43.net/2015/07/12/JSPatch%E6%80%BB%E7%BB%93/)  
+[JSPatch 实现原理详解](http://blog.cnbang.net/tech/2808/)   
+[JSPatch 实现原理详解<二>](http://blog.cnbang.net/tech/2855/)  
+[JSPatch 部署安全策略](http://blog.cnbang.net/tech/2879/)  
+[JSPatch 总结(from Albert)](http://albert43.net/2015/07/12/JSPatch%E6%80%BB%E7%BB%93/)  
 
 ##Contacts
 
