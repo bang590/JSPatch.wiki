@@ -1,14 +1,18 @@
+#扩展：JPMemory使用文档
+
 JPMemory 提供了内存操作相关的系列函数，使 JS 脚本可以进行内存/指针操作。
 
 ##扩展加载
 
 1. 把 `JPMemory.h` / `JPMemory.m` 加入项目
-2. 在 JS 调用 `require('JPEngine').addExtensions('JPMemory')`
+2. JS 脚本使用前调用 `require('JPEngine').addExtensions('JPMemory')`
 
 
-##C函数接口
+##接口文档
 
-JPMemory 提供了 C 语言里常用的 `memset()` `memmove()` `memcpy()` `malloc()` `free()`，其用法与在 C 语言上一致：
+###`memset()` / `memmove()` / `memcpy()` / `malloc()` / `free()`
+
+与 C 同名函数作用/参数/用法相同：
 
 ```js
 //js
@@ -16,8 +20,6 @@ var o = malloc(1024)
 memset(o, 1, 1024)
 free(o)
 ```
-
-##其他接口
 
 ###`pval(pointer)`
 
