@@ -64,6 +64,30 @@ defineClass("JPTableViewController", {
 })
 ```
 
+## 覆盖类方法
+
+`defineClass()` 第三个参数就是要添加或覆盖的类方法，规则与上述覆盖实例方法一致：
+
+```objc
+// OC
+@implementation JPTestObject
++ (void)shareInstance
+{
+}
+@end
+```
+```js
+// JS
+defineClass("JPTableViewController", {
+  //实例方法
+}, {
+  //类方法
+  shareInstance: function() {
+    ...
+  },
+})
+```
+
 ## Super / Property / Member variables
 
 1.使用 `self.super()` 接口代表 super 关键字，调用 super 方法:
