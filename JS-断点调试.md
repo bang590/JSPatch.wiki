@@ -1,4 +1,4 @@
-JSPatch 支持使用 Safari 自带的调试工具对 JS 脚本进行断点调试：
+在 iOS8 下，JSPatch 支持使用 Safari 自带的调试工具对 JS 脚本进行断点调试：
 
 ![](images/debuggerCN.png)
 
