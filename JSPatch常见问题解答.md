@@ -75,6 +75,7 @@ self.doBlock(block("CGFloat",function(fl){
 6、在block中使用到self时，需要在使用block之前先将self赋值给另外一个变量，然后在block中使用这个变量。如：
 
 ```javascript
+//JSPatch脚本
 var slf = self
 self.requestWithCompletion(block("BOOL, NSError*", function(success, error){
 		slf.lable().setText("complete")
