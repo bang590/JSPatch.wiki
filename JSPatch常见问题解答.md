@@ -72,6 +72,16 @@ self.doBlock(block("CGFloat",function(fl){
 ))
 ```
 
+6、在block中使用到self时，需要在使用block之前先将self赋值给另外一个变量，然后在block中使用这个变量。如：
+
+```javascript
+var slf = self
+self.requestWithCompletion(block("BOOL, NSError*", function(success, error){
+		slf.lable().setText("complete")
+	}
+))
+```
+
 ##二、在 JSPatch 中表示 `nil` 和 `[NSNull null]` 及使用其他特殊类型
 1、在 JSPatch 中使用 `null` 或 `undefined` 来表示 Objective-C 的 `nil`， 使用 `nsnull` 表示 `[NSNull null]`。
 
