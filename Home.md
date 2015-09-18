@@ -7,6 +7,7 @@
 ##Chinese
 
 ###文档
+[快速开始](https://github.com/bang590/JSPatch/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)  
 [基础用法](https://github.com/bang590/JSPatch/wiki/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95)  
 [defineClass使用文档](https://github.com/bang590/JSPatch/wiki/defineClass%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
 [JS 断点调试](https://github.com/bang590/JSPatch/wiki/JS-%E6%96%AD%E7%82%B9%E8%B0%83%E8%AF%95)  
