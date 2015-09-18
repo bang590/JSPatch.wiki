@@ -1,5 +1,5 @@
 ##一、block使用规则
-1、在 JSPatch 若要向 Objective-C 传递 block，需要使用 `block(paramTypes, function)` 函数封装：[Block的详细使用方法](https://github.com/bang590/JSPatch/wiki/Base-usage#5-block)，封装后的值已经不是 JS 函数，不能直接在 JS 上调用：
+1、在 JSPatch 若要向 Objective-C 传递 block，需要使用 `block(paramTypes, function)` 函数封装：[Block的详细使用方法](https://github.com/bang590/JSPatch/wiki/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#5-block)，封装后的值已经不是 JS 函数，不能直接在 JS 上调用：
 
 ```js
 var blk = block("BOOL", function(b){
@@ -78,9 +78,9 @@ self.doBlock(block("CGFloat",function(fl){
 //JSPatch脚本
 var slf = self
 self.requestWithCompletion(block("BOOL, NSError*", function(success, error){
-		slf.lable().setText("complete")
-	}
-))
+    slf.label().setText("complete")
+})
+)
 ```
 
 ##二、在 JSPatch 中表示 `nil` 和 `[NSNull null]` 及使用其他特殊类型
@@ -88,10 +88,10 @@ self.requestWithCompletion(block("BOOL, NSError*", function(success, error){
 
 2、在 JSPatch 中判断 Objective-C对象是否为空时，使用 `if(!obj){}` 的形式而不能使用 `if(obj == null){}` 或 `if(obj == undefined){}`
 
-3、在 JSPatch 中使用 struct、selector 的用法可参考[这里](https://github.com/bang590/JSPatch/wiki/Base-usage#3-special-types)
+3、在 JSPatch 中使用 struct、selector 的用法可参考[这里](https://github.com/bang590/JSPatch/wiki/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#3-%E7%89%B9%E6%AE%8A%E7%B1%BB%E5%9E%8B)
 
 ##三、调用包含`id *`类型参数的方法
-[https://github.com/bang590/JSPatch/wiki/Base-usage#7-passing-id-parameters](https://github.com/bang590/JSPatch/wiki/Base-usage#7-passing-id-parameters)
+详见 [基础用法 - 传递 id* 参数](https://github.com/bang590/JSPatch/wiki/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#7-%E4%BC%A0%E9%80%92-id-%E5%8F%82%E6%95%B0)
 
 ##四、在 JSPatch 使用父类方法
 使用 `self.super()` 调用父类方法
@@ -156,7 +156,7 @@ var rightStr = nsarray.toJS()[0] //先unbox返回的对象，然后取出其中�
 var rightStr = nsarray.objectAtIndex(0) //使用Objective-C方法获取NSArray/NSDictionary中的对象
 ```
 
-具体可参考[https://github.com/bang590/JSPatch/wiki/Base-usage#4-nsarray--nsstring--nsdictionary](https://github.com/bang590/JSPatch/wiki/Base-usage#4-nsarray--nsstring--nsdictionary)
+具体可参考[基础用法文档](https://github.com/bang590/JSPatch/wiki/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#4-nsarray--nsstring--nsdictionary)
 
 
 ##七、常量与宏
