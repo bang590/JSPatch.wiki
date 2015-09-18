@@ -88,9 +88,9 @@ defineClass("JPTableViewController", {
 })
 ```
 
-## Super / Property / Member variables
+## Super
 
-1.使用 `self.super()` 接口代表 super 关键字，调用 super 方法:
+使用 `self.super()` 接口代表 super 关键字，调用 super 方法:
 
 ```js
 // JS
@@ -101,7 +101,9 @@ defineClass("JPTableViewController", {
 })
 ```
 
-2.用调用方法的方式获取/修改在 OC 定义的 Property:
+## Property
+### 获取/修改 OC 定义的 Property
+用调用 getter / setter 的方式获取/修改已在 OC 定义的 Property:
 
 ```objc
 // OC
@@ -120,8 +122,10 @@ defineClass("JPTableViewController", {
   },
 })
 ```
+### 动态新增 Property
+若要在 JS 为类新增 Property，可以使用 `getProp()` 和 `setProp_forKey()` 这两个接口。
 
-3.使用 `getProp()` 和 `setProp_forKey()` 获取/添加/修改新的 Property:
+注意 `getProp()` 无法获取在 OC 定义的 Property，只能获取在 JS 通过 `setProp_forKey()` 接口设置的 Property。
 
 ```objc
 // OC
@@ -144,7 +148,9 @@ defineClass("JPTableViewController", {
 })
 ```
 
-4.使用 `valueForKey()` 和 `setValue_forKey()` 获取/修改私有成员变量:
+##私有成员变量
+
+使用 `valueForKey()` 和 `setValue_forKey()` 获取/修改私有成员变量:
 
 ```objc
 // OC
@@ -186,9 +192,9 @@ defineClass("JPTableViewController", {
   }
 })
 ```
+若新增的方法属于 Protocol 里的接口，需要在 defineClass 的类声明参数里指明实现的 Protocol，详见下文。
 
 ## Protocol
-
 可以在定义时让一个类实现某些 Protocol 接口，写法跟 OC 一样:
 
 ```js
