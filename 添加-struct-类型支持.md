@@ -1,6 +1,6 @@
 JSPatch 默认支持的 struct 类型只有 CGRect / CGPoint / CGSize / NSRange，若要让 JS 脚本支持其他 struct 类型，需要先手动注册。例如要支持 CGAffineTransform，需要在使用前在 JS 使用 `defineStruct()` 接口定义：
 
-```
+```js
 require('JPEngine').defineStruct({
   "name": "CGAffineTransform",
   "types": "FFFFFF",
@@ -10,7 +10,7 @@ require('JPEngine').defineStruct({
 
 ##API
 `JPEngine` 的 `+defineStruct:` 接口，可以让 JS 支持新的 struct 类型：
-```
+```objc
 @interface JPEngine : NSObject
 /*
 @param defineDict = @{
@@ -48,7 +48,7 @@ types 字段表示 struct 各字段的类型，每种类型都由一个字母代
 
 这里 struct 有多少个字段，types 就有多少个字母，types 的字母顺序必须按 struct 定义的顺序写，举例：
 
-```
+```objc
 struct JPDemoStruct {
   CGFloat a;
   long b;
