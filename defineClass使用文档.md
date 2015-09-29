@@ -141,7 +141,7 @@ defineClass("JPTableViewController", {
      self = self.super().init()
      self.setProp_forKey("JSPatch", "data")     //添加新的 Property (id data)
      return self;
-  }
+  },
   viewDidLoad: function() {
      var data = self.getProp("data")     //获取新的 Property 值
   },
