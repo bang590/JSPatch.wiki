@@ -1,10 +1,18 @@
-##Documents
+##English
+
+###Tool
+[JSPatch Convertor](https://github.com/bang590/JSPatchConvertor)  
+
+###Documents
 
 [Base usage](https://github.com/bang590/JSPatch/wiki/Base-usage)  
 [Usage of defineClass](https://github.com/bang590/JSPatch/wiki/Usage-of-defineClass)  
 [Adding new extensions](https://github.com/bang590/JSPatch/wiki/Adding-new-extensions)  
 
 ##Chinese
+
+###工具
+[JSPatch代码自动转换](https://github.com/bang590/JSPatchConvertor)  
 
 ###文档
 [快速开始](https://github.com/bang590/JSPatch/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)  
@@ -25,7 +33,7 @@
 [JSPatch 部署安全策略](http://blog.cnbang.net/tech/2879/)  
 [JSPatch 总结(from Albert)](http://albert43.net/2015/07/12/JSPatch%E6%80%BB%E7%BB%93/)  
 
-##Contacts
+###联系
 
 Email: bang590@gmail.com  
 QQ Group: 207283178
