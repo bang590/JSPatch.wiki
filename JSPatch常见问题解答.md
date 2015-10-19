@@ -214,3 +214,13 @@ var name = JPTestObject.name() //拿到全局变量值
 ```
 defineClass('demo.ViewController', {})
 ```
+
+##十一、可变参数
+
+JSPatch 不支持带可变参数方法的调用，例如：
+```js
+//OC: [NSString stringWithFormat:@"%d %@", i, obj];
+NSString.stringWithFormat("%d %@", i, obj);  //not working
+```
+
+因为 JSPatch 原理是通过 NSInvocation 动态调用方法，而 NSInvocation 不支持可变参数，参见[官方文档](https://developer.apple.com/library/mac/documentation/Cocoa/Reference/Foundation/Classes/NSInvocation_Class/index.html)。
