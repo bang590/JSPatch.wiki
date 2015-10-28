@@ -212,7 +212,40 @@ A. Only supports up to 4 params. (you can modify the source code if you want mor
 B. Params types can not be `double`. 
 
 
-##6. GCD
+##6. __weak / __strong
+
+Use `__weak()` in JS to declare a weak variable, usually use to avoid retain circle.
+
+For example, to avoid retain circle in block, we usually writing like this:
+
+```objc
+- (void)test {
+    __weak id weakSelf = self;
+    [self setCompleteBlock:^(){
+        [self blabla];
+    }]
+}
+```
+
+We can translate to JS like this:
+
+```js
+var weakSelf = __weak(self)
+self.setCompleteBlock(block(function(){
+    weakSelf.blabla();
+}))
+```
+
+If we want to strongify the weak variable before using it, use `__strong()`:
+```js
+var weakSelf = __weak(self)
+self.setCompleteBlock(block(function(){
+    var storngSelf = __strong(weakSelf)
+    strongSelf.blabla();
+}))
+```
+
+##7. GCD
 
 Use `dispatch_after()` `dispatch_async_main()` `dispatch_sync_main()` `dispatch_async_global_queue()` to call GCD.
 
@@ -243,7 +276,7 @@ dispatch_async_global_queue(function(){
 })
 ```
 
-##7. Passing `id*` parameters
+##8. Passing `id*` parameters
 
 If you are calling a method which have `id*` parameters like `NSError **`, you can pass a
 pointer to it, follow these steps:
