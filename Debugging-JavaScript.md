@@ -14,7 +14,7 @@ You can start to debug JSPatch scripts now.
 
 If you try to connect your device instead of Simulator, you should enable the Web Inspector in you device: System Setting -> Safari -> Advance -> enable the "Web Inspector".
 
-For more information of Web Inspector, please see the [Official documents](https://developer.apple.com/library/safari/documentation/AppleApplications/Conceptual/Safari_Developer_Guide/GettingStarted/GettingStarted.html)
+For more information of Web Inspector, please see the [official documents](https://developer.apple.com/library/safari/documentation/AppleApplications/Conceptual/Safari_Developer_Guide/GettingStarted/GettingStarted.html)
 
 ###Resource list
 
