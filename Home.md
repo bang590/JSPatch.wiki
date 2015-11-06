@@ -41,4 +41,4 @@
 ###联系
 
 Email: bang590@gmail.com  
-QQ Group: 207283178
+QQ群: 207283178
