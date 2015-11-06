@@ -5,10 +5,12 @@
 
 ###Documents
 
+[Quick start](https://github.com/bang590/JSPatch/wiki/Quick-start)  
 [Base usage](https://github.com/bang590/JSPatch/wiki/Base-usage)  
 [Usage of defineClass](https://github.com/bang590/JSPatch/wiki/Usage-of-defineClass)  
-[Adding new extensions](https://github.com/bang590/JSPatch/wiki/Adding-new-extensions)  
 
+###Extension Documents
+[Adding new extensions](https://github.com/bang590/JSPatch/wiki/Adding-new-extensions)  
 ##Chinese
 
 ###工具
