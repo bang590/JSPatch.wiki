@@ -224,3 +224,7 @@ NSString.stringWithFormat("%d %@", i, obj);  //not working
 ```
 
 因为 JSPatch 原理是通过 NSInvocation 动态调用方法，而 NSInvocation 不支持可变参数，参见[官方文档](https://developer.apple.com/library/mac/documentation/Cocoa/Reference/Foundation/Classes/NSInvocation_Class/index.html)。
+
+##十二、其他问题
+
+不可以使用 `require('NSNumber').alloc()`，原因见[这里](https://github.com/bang590/JSPatch/issues/125#issuecomment-150747960)
