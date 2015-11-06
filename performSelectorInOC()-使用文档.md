@@ -48,8 +48,9 @@ defineClass('JPClassA', {
 ```
 
 这时在 OC 执行 -methodB 的过程如下，加锁表示 JavaScriptCore 执行 JS 代码时加的锁：  
+```
 加锁 -> 执行JS代码 (var limit = 20) -> 去锁 -> 调用 readData 方法 -> 加锁 -> 调用 callback -> 去锁
-
+```
 上述调用是同步的，上面两种写法的执行顺序和结果完全一样。
 
 若需要多次使用 `.performSelectorInOC()` 接口，可以无限嵌套：
