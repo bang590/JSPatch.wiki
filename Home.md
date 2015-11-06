@@ -12,6 +12,8 @@
 
 ###Extension Documents
 [Adding new extensions](https://github.com/bang590/JSPatch/wiki/Adding-new-extensions)  
+[Usage of JPMemory](https://github.com/bang590/JSPatch/wiki/Usage-of-JPMemory)  
+
 ##Chinese
 
 ###工具
