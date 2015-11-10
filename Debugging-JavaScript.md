@@ -8,9 +8,7 @@ To start using Web Inspector, you must first enable the Develop menu:
 
 Safari -> Preference -> Advanced -> Enable the "Show Develop menu in menu bar"  
 
-Then start your APP -> Open Safari -> Develop menu -> Choose your device -> JSContext  
-
-You can start to debug JSPatch scripts now.
+Then start your APP -> Open Safari -> Develop menu -> Choose your device -> JSContext to debug JSPatch script.
 
 If you try to connect your device instead of Simulator, you should enable the Web Inspector in you device: System Setting -> Safari -> Advance -> enable the "Web Inspector".
 
