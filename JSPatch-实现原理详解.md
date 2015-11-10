@@ -310,7 +310,7 @@ static void commonIMP(id slf, ...)
 }
 ```
 
-这样无论方法参数是什么，有多少个，都可以通过 `va_list`的一组方法一个个取出来，组成 NSArray 在调用 JS 方法时传回。很完美地解决了参数的问题，一直运行正常，直到我跑在 arm64 的机子上测试，一调用就 crash。查了资料，才发现 arm64 下 `va_list` 的结构改变了，导致无法上述这样取参数。详见这篇文章：https://blog.nelhage.com/2010/10/amd64-and-va_arg。
+这样无论方法参数是什么，有多少个，都可以通过 `va_list`的一组方法一个个取出来，组成 NSArray 在调用 JS 方法时传回。很完美地解决了参数的问题，一直运行正常，直到我跑在 arm64 的机子上测试，一调用就 crash。查了资料，才发现 arm64 下 `va_list` 的结构改变了，导致无法上述这样取参数。详见[这篇文章](https://blog.nelhage.com/2010/10/amd64-and-va_arg)。
 
 ###3.ForwardInvocation实现(64位)
 
