@@ -594,7 +594,7 @@ require('JPFunctions').memcpy_src_n(des, src, n);
 
 ###1.Special Struct
 
-上文提到会把要覆盖的方法指向`_objc_msgForward`，进行转发操作，这里出现一个问题，如果替换方法的返回值是某些 struct，使用 `_objc_msgForward`（或者之前的 `@selector(__JPNONImplementSelector)`）会 crash。几经辗转，找到了解决方法：对于某些架构某些 struct，必须使用 `_objc_msgForward_stret` 代替 `_objc_msgForward`。为什么要用 `_objc_msgForward_stret` 呢，找到一篇说明  `objc_msgSend_stret` 和 `objc_msgSend` 区别的文章：http://sealiesoftware.com/blog/archive/2008/10/30/objc_explain_objc_msgSend_stret.html），说得比较清楚，原理是一样的，是C的一些底层机制的原因，简单复述一下：
+上文提到会把要覆盖的方法指向`_objc_msgForward`，进行转发操作，这里出现一个问题，如果替换方法的返回值是某些 struct，使用 `_objc_msgForward`（或者之前的 `@selector(__JPNONImplementSelector)`）会 crash。几经辗转，找到了解决方法：对于某些架构某些 struct，必须使用 `_objc_msgForward_stret` 代替 `_objc_msgForward`。为什么要用 `_objc_msgForward_stret` 呢，找到一篇说明  `objc_msgSend_stret` 和 `objc_msgSend` 区别的[文章](http://sealiesoftware.com/blog/archive/2008/10/30/objc_explain_objc_msgSend_stret.html)：说得比较清楚，原理是一样的，是C的一些底层机制的原因，简单复述一下：
 
 大多数 CPU 在执行 C 函数时会把前几个参数放进寄存器里，对 `obj_msgSend` 来说前两个参数固定是 self / _cmd，它们会放在寄存器上，在最后执行完后返回值也会保存在寄存器上，取这个寄存器的值就是返回值：
 
