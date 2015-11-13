@@ -1,0 +1,4 @@
+typedef struct _NSRange {
+    NSUInteger location;
+    NSUInteger length;
+} NSRange;
