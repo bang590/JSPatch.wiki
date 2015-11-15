@@ -1,4 +1,4 @@
-JSPatch Loader 负责根据版本号向服务端拉取 JSPatch 代码，并对代码进行 RSA 校验/解压/执行，整个校验原理在 JSPatch 部署安全策略 这篇文章里详细说明，不再复述。
+JSPatch Loader 负责根据版本号向服务端拉取 JSPatch 代码，并对代码进行 RSA 校验/解压/执行，整个校验原理在 [JSPatch 部署安全策略](http://blog.cnbang.net/tech/2879/) 这篇文章里详细说明，不再复述。
 
 ##安装
 
