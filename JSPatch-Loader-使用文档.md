@@ -37,7 +37,7 @@ $ php pack.php main.js -o v2
 
 客户端在得知服务端脚本有更新时，调用 `+updateToVersion:callback:` 接口下载对应版本的脚本。至于如何得知服务端脚本更新可以自行定义，可以另外加个请求每次唤醒时询问服务器，也可以在 APP 原有的请求里加上这个信息。
 
-举个例子，客户端当前 App 版本号为1.0，上述配置 `rootUrl` 变量配为 `http://localhost/JSPatch/`，服务端告诉客户端最新脚本版本号为2，于是调用 `[JPLoader updateToVersion:2 callback:nil];`，这时会去请求 `http://localhost/JSPatch/1.0/v2.zip` 这个文件并解压验证，保存到本地目录等待执行。
+举个例子，客户端当前 App 版本号为1.0，上述配置 `rootUrl` 变量配为 `http://localhost/JSPatch/`，服务端告诉客户端最新脚本版本号为2，于是调用 `[JPLoader updateToVersion:2 callback:nil]`，这时会去请求 `http://localhost/JSPatch/1.0/v2.zip` 这个文件并解压验证，保存到本地目录等待执行。
 
 #####执行脚本
 
