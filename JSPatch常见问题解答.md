@@ -199,7 +199,7 @@ var floatMin = CGFLOAT_MIN();
 ```objc
 static NSString *name;
 @implementation JPTestObject
-+ (void)name {
++ (NSString *)name {
   return name;
 }
 @end
