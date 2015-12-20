@@ -130,7 +130,7 @@ Js代码
  
  defineClass新增不存在的方法的时候要求参数均为id类型，当使用defineProtocol新增含有任意类型参数方法的协议的时候，defineClass遵守新增协议，即可添加任意类型参数方法
  
-	 defineClass('WKAboutViewController:UIViewController <lalalala>', {
+	 defineClass('ViewController:UIViewController <lalalala>', {
 	            testProtocolConstumStruct:function(oye){
 		            return 6;
 	            },
