@@ -60,7 +60,7 @@ defineClass('JPTestObject : NSObject <JPDemoProtocol>', {
 
 ##更多参数类型
 
-1.`paramsType` 和 `returnType` 中可以直接使用的参数类型位包括`id`,`BOOL`,`int`,`void`,`char`,`short`,`unsigned short`,`unsigned int`,`long`,`unsigned long`,`long long`,`float`,`double`,`CGFloat`,`CGSize`,`CGRect`,`CGPoint`,`CGSize`,`CGVector`,`UIEdgeInset`,`NSInteger`,`SEL`,`block`
+1.`paramsType` 和 `returnType` 中可以直接使用的参数类型位包括`id`, `BOOL`, `int`, `void`, `char`, `short`, `unsigned short`, `unsigned int`, `long`, `unsigned long`, `long long`, `float`, `double`, `CGFloat`, `CGSize`, `CGRect`, `CGPoint`, `CGSize`, `CGVector`, `UIEdgeInset`, `NSInteger`, `SEL`, `block`。
 
 2.参数是 OC 对象 `NSObject`，比如`NSArray`，`CustomObject`，可以写作`id`，也可以直接写类名,效果一样
 ``
