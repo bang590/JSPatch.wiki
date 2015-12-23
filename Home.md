@@ -22,6 +22,9 @@ http://using.jspatch.org/
 ###工具
 [JSPatch代码自动转换](https://github.com/bang590/JSPatchConvertor)  
 
+###在使用JSPatch的产品
+http://using.jspatch.org/
+
 ###文档
 [快速开始](https://github.com/bang590/JSPatch/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)  
 [基础用法](https://github.com/bang590/JSPatch/wiki/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95)  
@@ -43,9 +46,6 @@ http://using.jspatch.org/
 [JSPatch 部署安全策略](http://blog.cnbang.net/tech/2879/)  
 [JSPatch 总结(from Albert)](http://albert43.net/2015/07/12/JSPatch%E6%80%BB%E7%BB%93/)  
 [JSPatch defineProtocol部分实现详解(from 唯敬)](http://www.jianshu.com/p/564bdb35f3f3)  
-
-###在使用JSPatch的产品
-http://using.jspatch.org/
 
 ###联系
 
