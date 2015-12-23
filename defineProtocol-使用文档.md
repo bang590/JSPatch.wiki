@@ -12,73 +12,53 @@ JSPatch 为一个类新增原本 OC 不存在的方法时，所有的参数类�
 @param `instanceMethods`:字典，要添加到protocol的实例方法  
 @param `classMethods`:字典，要添加到protocol的类方法  
 
-
 需要说明的是，在runtime中，协议一旦注册后就不可再修改，所以只能新增协议
 
 1. 在defineProtocol中`protocolDeclaration`参数输入协议名称 
 2. 在defineProtocol中`instanceMethods`参数输入协议内实例方法的字典，以方法名为Key，Value也是一个字典，是实例方法的信息
 3. 在defineProtocol中`classMethods`参数输入协议内类方法的字典，以方法名为Key，Value也是一个字典，是类方法的信息
 
+##示例
 
-##定义Protocol中的实例方法
-
-
-
-1.key为方法名，字符串，命名方式和JsPatch的defineClass一致
-
-2.Value是个字典，包含3个key，`paramsType``returnType`为必备参数，`typeEncode`为可选参数，都是字符串。
-
-	- paramsType：顺序输入参数类型，用“,”逗号来分隔
-	
-	- returnType：输入返回值类型
-	
-	- typeEncode：可选，对于不支持的类型，可以通过这个字段手动填写
-	
-3.在OC中定义的协议实例方法
-```objc
-@protocol JPProtocol <NSObject>
--(int)testProtocol:(BOOL)oye;
--(NSString*)testProtocol:(CGRect)rect withB:(float)f withC:(NSArray*)arr;
+例如在 JPTestObject 对象中，`.h`头文件定义了这样一个接口：
+```
+@interface JPTestObject
+- (NSString *)stringWithRect:(CGRect)rect withNum:(float)num withArray:(NSArray *)arr;
 @end
 ```
-4.在Js中定义协议实例方法
+
+但在 `.m` 文件中没有实现这个接口，导致其他地方调用这个方法时 crash。对此可以用 JSPatch 修复，分两个步骤：
+
+1. 把这个方法定义成一个 protocol
+2. defineClass中实现这个 protocol
+
+先看第一步，用 `defineProtocol` 接口把这个方法定义在一个新的 protocol 中：
+
 ```js
-defineProtocol('JPProtocol',{
-   testProtocol:{
-       paramsType:"BOOL",
-       returnType:"int",
-   },
-   testProtocol_withB_withC:{
-       paramsType:"CGRect,float,NSArray",
+defineProtocol('JPDemoProtocol',{
+   stringWithRect_withNum_withArray: {
+       paramsType:"CGRect, float, NSArray*",
        returnType:"id",
    },
 }
 ```
-##定义Protocol中的类方法
 
-defineProtocol() 第三个参数就是要添加或覆盖的类方法，规则与上述实例方法一致。
-
-```objc
-//OC
-@protocol JPProtocol <NSObject>
-+(int)testProtocol:(BOOL)oye;
-@end
-```
+接着第二部，在 defineClass 中实现这个方法：
 
 ```js
-//JS	
-defineProtocol('JPTestProtocol',{
-	//实例方法
-},{
-	//类方法
-	testProtocol:{
-	   paramsType:"BOOL",
-	   returnType:"int",
-	},
-})
+defineClass('JPTestObject : NSObject <JPDemoProtocol>', {
+    stringWithRect_withNum_withArray:function(rect, num, arr){
+        //use rect/num/arr params here
+        return @"success";
+    },
+}
 ```
 
-##参数类型
+大功告成，新增的方法参数类型会遵循 defineProtocol 里定义的类型，这时 OC 中再调用这个方法时就会调到在 JSPatch 新增的方法，让 APP 避免 crash。
+
+更多使用 Case 参见 demo 工程里的 `newProtocolTest.js`
+
+##更多参数类型
 
 1.`paramsType` 和 `returnType` 中可以直接使用的参数类型位包括`id`,`BOOL`,`int`,`void`,`char`,`short`,`unsigned short`,`unsigned int`,`long`,`unsigned long`,`long long`,`float`,`double`,`CGFloat`,`CGSize`,`CGRect`,`CGPoint`,`CGSize`,`CGVector`,`UIEdgeInset`,`NSInteger`,`SEL`,`block`
 
@@ -103,18 +83,4 @@ testProtocolConstumStruct:{
 SEL selstr = NSSelectorFromString(@"testProtocolConstumStruct:");
 Method method = class_getInstanceMethod(class, selstr);
 const char* type = method_getTypeEncoding(logmanagermethod);
-```
-##更多使用Case参见newProtocolTest.js
-
-
-##使用defineProtocol为defineClass新增含有非id类型的方法
- 
- defineClass新增不存在的方法的时候要求参数均为id类型，当使用defineProtocol新增含有任意类型参数方法的协议的时候，defineClass遵守新增协议，即可添加任意类型参数方法
- 
-```js
-defineClass('ViewController:UIViewController <lalalala>', {
-    testProtocolConstumStruct:function(oye){
-        return 6;
-    },
-}
 ```
