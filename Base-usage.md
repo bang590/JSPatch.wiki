@@ -147,7 +147,7 @@ data.push("Patch")
 
 var dict = JPObject.dict()
 dict.setObject_forKey(data.join(''), 'name')
-dict.toJS()
+dict = dict.toJS()
 console.log(dict['name'])	//output: JSPatch
 ```
 
