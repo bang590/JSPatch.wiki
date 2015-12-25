@@ -298,11 +298,9 @@ For example:
 ```js
 //JS
 //malloc() pval() free() is provided by JPMemory extension
-require('JPEngine').addExtensions([
-  require('JPMemory').instance(), 
-])
+require('JPEngine').addExtensions(['JPMemory'])
 
-var pError = malloc(sizeof(id))
+var pError = malloc(sizeof("id"))
 self.testPointer(pError)
 var error = pval(pError)
 if (!error) {
