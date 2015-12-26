@@ -46,7 +46,7 @@ http://using.jspatch.org/
 [JSPatch 部署安全策略](http://blog.cnbang.net/tech/2879/)  
 [JSPatch 总结(from Albert)](http://albert43.net/2015/07/12/JSPatch%E6%80%BB%E7%BB%93/)  
 [JSPatch defineProtocol部分实现详解(from 唯敬)](http://www.jianshu.com/p/564bdb35f3f3)  
-
+[JSPatch 源码分析(from daixunry)](http://www.jianshu.com/p/69f7623c13b7)  
 ###联系
 
 Email: bang590@gmail.com  
