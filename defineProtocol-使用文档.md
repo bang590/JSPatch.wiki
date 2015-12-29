@@ -43,7 +43,7 @@ defineProtocol('JPDemoProtocol',{
 }
 ```
 
-接着第二部，在 defineClass 中实现这个方法：
+接着第二步，在 defineClass 中实现这个方法：
 
 ```js
 defineClass('JPTestObject : NSObject <JPDemoProtocol>', {
