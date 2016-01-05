@@ -1,6 +1,7 @@
 ##NSString 相关问题
 
-在 JSPatch 脚本里有两种 string，一种是在 JS 定义的字符串，另一种是从 OC 传过来的 NSString 对象：
+在 JSPatch 脚本里有**两种**字符串，一种是在 JS 定义的
+ JS String，另一种是从 OC 传过来的 NSString 对象：
 ```objc
 //OC
 @implementation JPTestObject
@@ -33,7 +34,7 @@ var jsToOCStr = NSString.alloc().initWithString(str);
 jsToOCStr.rangeOfString("I'm");  //OK
 ```
 
-需要注意的是在 JSPatch **不支持调用 `[NSString stringWithFormat:@""]` 方法**，原因是这是参数个数可变方法，JSPatch 原理是通过 NSInvocation 动态调用方法，而 NSInvocation 不支持可变参数，参见[官方文档](https://developer.apple.com/library/mac/documentation/Cocoa/Reference/Foundation/Classes/NSInvocation_Class/index.html)。
+需要注意的是在 JSPatch **不支持**调用 `[NSString stringWithFormat:@""]` 方法，原因是这是参数个数可变方法，JSPatch 原理是通过 NSInvocation 动态调用方法，而 NSInvocation 不支持可变参数，参见[官方文档](https://developer.apple.com/library/mac/documentation/Cocoa/Reference/Foundation/Classes/NSInvocation_Class/index.html)。
 
 若需要拼接字符串，请把 NSString 对象全转为 JS String 后在 JS 语法下拼接。
 
@@ -71,7 +72,7 @@ NSDictionary 与 NSDate 同理。
 
 ##NSNumber 相关问题
 
-NSNumber 与上述四个类型不一样，所有数值类型以及 NSNumber 对象到 JS 后都会变成数值，不能再调用这个数值的任何方法：
+NSNumber 与上述四个类型**不一样**，所有数值类型以及 NSNumber 对象到 JS 后都会变成数值，不能再调用这个数值的任何方法：
 
 ```objc
 //OC
