@@ -111,7 +111,7 @@ var all = numFromOC + intFromOC + jsNum;
 ## 内存释放问题
 
 如果一个 OC 对象被 JS 引用，或者在 JS 创建这个对象，这个 OC 对象在退出作用域后不会马上释放，而是会等到 JS 垃圾回收时才释放，这会导致一些 OC 对象延迟释放：
-```
+```js
 defineClass('JPTestObject', {
   testObj: function() {
     var view = UIView.alloc().init();
