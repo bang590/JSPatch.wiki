@@ -108,6 +108,23 @@ var all = numFromOC + intFromOC + jsNum;
 
 另外请详读 block 的[传递规则](https://github.com/bang590/JSPatch/wiki/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#block-%E4%BC%A0%E9%80%92)，以及使用 block 的几个[限制](https://github.com/bang590/JSPatch/wiki/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#%E9%99%90%E5%88%B6)。
 
+## 内存释放问题
+
+如果一个 OC 对象被 JS 引用，或者在 JS 创建这个对象，这个 OC 对象在退出作用域后不会马上释放，而是会等到 JS 垃圾回收时才释放，这会导致一些 OC 对象延迟释放：
+```
+defineClass('JPTestObject', {
+  testObj: function() {
+    var view = UIView.alloc().init();
+    //函数执行完退出作用域，或者手动把这个变量置为null，这个 OC 对象都不会立即释放
+    //在 JS 没有变量持有这些对象后，JS 引擎会在垃圾回收时才释放
+    view = null;
+  }
+});
+```
+
+没有被 JS 引用过的 OC 对象不受影响。更多讨论见 [#69](https://github.com/bang590/JSPatch/issues/69)
+
+
 
 ## 其他
 
