@@ -122,7 +122,7 @@ parseInt(numFromOC);
 var all = numFromOC + intFromOC + jsNum;
 ```
 
-## JS for...in
+## for...in
 
 首先从 OC 返回的 NSArray / NSDictionary 对象是不能直接用 for...in 遍历的，需要调用 `.toJS()` 后才能进行遍历，详情见上文。
 
