@@ -117,9 +117,31 @@ console.log(numFromOC == intFromOC == jsNum) //true
 //不能调用 NSNumber 方法：
 numFromOC.isEqualToNumber(42);  //crash
 
-所有数值操作都应该在 JS 语法下操作：
+//所有数值操作都应该在 JS 语法下操作：
 parseInt(numFromOC);
 var all = numFromOC + intFromOC + jsNum;
+```
+
+## JS for...in
+
+首先从 OC 返回的 NSArray / NSDictionary 对象是不能直接用 for...in 遍历的，需要调用 `.toJS()` 后才能进行遍历，详情见上文。
+
+然后在遍历数组时，JavaScript 的 for...in 语法定义与 Objective-C 不同：
+
+```objc
+//OC
+NSArray *arr = @[@"name", @"age"];
+for (var o in arr) {
+  NSLog(@"%@", o); //输出 name age
+}
+```
+
+```js
+var arr = ["name", "age"];
+for (var o in arr) {
+  console.log(o); //输出 0, 1，表示遍历数组的序号
+  console.log(arr[o]); //输出 name age，这样才表示数组的值
+}
 ```
 
 ## block 相关问题
