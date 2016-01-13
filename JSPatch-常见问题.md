@@ -1,6 +1,8 @@
 ##NSString 相关问题
 
-在 JSPatch 脚本里有**两种**字符串，一种是在 JS 定义的
+###转换
+
+在 JSPatch 脚本里有 **两种** 字符串，一种是在 JS 定义的
  JS String，另一种是从 OC 传过来的 NSString 对象：
 ```objc
 //OC
@@ -34,9 +36,26 @@ var jsToOCStr = NSString.alloc().initWithString(str);
 jsToOCStr.rangeOfString("I'm");  //OK
 ```
 
+JS String传入 OC 方法后会自动转为 OC 里的 NSString 对象，不需要额外做处理：
+```
+var ocStr = NSMutableString.alloc().init();
+var jsStr = "jspatch";
+ocStr.appendString(jsStr); //JS String 直接传入 OC
+```
+
+### stringWithFormat
+
 需要注意的是在 JSPatch **不支持**调用 `[NSString stringWithFormat:@""]` 方法，原因是这是参数个数可变方法，JSPatch 原理是通过 NSInvocation 动态调用方法，而 NSInvocation 不支持可变参数，参见[官方文档](https://developer.apple.com/library/mac/documentation/Cocoa/Reference/Foundation/Classes/NSInvocation_Class/index.html)。
 
-若需要拼接字符串，请把 NSString 对象全转为 JS String 后在 JS 语法下拼接。
+若需要拼接字符串，请把 NSString 对象全转为 JS String 后在 JS 语法下拼接，在 JS 语法下数字也可以直接用运算符拼接：
+
+```
+OC:
+NSString *ret = [NSString stringWithFormat:@"name:%@ age:(%d)", @"alex", @"12"];
+
+JS:
+var ret = "name:" + "alex" + " age:(" + 12 + ")";
+```
 
 ##NSArray / NSDictionary / NSDate 相关问题
 
