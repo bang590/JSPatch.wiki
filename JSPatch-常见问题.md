@@ -2,7 +2,7 @@
 
 刚使用 JSPatch 经常会对 NSString / NSArray / NSDictionary / NSDate 这四个类的使用感到迷惑，因为 JS 语言本身有对应的这四个类型，会跟 OC 的这四个类混淆。要避免混淆，要弄清楚两点：
 
-1.需要认清这四个类有 JS 跟 OC **两种**类型，
+1.需要认清这四个类有 JS 跟 OC **两种类型**
 
 ```objc
 //OC
@@ -41,7 +41,7 @@ str.addObject_forKey("a", "b");   //crash
 str.firstObject();    //crash
 ```
 
-2.若要 **用 JS 语法操作这些类型**，要确保它是 JS 对象。
+2.若要**用JS语法操作**这些类型，要确保它是 JS 对象。
 
 ```js
 //错误：ocStr 不是 JS 对象，不能用 JS 语法拼接字符串
