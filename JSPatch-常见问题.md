@@ -1,53 +1,78 @@
-##NSString 相关问题
+## 字符串 / 数组 / 字典 操作问题
 
-###转换
+刚使用 JSPatch 经常会对 NSString / NSArray / NSDictionary / NSDate 这四个类的使用感到迷惑，因为 JS 语言本身有对应的这四个类型，会跟 OC 的这四个类混淆。要避免混淆，要弄清楚两点：
 
-在 JSPatch 脚本里有 **两种** 字符串，一种是在 JS 定义的
- JS String，另一种是从 OC 传过来的 NSString 对象：
+1.需要认清这四个类有 JS 跟 OC **两种**类型，
+
 ```objc
 //OC
 @implementation JPTestObject
 + (NSString *)name {
   return @"I'm NSString";
 }
++ (NSMutableDictionary *)info {
+  return @{@"k": @"v"};
+}
++ (NSArray *)users {
+  return @[@"alex", @"bang", @"cat"];
+}
 @end
 ```
 
 ```js
+var ocStr = JPTestObject.name();
+var ocInfo = JPTestObject.info();
+var ocUsers = JPTestObject.users();
+
+//以上三个是从 OC 返回的 OC 对象，可以调用 OC 方法：
+ocStr.rangeOfString("I'm");   //OK
+ocInfo.addObject_forKey("a", "b");   //OK
+ocUsers.firstObject();    //OK
+
+///////////////////////////////////////
 
 var str = "I'm JS String";
-var ocStr = JPTestObject.name();
+var info = @{"k": "v"};
+var users = ["alex", "bang", "cat"];
 
-str.rangeOfString("I'm");  //crash, str 是 JS字符串，没有rangeOfString方法
-ocStr.rangeOfString("I'm");  //OK
-
-var concatStr = str + " in JSPatch";  //OK JS字符串可以拼接，变成"I'm JS String in JSPatch"
-var contactOCStr = ocStr + " in JSPatch";  //错误，ocStr不能当成JS字符串去拼接
+//以上三个是 JS 对象，不能调用 OC 方法：
+str.rangeOfString("I'm");   //crash
+str.addObject_forKey("a", "b");   //crash
+str.firstObject();    //crash
 ```
 
-NSString 对象和 JS String 可以互转：
+2.若要 **用 JS 语法操作这些类型**，要确保它是 JS 对象。
+
 ```js
-//NSString可通过 .toJS() 转为 JS String：
-var ocToJSStr = ocStr.toJS();
-var contactOCStr2 = ocToJSStr + " in JSPatch";  //OK，ocToJSStr是JS字符串，可以用于拼接。
+//错误：ocStr 不是 JS 对象，不能用 JS 语法拼接字符串
+var newStr = ocStr + "js string";   
 
-//JS String 可以转为 NSString 对象：
-var jsToOCStr = NSString.alloc().initWithString(str);
-jsToOCStr.rangeOfString("I'm");  //OK
+//正确：已用 .toJS() 接口转为 JS 对象，可以用 JS语法操作
+var transStr = ocStr.toJS();
+var newStr = transStr + "js string";  
+
+
+//错误：ocUsers 不是 JS 对象，不能用[]语法，也不能用 JS 语法遍历
+var firstUser = ocUser[0];
+for (var i = 0; i < ocUsers.length; i ++) {
+  var user = ocUsers[i];
+}
+
+
+//正确：已用 .toJS() 接口转为 JS 对象，可以用 JS语法操作
+var transArr = ocUsers.toJS();
+var firstUser = ocUser[0];
+for (var i = 0; i < transArr.length; i ++) {
+  var user = transArr[i];
+}
 ```
 
-JS String传入 OC 方法后会自动转为 OC 里的 NSString 对象，不需要额外做处理：
-```
-var ocStr = NSMutableString.alloc().init();
-var jsStr = "jspatch";
-ocStr.appendString(jsStr); //JS String 直接传入 OC
-```
 
-### stringWithFormat
+## stringWithFormat
 
-需要注意的是在 JSPatch **不支持**调用 `[NSString stringWithFormat:@""]` 方法，原因是这是参数个数可变方法，JSPatch 原理是通过 NSInvocation 动态调用方法，而 NSInvocation 不支持可变参数，参见[官方文档](https://developer.apple.com/library/mac/documentation/Cocoa/Reference/Foundation/Classes/NSInvocation_Class/index.html)。
+在 JSPatch **不支持**调用 `[NSString stringWithFormat:@""]` 方法，原因是这是参数个数可变方法，JSPatch 原理是通过 NSInvocation 动态调用方法，而 NSInvocation 不支持可变参数，参见[官方文档](https://developer.apple.com/library/mac/documentation/Cocoa/Reference/Foundation/Classes/NSInvocation_Class/index.html)。
 
-若需要拼接字符串，请把 NSString 对象全转为 JS String 后在 JS 语法下拼接，在 JS 语法下数字也可以直接用运算符拼接：
+若需要拼接字符串，请把 NSString 对象全转为 JS String 后在 JS 语法下拼接。另外在 JS 语法下数字也可以直接用运算符拼接：
 
 ```
 OC:
@@ -56,38 +81,6 @@ NSString *ret = [NSString stringWithFormat:@"name:%@ age:(%d)", @"alex", @"12"];
 JS:
 var ret = "name:" + "alex" + " age:(" + 12 + ")";
 ```
-
-##NSArray / NSDictionary / NSDate 相关问题
-
-NSArray / NSDictionary / NSDate 与上述 NSString 一样，在 JSPatch 都存在两种对象，JS 有原生的 Array / Dictionary object / Date，分别与这三个 OC 对象对应，与 NSString 一样，从 OC 传过来的就是 OC 对象，在 JS 生成的就是 JS 原生对象，同样可以通过 `.toJS()` 以及 OC 对象的初始化方法互转。
-
-```objc
-//OC
-@implementation JPTestObject
-+ (NSArray *)returnNSArray {
-    return @[@"Objective-C", @"Swift"];
-}
-@end
-```
-```js
-var ocArray = JPTestObject.returnNSArray()    //OC返回的NSArray对象
-var array = ["Objective-C", "Swift"]  //JS原生数组
-
-var str = array[0];   //正确，JS原生数组可以用下标方式取值
-var str = ocArray[0]; //错误，得到的是一个不正确的对象，不要使用下标的方式获取 NSArray / NSDictionary 对象。
-
-array.objectAtIndex(0);  //错误，JS原生数组不能调用 NSArray 方法
-ocArray.objectAtIndex(0);  //正确
-
-//互转：
-var ocToJSArr = ocArray.toJS()
-var jsToOCArr = NSArray.alloc().initWithArray(array)
-
-var str = ocToJSArr[0]  //正确
-jsToOCArr.objectAtIndex(0)  //正确
-```
-
-NSDictionary 与 NSDate 同理。
 
 ##NSNumber 相关问题
 
