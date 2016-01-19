@@ -68,7 +68,72 @@ methodB: function() {
 }
 ```
 
-此接口除了用于解决主线程卡顿问题，还可以用于解决因 JavaScriptCore 锁导致的死锁问题。
+
+##死锁例子
+
+此接口除了用于解决主线程卡顿问题，还可以用于解决因 JavaScriptCore 锁导致的死锁问题。下面举个死锁的例子：
+
+```objc
+@implementation AppDelegate
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions 
+{
+	ClassA* obj = [[ClassA alloc] init];
+	dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+		//A线程
+	    @synchronized(obj) {	//X锁
+	        sleep(3);
+	        [obj methodA];   //methodA被JS替换，调用会进JS，请求JSCore的锁
+	    }
+	});
+
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(2 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+		//B线程
+	    [obj methodA];  //methodA被JS替换，调用会进JS，请求JSCore的锁
+	});
+}
+@end
+
+
+@implementation ClassA
+- (void)methodA
+{
+}
+- (void)methodB
+{
+    @synchronized(self) {	//X锁
+        int a = 0;
+    }
+}
+@end
+```
+
+```js
+defineClass('ClassA', {
+    methodA: function() {
+        self.methodB()   //调用到OC，
+    },
+})
+```
+
+上述调用顺序：
+A线程 -> 加X锁 ->              -> 进JS(等待B线程JS锁释放)                            
+B线程         -> 进JS(JS加锁)                          -> 调用 OC 方法，等待X锁释放
+
+A线程和B线程都在等待对方的锁释放，导致死锁。对此可以改成 performSelectorInOC 的方式调用解决死锁问题：
+
+```js
+defineClass('ClassA', {
+    methodA: function() {
+        self.performSelectorInOC('methodB', [], function(ret){});
+    },
+})
+```
+
+调用顺序和锁的关系就变成：
+
+A线程 -> 加X锁 ->                                               -> 进JS -> 退JS 释放X锁                            
+B线程         -> 进JS(JS加锁) -> 退JS(JS解锁) -> 调methodB 等待X锁                       -> 拿到X锁执行完毕
+
 
 ##注意点
 
