@@ -1,0 +1,1 @@
+- (void)requestUrl:(NSString *)url param:(NSDictionary *)dict {}
