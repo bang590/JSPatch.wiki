@@ -116,8 +116,8 @@ defineClass('ClassA', {
 ```
 
 上述调用顺序：
-A线程 -> 加X锁 ->　　　　　　　　-> 进JS(等待B线程JS锁释放)                            
-B线程　　　　　 -> 进JS(JS加锁) 　　　　　　　　　　　　　　-> 调用 OC 方法，等待X锁释放
+
+![](images/deadlock1.png)
 
 A线程和B线程都在等待对方的锁释放，导致死锁。对此可以改成 performSelectorInOC 的方式调用解决死锁问题：
 
@@ -131,9 +131,7 @@ defineClass('ClassA', {
 
 调用顺序和锁的关系就变成：
 
-A线程 -> 加X锁 -> 　　　　　　　　　　　　　　　　　　　　　　　　　　　　-> 进JS -> 退JS 释放X锁                            
-B线程 　　　　 -> 进JS(JS加锁) -> 退JS(JS解锁) -> 调methodB 等待X锁　　　　　　　　　　　　　　-> 拿到X锁执行完毕
-
+![](images/deadlock2.png)
 
 ##注意点
 
