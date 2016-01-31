@@ -158,19 +158,6 @@ defineClass('JPTestObject', {
 
 没有被 JS 引用过的 OC 对象不受影响。更多讨论见 [#69](https://github.com/bang590/JSPatch/issues/69)
 
-## dealloc问题
-
-在 JSPatch 脚本不能替换 `-dealloc` 方法。原因：
-
-在调用到 JS 替换的 deadlock 方法时，按目前流程会把当前对象包装成 weakObject 传给 JS，在包装的过程会出现以下crash：
-```
-Cannot form weak reference to instance (0x7fb74ac26270) of class JPTestObject. It is possible that this object was over-released, or is in the process of deallocation.
-```
-
-意思是在 dealloc 过程中对象不能赋给一个 weak 变量，无法包装成一个 weakObject 给 JS。
-
-若在这里不包装当前调用对象，或不传任何对象给 JS，就可以成功执行到 JS 上替换的 dealloc 方法，但这时没有调用原生 dealloc 方法，此对象不会释放成功，会造成内存泄露。若在执行完 JS 的 dealloc 方法后再强制调用一遍原 OC 的 dealloc 方法，会crash，原因猜测是 ARC 对 dealloc 这个方法做了处理，当调用的函数名是 `dealloc` 时会做一些做，而我们替换了 dealloc 方法后原生的 dealloc 方法名就变成了 `_JPdealloc`，调用这个方法时没有进入到 ARC 的一些处理逻辑里。
-
 ## 其他
 
 [如何获取和修改property](https://github.com/bang590/JSPatch/wiki/defineClass%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3#property)  
