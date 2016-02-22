@@ -417,7 +417,7 @@ JSPatch支持直接在defineClass里的实例方法里直接使用 self 关键�
 ```
 defineClass("JPViewController: UIViewController", {
   viewDidLoad: function() {
-    self.super.viewDidLoad()
+    self.super().viewDidLoad()
   },
 }
 ```
