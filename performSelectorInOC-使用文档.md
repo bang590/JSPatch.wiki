@@ -124,7 +124,7 @@ A线程和B线程都在等待对方的锁释放，导致死锁。对此可以改
 ```js
 defineClass('ClassA', {
     methodA: function() {
-        self.performSelectorInOC('methodB', [], function(ret){});
+        return self.performSelectorInOC('methodB', [], function(ret){});
     },
 })
 ```
