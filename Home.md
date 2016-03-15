@@ -14,6 +14,9 @@
 [Adding new extensions](https://github.com/bang590/JSPatch/wiki/Adding-new-extensions)  
 [Usage of JPMemory](https://github.com/bang590/JSPatch/wiki/Usage-of-JPMemory)  
 
+###Articles
+[Integrate JSPatch Practise](http://www.kidneyband.com/?p=51)  
+
 ##Chinese
 
 ###工具
