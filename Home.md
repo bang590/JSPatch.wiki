@@ -19,12 +19,8 @@
 
 ##Chinese
 
-###工具
-[JSPatch代码自动转换](https://github.com/bang590/JSPatchConvertor)  
-
 ###文档
-[基础用法](https://github.com/bang590/JSPatch/wiki/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95)  
-[defineClass使用文档](https://github.com/bang590/JSPatch/wiki/defineClass%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
+[JSPatch 基础用法](https://github.com/bang590/JSPatch/wiki/JSPatch-基础用法)  
 [JSPatch 常见问题](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)  
 
 
@@ -48,6 +44,9 @@
 [JSPatch 源码分析(from daixunry)](http://www.jianshu.com/p/69f7623c13b7)  
 [JSPatch 使用小记(from dsxNiubility)](http://www.cnblogs.com/dsxniubility/p/5080875.html)   
 
+###工具
+[JSPatch代码自动转换](https://github.com/bang590/JSPatchConvertor)  
+[JSPatch平台](http://jspatch.com)  
 ###联系
 
 Email: bang590@gmail.com  
