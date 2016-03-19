@@ -7,23 +7,34 @@
 > &nbsp;&nbsp;&nbsp;[参数传递](#%E5%8F%82%E6%95%B0%E4%BC%A0%E9%80%92)  
 > &nbsp;&nbsp;&nbsp;[Property](#property)  
 > &nbsp;&nbsp;&nbsp;[方法名转换](#%E6%96%B9%E6%B3%95%E5%90%8D%E8%BD%AC%E6%8D%A2)  
-> [3.特殊类型](#3-%E7%89%B9%E6%AE%8A%E7%B1%BB%E5%9E%8B)  
+> [3.defineClass](#3-defineClass)  
+> &nbsp;&nbsp;&nbsp;[API](#api)  
+> &nbsp;&nbsp;&nbsp;[覆盖方法](#覆盖方法)  
+> &nbsp;&nbsp;&nbsp;[覆盖类方法](#覆盖类方法)  
+> &nbsp;&nbsp;&nbsp;[Super](#Super)  
+> &nbsp;&nbsp;&nbsp;[Property](#Property)  
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[获取/修改 OC 定义的 Property](##%E8%8E%B7%E5%8F%96%E4%BF%AE%E6%94%B9-oc-%E5%AE%9A%E4%B9%89%E7%9A%84-property)  
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[动态新增 Property](#%E5%8A%A8%E6%80%81%E6%96%B0%E5%A2%9E-property)  
+> &nbsp;&nbsp;&nbsp;[私有成员变量](#私有成员变量)  
+> &nbsp;&nbsp;&nbsp;[添加新方法](#添加新方法)  
+> &nbsp;&nbsp;&nbsp;[Protocol](#Protocol)  
+> [4.特殊类型](#4-%E7%89%B9%E6%AE%8A%E7%B1%BB%E5%9E%8B)  
 > &nbsp;&nbsp;&nbsp;[Struct](#struct)  
 > &nbsp;&nbsp;&nbsp;[Selector](#selector)  
 > &nbsp;&nbsp;&nbsp;[nil](#nil)  
-> [4.NSArray / NSString / NSDictionary](#4-nsarray--nsstring--nsdictionary)  
-> [5.Block](#5-block)  
+> [5.NSArray / NSString / NSDictionary](#5-nsarray--nsstring--nsdictionary)  
+> [6.Block](#6-block)  
 > &nbsp;&nbsp;&nbsp;[block传递](#block-%E4%BC%A0%E9%80%92)  
 > &nbsp;&nbsp;&nbsp;[block 里使用 self 变量](#block-%E9%87%8C%E4%BD%BF%E7%94%A8-self-%E5%8F%98%E9%87%8F)  
 > &nbsp;&nbsp;&nbsp;[限制](#%E9%99%90%E5%88%B6)  
-> [6.__weak / __strong](#6-__weak--__strong)  
-> [7.GCD](#7-gcd)  
-> [8.传递 id* 参数](#8-%E4%BC%A0%E9%80%92-id-%E5%8F%82%E6%95%B0)  
-> [9.常量、枚举、宏、全局变量](#9-%E5%B8%B8%E9%87%8F%E6%9E%9A%E4%B8%BE%E5%AE%8F%E5%85%A8%E5%B1%80%E5%8F%98%E9%87%8F)  
+> [7.__weak / __strong](#7-__weak--__strong)  
+> [8.GCD](#8-gcd)  
+> [9.传递 id* 参数](#9-%E4%BC%A0%E9%80%92-id-%E5%8F%82%E6%95%B0)  
+> [10.常量、枚举、宏、全局变量](#10-%E5%B8%B8%E9%87%8F%E6%9E%9A%E4%B8%BE%E5%AE%8F%E5%85%A8%E5%B1%80%E5%8F%98%E9%87%8F)  
 > &nbsp;&nbsp;&nbsp;[常量/枚举](#%E5%B8%B8%E9%87%8F%E6%9E%9A%E4%B8%BE)  
 > &nbsp;&nbsp;&nbsp;[宏](#%E5%AE%8F)  
 > &nbsp;&nbsp;&nbsp;[全局变量](#%E5%85%A8%E5%B1%80%E5%8F%98%E9%87%8F)  
-> [10.Swift](#10-swift) 
+> [11.Swift](#11-swift) 
  
 
 ##1. require
@@ -95,8 +106,244 @@ var indexPath = require('NSIndexPath').indexPathForRow_inSection(0, 1);
 JPObject.__privateMethod()
 ```
 
+## 3.defineClass
 
-##3. 特殊类型
+###API
+
+`defineClass(classDeclaration, instanceMethods, classMethods)`
+
+@param `classDeclaration`: 字符串，类名/父类名和Protocol  
+@param `instanceMethods`: 要添加或覆盖的实例方法  
+@param `classMethods`: 要添加或覆盖的类方法  
+
+### 覆盖方法
+
+1.在 defineClass 里定义 OC 已存在的方法即可覆盖，方法名规则与调用规则一样，使用 `_` 分隔:
+
+```objc
+// OC
+@implementation JPTestObject
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+}
+@end
+```
+```js
+// JS
+defineClass("JPTableViewController", {
+  tableView_didSelectRowAtIndexPath: function(tableView, indexPath) {
+    ...
+  },
+})
+```
+
+2.使用双下划线 `__` 代表原OC方法名里的下划线 `_` :
+
+```objc
+// OC
+@implementation JPTableViewController
+- (NSArray *) _dataSource {
+}
+@end
+```
+
+```js
+// JS
+defineClass("JPTableViewController", {
+  __dataSource: function() {
+  },
+})
+```
+
+3.在方法名前加 `ORIG` 即可调用未覆盖前的 OC 原方法:
+
+```objc
+// OC
+@implementation JPTableViewController
+- (void) viewDidLoad {
+}
+@end
+```
+
+```js
+// JS
+defineClass("JPTableViewController", {
+  viewDidLoad: function() {
+     self.ORIGviewDidLoad();
+  },
+})
+```
+
+### 覆盖类方法
+
+`defineClass()` 第三个参数就是要添加或覆盖的类方法，规则与上述覆盖实例方法一致：
+
+```objc
+// OC
+@implementation JPTestObject
++ (void)shareInstance
+{
+}
+@end
+```
+```js
+// JS
+defineClass("JPTableViewController", {
+  //实例方法
+}, {
+  //类方法
+  shareInstance: function() {
+    ...
+  },
+})
+```
+
+### Super
+
+使用 `self.super()` 接口代表 super 关键字，调用 super 方法:
+
+```js
+// JS
+defineClass("JPTableViewController", {
+  viewDidLoad: function() {
+     self.super().viewDidLoad();
+  }
+})
+```
+
+### Property
+#### 获取/修改 OC 定义的 Property
+用调用 getter / setter 的方式获取/修改已在 OC 定义的 Property:
+
+```objc
+// OC
+@interface JPTableViewController
+@property (nonatomic) NSArray *data;
+@end
+@implementation JPTableViewController
+@end
+```
+```js
+// JS
+defineClass("JPTableViewController", {
+  viewDidLoad: function() {
+     var data = self.data()     //get property value
+     self.setData(data.toJS().push("JSPatch")     //set property value
+  },
+})
+```
+#### 动态新增 Property
+若要在 JS 为类新增 Property，可以使用 `getProp()` 和 `setProp_forKey()` 这两个接口。
+
+注意 `getProp()` 无法获取在 OC 定义的 Property，只能获取在 JS 通过 `setProp_forKey()` 接口设置的 Property。
+
+```objc
+// OC
+@interface JPTableViewController
+@end
+@implementation JPTableViewController
+@end
+```
+```js
+// JS
+defineClass("JPTableViewController", {
+  init: function() {
+     self = self.super().init()
+     self.setProp_forKey("JSPatch", "data")     //添加新的 Property (id data)
+     return self;
+  },
+  viewDidLoad: function() {
+     var data = self.getProp("data")     //获取新的 Property 值
+  },
+})
+```
+
+###私有成员变量
+
+使用 `valueForKey()` 和 `setValue_forKey()` 获取/修改私有成员变量:
+
+```objc
+// OC
+@implementation JPTableViewController {
+     NSArray *_data;
+}
+@end
+```
+```js
+// JS
+defineClass("JPTableViewController", {
+  viewDidLoad: function() {
+     var data = self.valueForKey("_data")     //get member variables
+     self.setValue_forKey(["JSPatch"], "_data")     //set member variables
+  },
+})
+```
+
+### 添加新方法
+
+可以给一个类随意添加 OC 未定义的方法，但所有的参数类型都是 `id`:
+
+```objc
+// OC
+@implementation JPTableViewController
+- (void)viewDidLoad
+{
+     NSString* data = [self dataAtIndex:@(1)];
+     NSLog(@"%@", data);      //output: Patch
+}
+@end
+```
+```js
+// JS
+var data = ["JS", "Patch"]
+defineClass("JPTableViewController", {
+  dataAtIndex: function(idx) {
+     return idx < data.length ? data[idx]: ""
+  }
+})
+```
+若新增的方法属于 Protocol 里的接口，需要在 defineClass 的类声明参数里指明实现的 Protocol，详见下文。
+
+### Protocol
+可以在定义时让一个类实现某些 Protocol 接口，写法跟 OC 一样:
+
+```js
+defineClass("JPViewController: UIViewController<UIScrollViewDelegate, UITextViewDelegate>", {
+
+})
+```
+
+这样做的作用是，当添加 Protocol 里定义的方法，而类里没有实现的方法时，参数类型不再全是 `id`，而是自动转为 Protocol 里定义的类型:
+
+```objc
+@protocol UIAlertViewDelegate <NSObject>
+...
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex;
+...
+@end
+```
+
+```js
+defineClass("JPViewController: UIViewController <UIAlertViewDelegate>", {
+  viewDidAppear: function(animated) {
+    var alertView = require('UIAlertView')
+      .alloc()
+      .initWithTitle_message_delegate_cancelButtonTitle_otherButtonTitles(
+        "Alert",
+        self.dataSource().objectAtIndex(indexPath.row()), 
+        self, 
+        "OK", 
+        null
+      )
+     alertView.show()
+  }
+  alertView_clickedButtonAtIndex: function(alertView, buttonIndex) {
+    console.log('clicked index ' + buttonIndex)
+  }
+})
+```
+
+##4. 特殊类型
 
 ### Struct
 
@@ -164,7 +411,7 @@ if (!rawData){}
 在JSPatch.js源码里_formatOCToJS方法对undefined,null,isNil转换成了false。
 ```
 
-##4. NSArray / NSString / NSDictionary
+##5. NSArray / NSString / NSDictionary
 
 NSArray / NSString / NSDictionary 不会自动转成对应的JS类型，像普通 NSObject 一样使用它们:
 
@@ -207,7 +454,7 @@ dict = dict.toJS()
 console.log(dict['name'])    //output: JSPatch
 ```
 
-##5. Block
+##6. Block
 
 ###block 传递
 
@@ -309,7 +556,7 @@ defineClass('JPTestObject', {
 });
 ```
 
-##6. __weak / __strong
+##7. __weak / __strong
 
 可以在 JS 通过 `__weak()` 声明一个 weak 变量，主要用于避免循环引用。
 
@@ -339,7 +586,7 @@ self.setCompleteBlock(block(function(){
     strongSelf.blabla();
 }))
 ```
-##7. GCD
+##8. GCD
 
 使用 `dispatch_after()` `dispatch_async_main()` `dispatch_sync_main()` `dispatch_async_global_queue()` 接口调用GCD方法:
 
@@ -370,7 +617,7 @@ dispatch_async_global_queue(function(){
 })
 ```
 
-##8. 传递 `id*` 参数
+##9. 传递 `id*` 参数
 
 如果你需要传递 `id*` 参数，像 `NSURLConnection` 里的这个接口里的 `NSError **`:
 ```objc
@@ -409,7 +656,7 @@ releaseTmpObj(pError)
 free(pError)
 ```
 
-##9. 常量、枚举、宏、全局变量
+##10. 常量、枚举、宏、全局变量
 ###常量/枚举
 Objective-C 里的常量/枚举不能直接在 JS 上使用，可以直接在 JS 上用具体值代替：
 
@@ -479,7 +726,7 @@ static NSString *name;
 var name = JPTestObject.name() //拿到全局变量值
 ```
 
-##10. Swift
+##11. Swift
 
 使用 `defineClass()` 覆盖 Swift 类时，类名应为 `项目名.原类名`，例如项目 demo 里用 Swift 定义了 ViewController 类，在 JS 覆盖这个类方法时要这样写：
 
