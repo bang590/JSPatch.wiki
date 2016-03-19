@@ -21,7 +21,7 @@
 
 ###文档
 [JSPatch 基础用法](https://github.com/bang590/JSPatch/wiki/JSPatch-基础用法)  
-[JSPatch 常见问题](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)  
+[常见问题](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)  
 
 
 [JS 断点调试](https://github.com/bang590/JSPatch/wiki/JS-%E6%96%AD%E7%82%B9%E8%B0%83%E8%AF%95)  
