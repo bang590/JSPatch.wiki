@@ -109,7 +109,7 @@ JPObject.__privateMethod()
 ## 3.defineClass
 
 ###API
-
+qqqq
 `defineClass(classDeclaration, instanceMethods, classMethods)`
 
 @param `classDeclaration`: 字符串，类名/父类名和Protocol  
