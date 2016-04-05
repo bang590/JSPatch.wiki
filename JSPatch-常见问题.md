@@ -61,7 +61,7 @@ for (var i = 0; i < ocUsers.length; i ++) {
 
 //正确：已用 .toJS() 接口转为 JS 对象，可以用 JS语法操作
 var transArr = ocUsers.toJS();
-var firstUser = ocUser[0];
+var firstUser = transArr[0];
 for (var i = 0; i < transArr.length; i ++) {
   var user = transArr[i];
 }
