@@ -735,3 +735,12 @@ defineClass('demo.ViewController', {})
 ```
 
 另外注意：Swift 类需要继承 `NSObject` 才能被调用和替换，若不是继承 NSObject，需要把要类/属性/方法等声明前面加上 `@objc` 修饰符，详见[这里](http://swifter.tips/objc-dynamic/)。
+
+##12. 加载动态库
+
+对于 iOS 内置的动态库，若原 APP 里没有加载，可以通过以下方式动态加载，以加载 `SafariServices.framework` 为例：
+```
+var bundle = NSBundle.bundleWithPath("/System/Library/Frameworks/SafariServices.framework");
+bundle.load();
+```
+加载后就可以使用 `SafariServices.framework` 了。
