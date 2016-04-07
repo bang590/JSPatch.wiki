@@ -34,8 +34,8 @@
 > &nbsp;&nbsp;&nbsp;[常量/枚举](#%E5%B8%B8%E9%87%8F%E6%9E%9A%E4%B8%BE)  
 > &nbsp;&nbsp;&nbsp;[宏](#%E5%AE%8F)  
 > &nbsp;&nbsp;&nbsp;[全局变量](#%E5%85%A8%E5%B1%80%E5%8F%98%E9%87%8F)  
-> [11.Swift](#11-swift) 
-> [12.加载动态库](#12-加载动态库) 
+> [11.Swift](#11-swift)  
+> [12.加载动态库](#12-加载动态库)  
  
 ##1. require
 在使用Objective-C类之前需要调用 `require('className’)` :
