@@ -135,7 +135,7 @@ defineClass('ClassA', {
 
 ##UIWebView例子
 
-JSPatch 和 UIWebView 都使用了 JavaScriptCore，在 JSPatch 里第一次初始化 UIWebView (在原生 OC 代码没有初始化过 UIWebView)，就会出现 JavaScriptCore 冲突的问题，导致意想不到的结果。遇到这个问题同样可以用 .performSelectorInOC 接口解决：
+JSPatch 和 UIWebView 都使用了 JavaScriptCore，在 JSPatch 里第一次初始化 UIWebView (在原生 OC 代码没有初始化过 UIWebView)，就会出现 JavaScriptCore 冲突的问题，导致意想不到的结果。遇到这个问题同样可以用 `.performSelectorInOC` 接口解决：
 
 ```
 defineClass("JPViewController", {
