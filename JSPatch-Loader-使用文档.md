@@ -21,6 +21,7 @@ JSPatch Loader 做的事情包括：
 ##使用
 
 使用流程是：
+
 1. 通过 `tools/pack.php` 这个脚本打包需要下发的文件。
 2. 手动上传打包后的文件到自己的服务器指定位置（`${rootUrl}/${appVersion}/${patchFile}`）
 3. 客户端调用相关接口下载/执行上述脚本文件。
