@@ -7,6 +7,8 @@
 [JSPatch Loader 使用文档](https://github.com/bang590/JSPatch/wiki/JSPatch-Loader-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
 [defineProtocol 使用文档](https://github.com/bang590/JSPatch/wiki/defineProtocol-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
 [JPCleaner 即时撤回脚本](https://github.com/bang590/JSPatch/wiki/JPCleaner-%E5%8D%B3%E6%97%B6%E6%92%A4%E5%9B%9E%E8%84%9A%E6%9C%AC)  
+  
+[使用 JSPatch 开发功能模块](https://github.com/bang590/JSPatch/wiki/使用-JSPatch-开发功能模块)
 
 ####扩展文档
 [JPMemory 使用文档](https://github.com/bang590/JSPatch/wiki/JPMemory-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
