@@ -47,6 +47,10 @@
 ###工具
 [JSPatch代码自动转换](https://github.com/bang590/JSPatchConvertor)  
 [JSPatch平台](http://jspatch.com)  
+
+###在使用JSPatch的产品
+[http://using.jspatch.org/](http://using.jspatch.org/)
+
 ###联系
 
 Email: bang590@gmail.com  
