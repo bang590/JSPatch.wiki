@@ -741,10 +741,11 @@ require('demo.ViewController')
 ```
 
 需要注意几点：
-1. 若要调用和替换原生 Swift 类的方法和属性，需要在 Swift 每一个方法和属性前加 `dynamic` 关键字。
-2. 继承自 `NSObject` 的 Swift 类，其继承自父类的方法和属性可以在 JS 调用，其他自定义方法和属性同样需要加 `dynamic` 关键字才行。
-3. 若方法的参数/属性类型为 Swift 特有(如 Character / Tuple)，则此方法和属性无法通过 JS 调用。
-4. Swift 项目在 JSPatch 新增类与 OC 无异，可以正常使用。
+
+1. 若要调用和替换原生 Swift 类的方法和属性，需要在 Swift 每一个方法和属性前加 `dynamic` 关键字。  
+2. 继承自 `NSObject` 的 Swift 类，其继承自父类的方法和属性可以在 JS 调用，其他自定义方法和属性同样需要加 `dynamic` 关键字才行。  
+3. 若方法的参数/属性类型为 Swift 特有(如 Character / Tuple)，则此方法和属性无法通过 JS 调用。  
+4. Swift 项目在 JSPatch 新增类与 OC 无异，可以正常使用。  
 
 详见[这篇文章](https://mp.weixin.qq.com/s?__biz=MzA3ODg4MDk0Ng==&mid=403153173&idx=1&sn=c631f95b28a0eb4b842a9494e43a30e5&scene=1&srcid=0411nXUTkQ6iwljBxNeAy5jg&key=b28b03434249256b60dcb9aea88dce40e7a1ee0e66963b948073d936b9786aa8046c2a3ba77f72f6cd452d879551fca7&ascene=0&uin=MTIwODIw&devicetype=iMac+MacBookPro12%2C1+OSX+OSX+10.10.5+build(14F1713)&version=11020201&pass_ticket=pKQWNzQ2V2dg3tSKmDrWNBPOSe7PPshsFTP6OHAGVys%3D)
 
