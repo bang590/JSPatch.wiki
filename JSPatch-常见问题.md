@@ -37,8 +37,8 @@ var users = ["alex", "bang", "cat"];
 
 //以上三个是 JS 对象，不能调用 OC 方法：
 str.rangeOfString("I'm");   //crash
-str.addObject_forKey("a", "b");   //crash
-str.firstObject();    //crash
+info.addObject_forKey("a", "b");   //crash
+users.firstObject();    //crash
 ```
 
 2.若要**用JS语法操作**这些类型，要确保它是 JS 对象。
