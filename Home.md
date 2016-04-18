@@ -29,8 +29,8 @@
 [JSPatch 使用小记(from dsxNiubility)](http://www.cnblogs.com/dsxniubility/p/5080875.html)   
 
 ###工具
-[JSPatchX](https://github.com/bang590/JSPatchX) (XCode 代码补全插件)  
-[JSPatch Convertor](https://github.com/bang590/JSPatchConvertor) (OC->JS 代码自动转换工具)  
+[JSPatchX (XCode 代码补全插件)](https://github.com/bang590/JSPatchX)   
+[JSPatch Convertor (OC->JS 代码自动转换工具)](https://github.com/bang590/JSPatchConvertor)   
 [JSPatch平台](http://jspatch.com)  
 
 ###在使用JSPatch的产品
@@ -42,9 +42,6 @@ Email: bang590@gmail.com
 QQ群: 207283178
 
 ##English
-
-###Tool
-[JSPatch Convertor](https://github.com/bang590/JSPatchConvertor)  
 
 ###Documents
 
@@ -59,3 +56,7 @@ QQ群: 207283178
 
 ###Articles
 [Integrate JSPatch Practise](http://www.kidneyband.com/?p=51)  
+
+###Tool
+[JSPatch Convertor](https://github.com/bang590/JSPatchConvertor)  
+[JSPatchX (XCode Plugin)](https://github.com/bang590/JSPatchX)
