@@ -29,7 +29,8 @@
 [JSPatch 使用小记(from dsxNiubility)](http://www.cnblogs.com/dsxniubility/p/5080875.html)   
 
 ###工具
-[JSPatch代码自动转换](https://github.com/bang590/JSPatchConvertor)  
+[JSPatchX](https://github.com/bang590/JSPatchX) (XCode 代码补全插件)  
+[JSPatch Convertor](https://github.com/bang590/JSPatchConvertor) (OC->JS 代码自动转换工具)  
 [JSPatch平台](http://jspatch.com)  
 
 ###在使用JSPatch的产品
