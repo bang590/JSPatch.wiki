@@ -41,6 +41,11 @@
 Email: bang590@gmail.com  
 QQ群: 207283178
 
+###支持 JSPatch
+
+JSPatch 是个人项目，采用 MIT 许可的开源项目，使用完全免费。如果觉得好用，可以[打赏](https://github.com/bang590/JSPatch/wiki/%E6%94%AF%E6%8C%81-JSPatch)表示谢意。
+
+   
 ##English
 
 ###Documents
