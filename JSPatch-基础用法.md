@@ -36,6 +36,7 @@
 > &nbsp;&nbsp;&nbsp;[全局变量](#%E5%85%A8%E5%B1%80%E5%8F%98%E9%87%8F)  
 > [11.Swift](#11-swift)  
 > [12.加载动态库](#12-加载动态库)  
+> [13.调试](#13-调试)
  
 ##1. require
 在使用Objective-C类之前需要调用 `require('className’)` :
@@ -757,3 +758,19 @@ var bundle = NSBundle.bundleWithPath("/System/Library/Frameworks/SafariServices.
 bundle.load();
 ```
 加载后就可以使用 `SafariServices.framework` 了。
+
+##13. 调试
+
+可以使用 `console.log()` 打印一个对象，作用相当于 `NSLog()`，会直接在 XCode 控制台打出。
+
+`console.log()` 支持任意参数，但不支持像 NSLog 这样 `NSLog(@"num:%f", 1.0)` 的拼接：
+
+```
+var view = UIView.alloc().init();
+var str = "test";
+var num = 1;
+console.log(view, str, num)
+console.log(str + num);   //直接在JS拼接字符串
+```
+
+也可以通过 Safari 的调试工具对 JS 进行断点调试，详见 [JS 断点调试](https://github.com/bang590/JSPatch/wiki/JS-%E6%96%AD%E7%82%B9%E8%B0%83%E8%AF%95)
