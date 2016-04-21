@@ -107,7 +107,7 @@ var indexPath = require('NSIndexPath').indexPathForRow_inSection(0, 1);
 JPObject.__privateMethod()
 ```
 
-## 3.defineClass
+## 3. defineClass
 
 ###API
 
