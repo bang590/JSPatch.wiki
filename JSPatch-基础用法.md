@@ -110,10 +110,11 @@ JPObject.__privateMethod()
 ## 3.defineClass
 
 ###API
-qqqq
-`defineClass(classDeclaration, instanceMethods, classMethods)`
+
+`defineClass(classDeclaration, [properties,] instanceMethods, classMethods)`
 
 @param `classDeclaration`: 字符串，类名/父类名和Protocol  
+@param `properties`: 新增property，字符串数组，可省略
 @param `instanceMethods`: 要添加或覆盖的实例方法  
 @param `classMethods`: 要添加或覆盖的类方法  
 
@@ -234,27 +235,21 @@ defineClass("JPTableViewController", {
 })
 ```
 #### 动态新增 Property
-若要在 JS 为类新增 Property，可以使用 `getProp()` 和 `setProp_forKey()` 这两个接口。
 
-注意 `getProp()` 无法获取在 OC 定义的 Property，只能获取在 JS 通过 `setProp_forKey()` 接口设置的 Property。
 
-```objc
-// OC
-@interface JPTableViewController
-@end
-@implementation JPTableViewController
-@end
-```
+可以在 `defineClass()` 第二个参数为类新增 property，格式为字符串数组，使用时与 OC property 接口一致：
+
 ```js
-// JS
-defineClass("JPTableViewController", {
+defineClass("JPTableViewController", ['data', 'totalCount'], {
   init: function() {
      self = self.super().init()
-     self.setProp_forKey("JSPatch", "data")     //添加新的 Property (id data)
-     return self;
+     self.setData(["a", "b"])     //添加新的 Property (id data)
+     self.setTotalCount(2)
+     return self
   },
   viewDidLoad: function() {
-     var data = self.getProp("data")     //获取新的 Property 值
+     var data = self.data()     //获取 Property 值
+     var totalCount = self.totalCount()
   },
 })
 ```
