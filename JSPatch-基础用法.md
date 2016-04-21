@@ -7,7 +7,7 @@
 > &nbsp;&nbsp;&nbsp;[参数传递](#%E5%8F%82%E6%95%B0%E4%BC%A0%E9%80%92)  
 > &nbsp;&nbsp;&nbsp;[Property](#property)  
 > &nbsp;&nbsp;&nbsp;[方法名转换](#%E6%96%B9%E6%B3%95%E5%90%8D%E8%BD%AC%E6%8D%A2)  
-> [3.defineClass](#3-defineClass)  
+> [3.defineClass](#3-defineclass)  
 > &nbsp;&nbsp;&nbsp;[API](#api)  
 > &nbsp;&nbsp;&nbsp;[覆盖方法](#覆盖方法)  
 > &nbsp;&nbsp;&nbsp;[覆盖类方法](#覆盖类方法)  
