@@ -11,6 +11,7 @@
 > &nbsp;&nbsp;&nbsp;[API](#api)  
 > &nbsp;&nbsp;&nbsp;[覆盖方法](#覆盖方法)  
 > &nbsp;&nbsp;&nbsp;[覆盖类方法](#覆盖类方法)  
+> &nbsp;&nbsp;&nbsp;[覆盖 Category 方法](#覆盖-Category-方法)  
 > &nbsp;&nbsp;&nbsp;[Super](#Super)  
 > &nbsp;&nbsp;&nbsp;[Property](#Property)  
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[获取/修改 OC 定义的 Property](##%E8%8E%B7%E5%8F%96%E4%BF%AE%E6%94%B9-oc-%E5%AE%9A%E4%B9%89%E7%9A%84-property)  
@@ -198,6 +199,29 @@ defineClass("JPTableViewController", {
     ...
   },
 })
+```
+
+### 覆盖 C
+ategory 方法
+
+覆盖 Category 方法与覆盖普通方法一样：
+
+```objc
+@implementation UIView (custom)
+- (void)methodA {
+}
++ (void)clsMethodB {
+}
+@end
+```
+```js
+defineClass('UIView', {
+  methodA: function() {
+  }
+}, {
+  clsMethodB: function() {
+  }
+});
 ```
 
 ### Super
