@@ -201,8 +201,7 @@ defineClass("JPTableViewController", {
 })
 ```
 
-### 覆盖 C
-ategory 方法
+### 覆盖 Category 方法
 
 覆盖 Category 方法与覆盖普通方法一样：
 
