@@ -90,15 +90,20 @@ for (var i = 0; i < transArr.length; i ++) {
 
 ## stringWithFormat
 
-在 JSPatch **不支持**调用 `[NSString stringWithFormat:@""]` 方法，原因是这是参数个数可变方法，JSPatch 原理是通过 NSInvocation 动态调用方法，而 NSInvocation 不支持可变参数，参见[官方文档](https://developer.apple.com/library/mac/documentation/Cocoa/Reference/Foundation/Classes/NSInvocation_Class/index.html)。
+JSPatch 支持调用 stringWithFormat，不过所有参数类型都需改为 `%@`:
 
-若需要拼接字符串，请把 NSString 对象全转为 JS String 后在 JS 语法下拼接。另外在 JS 语法下数字也可以直接用运算符拼接：
-
+```objc
+//OC
+[NSString stringWithFormat:@"name:%@, age:%d", @"alex", 12];
 ```
-OC:
-NSString *ret = [NSString stringWithFormat:@"name:%@ age:(%d)", @"alex", @"12"];
+```js
+//JS
+NSString.stringWithFormat("name:%@, age:%@", "alex", 12);
+```
 
-JS:
+虽然支持 `stringWithFormat`，但还是建议使用 JS 语法拼接字符串：
+
+```js
 var ret = "name:" + "alex" + " age:(" + 12 + ")";
 ```
 
