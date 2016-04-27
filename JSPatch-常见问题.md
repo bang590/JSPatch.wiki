@@ -1,3 +1,23 @@
+## 索引
+
+[字符串 / 数组 / 字典 操作问题](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#%E5%AD%97%E7%AC%A6%E4%B8%B2--%E6%95%B0%E7%BB%84--%E5%AD%97%E5%85%B8-%E6%93%8D%E4%BD%9C%E9%97%AE%E9%A2%98)  
+[stringWithFormat](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#stringwithformat)  
+[NSNumber 相关问题](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#nsnumber-%E7%9B%B8%E5%85%B3%E9%97%AE%E9%A2%98)  
+[for...in](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#forin)  
+[block 相关问题](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#block-%E7%9B%B8%E5%85%B3%E9%97%AE%E9%A2%98)  
+[内存释放问题](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#%E5%86%85%E5%AD%98%E9%87%8A%E6%94%BE%E9%97%AE%E9%A2%98)  
+
+[如何获取和修改property](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#%E8%8E%B7%E5%8F%96%E4%BF%AE%E6%94%B9-oc-%E5%AE%9A%E4%B9%89%E7%9A%84-property)  
+[如何获取和修改私有变量](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#%E7%A7%81%E6%9C%89%E6%88%90%E5%91%98%E5%8F%98%E9%87%8F)  
+[如何修改类方法](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#%E8%A6%86%E7%9B%96%E7%B1%BB%E6%96%B9%E6%B3%95)  
+[如何调用 super 方法](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#super)  
+[带下划线的方法如何调用]  (https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#%E6%96%B9%E6%B3%95%E5%90%8D%E8%BD%AC%E6%8D%A2)/[如何替换](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#%E8%A6%86%E7%9B%96%E6%96%B9%E6%B3%95)  
+[如何传 @selector 参数](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#selector)  
+[如何使用和修改常量/宏/静态变量](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#10-%E5%B8%B8%E9%87%8F%E6%9E%9A%E4%B8%BE%E5%AE%8F%E5%85%A8%E5%B1%80%E5%8F%98%E9%87%8F)  
+[如何用于Swift](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#11-swift)  
+[如何调用 C 函数](https://github.com/bang590/JSPatch/wiki/%E5%88%9B%E5%BB%BA%E6%89%A9%E5%B1%95#%E7%A4%BA%E4%BE%8B%E6%B7%BB%E5%8A%A0c%E5%87%BD%E6%95%B0%E6%94%AF%E6%8C%81)  
+[webView 无法使用问题](https://github.com/bang590/JSPatch/wiki/performSelectorInOC-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3#uiwebview%E4%BE%8B%E5%AD%90)  
+
 ## 字符串 / 数组 / 字典 操作问题
 
 刚使用 JSPatch 经常会对 NSString / NSArray / NSDictionary / NSDate 这四个类的使用感到迷惑，因为 JS 语言本身有对应的这四个类型，会跟 OC 的这四个类混淆。要避免混淆，要弄清楚两点：
@@ -157,14 +177,3 @@ defineClass('JPTestObject', {
 ```
 
 没有被 JS 引用过的 OC 对象不受影响。更多讨论见 [#69](https://github.com/bang590/JSPatch/issues/69)
-
-## 其他
-
-[如何获取和修改property](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#%E8%8E%B7%E5%8F%96%E4%BF%AE%E6%94%B9-oc-%E5%AE%9A%E4%B9%89%E7%9A%84-property)  
-[如何获取和修改私有变量](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#%E7%A7%81%E6%9C%89%E6%88%90%E5%91%98%E5%8F%98%E9%87%8F)  
-[如何修改类方法](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#%E8%A6%86%E7%9B%96%E7%B1%BB%E6%96%B9%E6%B3%95)  
-[如何调用 super 方法](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#super)  
-[带下划线的方法如何调用]  (https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#%E6%96%B9%E6%B3%95%E5%90%8D%E8%BD%AC%E6%8D%A2)/[如何替换](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#%E8%A6%86%E7%9B%96%E6%96%B9%E6%B3%95)  
-[如何传 @selector 参数](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#selector)  
-[如何使用和修改常量/宏/静态变量](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#10-%E5%B8%B8%E9%87%8F%E6%9E%9A%E4%B8%BE%E5%AE%8F%E5%85%A8%E5%B1%80%E5%8F%98%E9%87%8F)  
-[如何用于Swift](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#11-swift)  
