@@ -1,3 +1,11 @@
+## 搜索
+
+有问题请先搜索，github 的 issue 和 wiki 已经差不多提到所有问题了，可以用 Google 搜索：  
+
+[https://www.google.com.hk/search?q=私有变量%20site%3Agithub.com%2Fbang590%2FJSPatch](https://www.google.com.hk/search?q=私有变量%20site%3Agithub.com%2Fbang590%2FJSPatch)
+
+把{私有变量}替换成你想问的关键字就行。
+
 ## 索引
 
 [字符串 / 数组 / 字典 操作问题](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#%E5%AD%97%E7%AC%A6%E4%B8%B2--%E6%95%B0%E7%BB%84--%E5%AD%97%E5%85%B8-%E6%93%8D%E4%BD%9C%E9%97%AE%E9%A2%98)  
