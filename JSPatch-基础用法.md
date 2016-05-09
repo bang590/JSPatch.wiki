@@ -424,7 +424,7 @@ require('JPTestObject').testNull(null) //return 0
 ```js
 var url = "";
 var rawData = NSData.dataWithContentsOfURL(NSURL.URLWithString(url));
-if (rawData == null) {} //这样判断是错误的
+if (rawData != null) {} //这样判断是错误的
 应该如下判断：
 if (!rawData){}
 在JSPatch.js源码里_formatOCToJS方法对undefined,null,isNil转换成了false。
