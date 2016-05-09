@@ -115,7 +115,7 @@ JPObject.__privateMethod()
 `defineClass(classDeclaration, [properties,] instanceMethods, classMethods)`
 
 @param `classDeclaration`: 字符串，类名/父类名和Protocol  
-@param `properties`: 新增property，字符串数组，可省略
+@param `properties`: 新增property，字符串数组，可省略  
 @param `instanceMethods`: 要添加或覆盖的实例方法  
 @param `classMethods`: 要添加或覆盖的类方法  
 
