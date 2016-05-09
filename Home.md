@@ -2,6 +2,10 @@
 
 ###文档
 
+有问题可以直接搜索：[https://www.google.com.hk/search?q=私有变量%20site%3Agithub.com%2Fbang590%2FJSPatch](https://www.google.com.hk/search?q=私有变量%20site%3Agithub.com%2Fbang590%2FJSPatch)
+
+把{私有变量}替换成你想问的关键字就行。
+
 ####基础
 [JSPatch 基础用法](https://github.com/bang590/JSPatch/wiki/JSPatch-基础用法)   
 [使用 JSPatch 开发功能模块](https://github.com/bang590/JSPatch/wiki/使用-JSPatch-开发功能模块)  
