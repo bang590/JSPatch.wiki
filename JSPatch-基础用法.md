@@ -163,7 +163,7 @@ defineClass("JPTableViewController", {
 ```objc
 // OC
 @implementation JPTableViewController
-- (void) viewDidLoad {
+- (void)viewDidLoad {
 }
 @end
 ```
@@ -252,8 +252,8 @@ defineClass("JPTableViewController", {
 // JS
 defineClass("JPTableViewController", {
   viewDidLoad: function() {
-     var data = self.data()     //get property value
-     self.setData(data.toJS().push("JSPatch")     //set property value
+     var data = self.data();     //get property value
+     self.setData(data.toJS().push("JSPatch"));     //set property value
   },
 })
 ```
