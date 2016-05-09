@@ -12,7 +12,7 @@
 > &nbsp;&nbsp;&nbsp;[覆盖方法](#覆盖方法)  
 > &nbsp;&nbsp;&nbsp;[覆盖类方法](#覆盖类方法)  
 > &nbsp;&nbsp;&nbsp;[覆盖 Category 方法](#覆盖-category-方法)  
-> &nbsp;&nbsp;&nbsp;[Super](#Super)  
+> &nbsp;&nbsp;&nbsp;[Super](#h3-Super)  
 > &nbsp;&nbsp;&nbsp;[Property](#Property)  
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[获取/修改 OC 定义的 Property](##%E8%8E%B7%E5%8F%96%E4%BF%AE%E6%94%B9-oc-%E5%AE%9A%E4%B9%89%E7%9A%84-property)  
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[动态新增 Property](#%E5%8A%A8%E6%80%81%E6%96%B0%E5%A2%9E-property)  
@@ -223,7 +223,7 @@ defineClass('UIView', {
 });
 ```
 
-### Super
+<h3 id="h3-Super">Super</h3>
 
 使用 `self.super()` 接口代表 super 关键字，调用 super 方法:
 
