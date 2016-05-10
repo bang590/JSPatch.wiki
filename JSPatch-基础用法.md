@@ -642,7 +642,8 @@ dispatch_async_global_queue(function(){
 ```objc
 + (NSData *)sendSynchronousRequest:(NSURLRequest *)request returningResponse:(NSURLResponse **)response error:(NSError **)error;
 ```
-这里传入的是一个指向 NSObject 对象的指针，在方法里可以修改这个指针指向的对象，调用后外部可以拿到新指向的对象，对于这样的参数，需要按以下步骤进行传递和获取：
+
+这里传入的是一个指向 NSObject 对象的指针，在方法里可以修改这个指针指向的对象，调用后外部可以拿到新指向的对象，对于这样的参数，首先需要引入 [JPMemory 扩展](https://github.com/bang590/JSPatch/wiki/JPMemory-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)，然后按以下步骤进行传递和获取：
 
 1. 使用 `malloc(sizeof(id))` 创建一个指针  
 2. 把指针作为参数传给方法  
@@ -673,6 +674,18 @@ if (!error) {
 }
 releaseTmpObj(pError)
 free(pError)
+```
+
+若反过来你想在 JS 替换上述 `-testPointer:` 方法，构建 `NSError` 对象赋给传进来的指针，可以这样写：
+
+```
+defineClass('JPClassName', {
+    testPointer: function(error){
+        var  tmp = require('NSError').errorWithDomain_code_userInfo("test", 1, null);
+        var newErrorPointer = getPointer(tmp)
+        memcpy(error, newErrorPointer, sizeof('id'))
+    }
+);
 ```
 
 ##10. 常量、枚举、宏、全局变量
