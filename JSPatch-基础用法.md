@@ -678,7 +678,7 @@ free(pError)
 
 若反过来你想在 JS 替换上述 `-testPointer:` 方法，构建 `NSError` 对象赋给传进来的指针，可以这样写：
 
-```
+```js
 defineClass('JPClassName', {
     testPointer: function(error){
         var  tmp = require('NSError').errorWithDomain_code_userInfo("test", 1, null);
