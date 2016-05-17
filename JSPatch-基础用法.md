@@ -405,7 +405,6 @@ self.performSelector_withObject("viewWillAppear:", 1)
 ```
 
 ###nil
-，
 JS 上的 `null` 和 `undefined` 都代表 OC 的 `nil`，如果要表示 `NSNull`, 用 `nsnull` 代替，如果要表示 `NULL`, 也用 `null` 代替:
 ```objc
 //Obj-C
