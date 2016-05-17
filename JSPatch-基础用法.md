@@ -601,7 +601,7 @@ self.setCompleteBlock(block(function(){
 ```js
 var weakSelf = __weak(self)
 self.setCompleteBlock(block(function(){
-    var storngSelf = __strong(weakSelf)
+    var strongSelf = __strong(weakSelf)
     strongSelf.blabla();
 }))
 ```
