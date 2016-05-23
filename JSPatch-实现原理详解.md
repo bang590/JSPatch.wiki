@@ -836,6 +836,8 @@ Object.prototype.c = function(){console.log(this === false)};
 false.c() //output false
 ```
 
+有人做出了解释 [#351](https://github.com/bang590/JSPatch/issues/351)
+
 ##总结
 
 JSPatch 的原理以及一些实现细节就阐述到这里，希望这篇文章对大家了解和使用 JSPatch 有帮助。
