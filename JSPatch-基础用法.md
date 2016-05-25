@@ -709,6 +709,24 @@ var UIControlEventTouchUpInside  = 1 << 6;
 btn.addTarget_action_forControlEvents(self, "handleBtn", UIControlEventTouchUpInside);
 ```
 
+有些常量字符串，需要在 OC 用 NSLog 打出看看它的值是什么：
+
+```objc
+//OC
+[[NSAttributedString alloc].initWithString:@"str" attributes:@{NSForegroundColorAttributeName: [UIColor redColor]];
+```
+上面代码中 `NSForegroundColorAttributeName` 是一个静态字符串常量，源码里看不出它的值，可以先用 NSLog 打出它的值再直接写在 JS 上：
+
+```objc
+//OC
+NSLog(@"%@", NSForegroundColorAttributeName) //output 'NSColor'
+```
+
+```
+NSAttributedString.alloc().initWithString_attributes("无效啊", {'NSColor': UIColor.redColor()});
+```
+
+
 ###宏
 Objective-C 里的宏同样不能直接在 JS 上使用。若定义的宏是一个值，可以在 JS 定义同样的全局变量代替，若定义的宏是程序，可以在JS展开宏：
 
