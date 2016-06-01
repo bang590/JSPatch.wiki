@@ -49,3 +49,9 @@ defineCFunction("funcA", "void *, NSObject *, float")
 1. 所有的指针类型都用 `void *` 代替。
 2. 暂不支持 struct 类型和 block 类型。
 
+
+## 与 JPCFunctionBinder 的区别
+
+在 JPCFunction 诞生之前，JSPatch 中 C 函数的调用是通过事先在 OC 层针对每一个要调用的 C 函数进行一层 JS 绑定实现的，之前 JSPatch 项目已经实现过一些 UIKit / CoreGraphics 相关 C 函数的绑定，为了跟 JPCfunction 区分开，目前这样的绑定扩展都放在 JPCFunctionBinder 中。JPCFunctionBinder 与 JPCFunction 没有关系。
+
+虽然对每个 C 函数进行绑定很不灵活，无法让 JSPatch 动态调用所有 C 函数，但 JS 调用绑定后的 C 函数性能上会比通过 JPCFunction 动态调用的方式高 **5倍** 左右，对于性能要求高的情况还是可以选择手动绑定的方式。
