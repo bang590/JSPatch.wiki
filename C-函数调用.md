@@ -1,0 +1,51 @@
+接入扩展 `Extensions/JPCFunction` 后，可以调用项目中任意非内联C函数。
+
+## 使用方法
+
+**1.把 `Extensions/JPCFunction` 加入项目。**
+
+JPCFunction 里包含了 `libffi.a` 静态库，若出现 `ld: library not found for -lffi` 错误，请在 XCode `Build Settings -> Library Search Paths` 里加入 libffi.a 所在目录。
+
+**2.在 JS 脚本加载这个扩展。**
+
+```js
+require('JPEngine').addExtensions(['JPCFunction'])
+```
+
+**3.对于要调用的 C 函数，先定义它的参数类型。**
+
+```js
+defineCFunction("malloc", "void *, size_t")
+defineCFunction("NSClassFromString", "Class, NSString *")
+```
+
+**4.然后就可以调用这些 C 函数了。**
+```js
+malloc(10)
+NSClassFromString("UIView")
+```
+
+## defineCFunction 接口
+
+上述第三步，定义 C 函数使用的是 defineCFunction 接口，API如下：
+
+```js
+defineCFunction({functionName}, {returnType & paramsType})
+```
+
+第一个参数是函数名，第二个参数是返回值类型和参数类型，用字符串表示，第一个类型为返回值，后续为参数类型。例如这样一个C函数：
+```js
+int funcA(void *ptr, NSObject *obj, float num) {}
+```
+需要这样定义：
+```js
+defineCFunction("funcA", "void *, NSObject *, float")
+```
+
+目前支持的参数类型有：`id`, `BOOL`, `int`, `void`, `char`, `short`, `unsigned short`, `unsigned int`, `long`, `unsigned long`, `long long`, `unsigned long long`, `float`, `double`, `bool`, `size_t`, `CGFloat`, `CGSize`, `CGRect`, `CGPoint`, `CGVector`, `NSRange`, `NSInteger`, `Class`, `SEL`, `void*`。
+
+**注意**：
+
+1. 所有的指针类型都用 `void *` 代替。
+2. 暂不支持 struct 类型和 block 类型。
+
