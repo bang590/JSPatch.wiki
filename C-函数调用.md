@@ -1,4 +1,4 @@
-接入扩展 `Extensions/JPCFunction` 后，可以调用项目中任意非内联C函数。
+接入扩展 [`Extensions/JPCFunction`](https://github.com/bang590/JSPatch/tree/master/Extensions/JPCFunction) 后，可以调用项目中任意非内联C函数。
 
 ## 使用方法
 
@@ -52,6 +52,6 @@ defineCFunction("funcA", "void *, NSObject *, float")
 
 ## 与 JPCFunctionBinder 的区别
 
-在 JPCFunction 诞生之前，JSPatch 中 C 函数的调用是通过事先在 OC 层针对每一个要调用的 C 函数进行一层 JS 绑定实现的，之前 JSPatch 项目已经实现过一些 UIKit / CoreGraphics 相关 C 函数的绑定，为了跟 JPCfunction 区分开，目前这样的绑定扩展都放在 JPCFunctionBinder 中。JPCFunctionBinder 与 JPCFunction 没有关系。
+[JPCFunctionBinder](https://github.com/bang590/JSPatch/tree/master/Extensions/JPCFunctionBinder) 里有一些手动绑定的 C 函数扩展，在 JPCFunction 诞生之前，JSPatch 中 C 函数的调用是通过事先在 OC 层针对每一个要调用的 C 函数进行一层 JS 绑定实现的，之前 JSPatch 项目已经实现过一些 UIKit / CoreGraphics 相关 C 函数的绑定，为了跟 JPCfunction 区分开，目前这样的绑定扩展都放在 JPCFunctionBinder 中。JPCFunctionBinder 与 JPCFunction 没有关系。
 
-虽然对每个 C 函数进行绑定很不灵活，无法让 JSPatch 动态调用所有 C 函数，但 JS 调用绑定后的 C 函数性能上会比通过 JPCFunction 动态调用的方式高 **5倍** 左右，对于性能要求高的情况还是可以选择手动绑定的方式。
+虽然对每个 C 函数进行绑定很不灵活，无法让 JSPatch 动态调用所有 C 函数，但 JS 调用手动绑定后的 C 函数性能上会比通过 JPCFunction 动态调用的方式高 **5倍** 左右，对于性能要求高的情况还是可以选择手动绑定的方式。
