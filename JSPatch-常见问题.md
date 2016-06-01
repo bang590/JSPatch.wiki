@@ -15,7 +15,7 @@
 [如何传 @selector 参数](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#selector)  
 [如何使用和修改常量/宏/静态变量](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#10-%E5%B8%B8%E9%87%8F%E6%9E%9A%E4%B8%BE%E5%AE%8F%E5%85%A8%E5%B1%80%E5%8F%98%E9%87%8F)  
 [如何用于Swift](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#11-swift)  
-[如何调用 C 函数](https://github.com/bang590/JSPatch/wiki/%E5%88%9B%E5%BB%BA%E6%89%A9%E5%B1%95#%E7%A4%BA%E4%BE%8B%E6%B7%BB%E5%8A%A0c%E5%87%BD%E6%95%B0%E6%94%AF%E6%8C%81)  
+[如何调用 C 函数](https://github.com/bang590/JSPatch/wiki/C-%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8)  
 [webView 无法使用问题](https://github.com/bang590/JSPatch/wiki/performSelectorInOC-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3#uiwebview%E4%BE%8B%E5%AD%90)  
 
 ## 字符串 / 数组 / 字典 操作问题
