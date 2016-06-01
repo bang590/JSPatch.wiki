@@ -17,6 +17,7 @@
 [JS 断点调试](https://github.com/bang590/JSPatch/wiki/JS-%E6%96%AD%E7%82%B9%E8%B0%83%E8%AF%95)  
 [JSPatch Loader 使用文档](https://github.com/bang590/JSPatch/wiki/JSPatch-Loader-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
 [JPCleaner 即时撤回脚本](https://github.com/bang590/JSPatch/wiki/JPCleaner-%E5%8D%B3%E6%97%B6%E6%92%A4%E5%9B%9E%E8%84%9A%E6%9C%AC)  
+[C 函数调用](https://github.com/bang590/JSPatch/wiki/C-%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8）  
 
 ####扩展
 [JPMemory 使用文档](https://github.com/bang590/JSPatch/wiki/JPMemory-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
