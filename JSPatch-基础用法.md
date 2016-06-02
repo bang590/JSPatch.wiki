@@ -738,7 +738,7 @@ Objective-C 里的宏同样不能直接在 JS 上使用。若定义的宏是一�
 
 ```js
 //JS
-view.setWidth_height(40, UIScreen.mainScreen().bounds().height);
+view.setWidth_height(UIScreen.mainScreen().bounds().height, 40);
 ```
 
 若宏的值是某些在底层才能获取到的值，例如 `CGFLOAT_MIN`，可以通过在某个类或实例方法里将它返回，或者用添加扩展的方式提供支持：
