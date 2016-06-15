@@ -42,7 +42,7 @@ int funcA(void *ptr, NSObject *obj, float num) {}
 defineCFunction("funcA", "void *, NSObject *, float")
 ```
 
-目前支持的参数类型有：`id`, `BOOL`, `int`, `void`, `char`, `short`, `unsigned short`, `unsigned int`, `long`, `unsigned long`, `long long`, `unsigned long long`, `float`, `double`, `bool`, `size_t`, `CGFloat`, `CGSize`, `CGRect`, `CGPoint`, `CGVector`, `NSRange`, `NSInteger`, `Class`, `SEL`, `void*`。
+目前支持的参数类型有：`id`, `BOOL`, `int`, `void`, `char`, `short`, `unsigned short`, `unsigned int`, `long`, `unsigned long`, `long long`, `unsigned long long`, `float`, `double`, `bool`, `size_t`, `CGFloat`, `NSInteger`, `Class`, `void*`。
 
 **注意**：
 
