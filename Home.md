@@ -28,6 +28,9 @@
 
 [JSPatch 实现原理详解](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%AE%9E%E7%8E%B0%E5%8E%9F%E7%90%86%E8%AF%A6%E8%A7%A3)   
 [JSPatch 部署安全策略](http://blog.cnbang.net/tech/2879/)  
+[JSPatch 近期新特性解析](http://blog.cnbang.net/tech/3038/)    
+[JSPatch 完善开发功能模块能力](http://blog.cnbang.net/tech/3123/)  
+  
 [JSPatch 总结(from Albert)](http://albert43.net/2015/07/12/JSPatch%E6%80%BB%E7%BB%93/)  
 [JSPatch defineProtocol部分实现详解(from 唯敬)](http://www.jianshu.com/p/564bdb35f3f3)  
 [JSPatch 源码分析(from daixunry)](http://www.jianshu.com/p/69f7623c13b7)  
