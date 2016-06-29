@@ -53,6 +53,12 @@ QQ群: 207283178
 
 JSPatch 是个人项目，采用 MIT 许可的开源项目，使用完全免费。如果觉得好用，可以 [{打赏}](https://github.com/bang590/JSPatch/wiki/%E6%94%AF%E6%8C%81-JSPatch) 表示谢意。
 
+###微信公众号
+
+公众号会持续发布 JSPatch 最新动态以及原理解析/实战应用等文章，欢迎订阅:
+
+![](http://jspatch.com/Public/img/wp.jpg)
+
    
 ##English
 
