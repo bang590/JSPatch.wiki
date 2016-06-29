@@ -4,8 +4,6 @@
 
 **1.把 `Extensions/JPCFunction` 加入项目。**
 
-JPCFunction 里包含了 `libffi.a` 静态库，若出现 `ld: library not found for -lffi` 错误，请在 XCode `Build Settings -> Library Search Paths` 里加入 libffi.a 所在目录。
-
 **2.在 JS 脚本加载这个扩展。**
 
 ```js
