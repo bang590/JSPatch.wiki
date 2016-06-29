@@ -1,7 +1,8 @@
-主要思路是，将struct转为Dictionary而不是JPBoxing。
+### 主要思路是，将struct转为Dictionary而不是JPBoxing。
 
 从OC传给JS时，需要修改JPForwardInvocation 的几处代码。
-1. 从OC调JS的参数转换时的处理。（JPForwardInvocation）
+
+1. 从OC调JS的参数转换时的处理。（JPForwardInvocation）* 
 
  for (NSUInteger i = 2; i < numberOfArguments; i++) {
 ...
@@ -27,20 +28,25 @@ for (NSUInteger i = 2; i < numberOfArguments; i++) {
 getStructDataWithDict 方法添加 case '?':   的处理。
 
 
+结构定义方式：### 
 对于CLLocationCoordinate2D 这类结构，直接在JS脚本里定义即可，如：
+
 require('JPEngine').defineStruct({ "name": "CLLocationCoordinate2D", "types": "dd", "keys": ["latitude", "longitude"] });
 
 对于带有结构类型成员的结构体，定义如下：
+
 require('JPEngine').defineStruct({
                                  "name": "TestA",
                                  "types": "dd",
                                  "keys": ["a", "b"]
                                  });
+
 require('JPEngine').defineStruct({
                                  "name": "TestB",
                                  "types": "dd",
                                  "keys": ["c", "d"]
                                  });
+
 require('JPEngine').defineStruct({
                                  "name": "TestS",
                                  "types": "??",
