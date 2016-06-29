@@ -28,7 +28,8 @@ for (NSUInteger i = 2; i < numberOfArguments; i++) {
 getStructDataWithDict 方法添加 case '?':   的处理。
 
 
-结构定义方式：### 
+### 结构定义方式：
+
 对于CLLocationCoordinate2D 这类结构，直接在JS脚本里定义即可，如：
 
 require('JPEngine').defineStruct({ "name": "CLLocationCoordinate2D", "types": "dd", "keys": ["latitude", "longitude"] });
