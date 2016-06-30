@@ -37,7 +37,7 @@ int funcA(void *ptr, NSObject *obj, float num) {}
 ```
 需要这样定义：
 ```js
-defineCFunction("funcA", "void *, NSObject *, float")
+defineCFunction("funcA", "int, void *, NSObject *, float")
 ```
 
 目前支持的参数类型有：`id`, `BOOL`, `int`, `void`, `char`, `short`, `unsigned short`, `unsigned int`, `long`, `unsigned long`, `long long`, `unsigned long long`, `float`, `double`, `bool`, `size_t`, `CGFloat`, `NSInteger`, `Class`, `void*`。
