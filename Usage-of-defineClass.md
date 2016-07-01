@@ -92,7 +92,7 @@ defineClass("JPTableViewController", {
 defineClass("JPTableViewController", {
   viewDidLoad: function() {
      var data = self.data()     //get property value
-     self.setData(data.toJS().push("JSPatch")     //set property value
+     self.setData(data.toJS().push("JSPatch"))     //set property value
   },
 })
 ```
