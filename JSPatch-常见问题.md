@@ -171,7 +171,7 @@ for (var o in arr) {
 ```
 
 ## block 相关问题
-若使用 block 时出现 crash，最常见的原因是在 block 里使用了 `self` 变量，应该在 JS 声明另一个变量持有 self，[详情见这里](https://github.com/bang590/JSPatch/wiki/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#block-%E9%87%8C%E4%BD%BF%E7%94%A8-self-%E5%8F%98%E9%87%8F)。
+若使用 block 时出现 crash，最常见的原因是在 block 里使用了 `self` 变量，应该在 JS 声明另一个变量持有 self，[详情见这里](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#block-%E9%87%8C%E4%BD%BF%E7%94%A8-self-%E5%8F%98%E9%87%8F)。
 
 另外请详读 block 的[传递规则](https://github.com/bang590/JSPatch/wiki/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#block-%E4%BC%A0%E9%80%92)，以及使用 block 的几个[限制](https://github.com/bang590/JSPatch/wiki/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#%E9%99%90%E5%88%B6)。
 
