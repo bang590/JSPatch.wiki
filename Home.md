@@ -74,6 +74,7 @@ QQ群: 207283178
 [Usage of JPMemory](https://github.com/bang590/JSPatch/wiki/Usage-of-JPMemory)  
 
 ###Articles
+[Detailed explanation to how JSPatch works](https://github.com/bang590/JSPatch/wiki/Detailed-explanation-to-how-JSPatch-works)
 [Integrate JSPatch Practise](http://www.kidneyband.com/?p=51)  
 
 ###Tool
