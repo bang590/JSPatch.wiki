@@ -1,4 +1,4 @@
-JSPtach is a hot fix framework on iOS platform. You can use JavaScript to call any native method just by importing a tiny engine. Now, you will enjoy the advantages of scripting language, such as integrating modules into project dynamically. You can also replace original codes so that you can fix any bug.
+JSPtach is a hot fix framework on iOS platform. You can use JavaScript to call any native Objective-C method just by importing a tiny engine. Now, you will enjoy the advantages of scripting language, such as integrating modules into project dynamically. You can also replace original codes so that you can fix any bug.
 
 I wrote two blogs to explain how JSPatch works. However, with the evolution of JSPatch, they are out-of-date now.In this article, I will show the implementation and details of JSPatch to help you understand and use JSPatch easier.
 
@@ -30,18 +30,6 @@ Extension
     1. Support Struct
     2. Support C function
     
-Details
-    1. Special Struct
-    2. Memory proble
-        i. double release
-        2. memory leak
-    3. handle '_'
-    4. JPBoxing
-    5. handle nil
-        i. NSNull and nil
-        ii. calling chain
-
-Conclusion
 ```
 ## Basic Theory
 
