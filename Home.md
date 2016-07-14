@@ -10,6 +10,7 @@
 [JSPatch 基础用法](https://github.com/bang590/JSPatch/wiki/JSPatch-基础用法)   
 [使用 JSPatch 开发功能模块](https://github.com/bang590/JSPatch/wiki/使用-JSPatch-开发功能模块)  
 [常见问题](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)  
+[如何排查问题](https://github.com/bang590/JSPatch/wiki/%E5%A6%82%E4%BD%95%E6%8E%92%E6%9F%A5%E9%97%AE%E9%A2%98)  
 
 ####进阶
 [performSelectorInOC 使用文档](https://github.com/bang590/JSPatch/wiki/performSelectorInOC-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
