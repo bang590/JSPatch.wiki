@@ -58,7 +58,7 @@ QQ群: 207283178
 
 公众号(JSPatchDev)会持续发布 JSPatch 最新动态以及原理解析/实战应用等文章，欢迎订阅:
 
-![](http://jspatch.com/Public/img/wp.jpg)
+![](http://jspatch.com/Public/img/wp2.jpg)
 
    
 ##English
