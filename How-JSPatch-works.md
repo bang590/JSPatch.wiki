@@ -1,6 +1,6 @@
-JSPtach is a hot fix framework on iOS platform. You can use JavaScript to call any native Objective-C method just by importing a tiny engine. Now, you will enjoy the advantages of scripting language, such as integrating modules into project dynamically. You can also replace original codes so that you can fix any bug.
+JSPatch is a hot fix framework on iOS platform. You can use JavaScript to call any native Objective-C method just by importing a tiny engine. Now, you can enjoy the advantages of scripting language, such as integrating modules into project dynamically, as well as replacing original code to fix bugs.
 
-In this article, I will show the implementation and details of JSPatch to help you understand and use JSPatch easier.
+In this article, I will show you the implementation details of JSPatch to help you understand and use JSPatch more easily.
 
 ## Outline
 
@@ -19,7 +19,7 @@ Method replacement
     1. Basic theory
     2. Use of va_list(32-bit)
     3. Use of ForwardInvocation(64-bit)
-    4. Add new method
+    4. Add new methods
         i. Plan
         ii. Protocol
     5. Implementation of property
@@ -41,7 +41,7 @@ id viewController = [[class alloc] init];
 SEL selector = NSSelectorFromString("viewDidLoad");
 [viewController performSelector:selector];
 ```
-We can also replace the implementation of some method with a new one:
+We can also replace the implementation of a method with a new one:
 
 ```objc
 static void newViewDidLoad(id slf, SEL sel) {}
@@ -57,7 +57,7 @@ class_addMethod(cls, selector, implement, typedesc);
 ```
 There are a lot of execellent blogs talking about object model and dynamic message sending in Objective-C, so I won't talk about them. Theoretically, you can call any method at runtime with the class name and method name. You can also replace the implementation of any class and add new classes. In a word, the basic of JSPatch is the transmission of string from JavaScript to Objective-C. Then the Objective-C side can use runtime to call and replace methods.
 
-This is only the basic theory, however, to put it into practice, we still have to solve a lot of problem. Now, let's take a look at each of them.
+This is the basic theory, however, to put it into practice, we still have to solve a lot of problems. Now, let's take a look at each of them.
 
 ## Method invocation
 
@@ -80,7 +80,7 @@ Now, let's talk about them one by one.
 
 ### 1. require
 
-With `require('UIview')`, you can call class method of `UIView` now. The `require` keyword is very simple, it just creates a global variable with the same name. The variable is an object, whose `__isCls` is set to `1`, which means this is a class, and `__claName` is the name of this class. These two properties will be used during method invocation.
+With `require('UIview')`, you can call class methods of `UIView` now. What the `require` keyword does is very simple, it just creates a global variable with the same name. The variable is an object, whose `__isCls` is set to `1`, which means this is a class, and `__claName` is the name of this class. These two properties will be used during method invocation.
 
 ```js
 var _require = function(clsName) {
@@ -108,7 +108,7 @@ Now, let's take a look at how `UIView.alloc()` is called.
 
 #### i Encapsulation of JS Object
 
-At the very beginning, in order to comply with JavaScript syntax, I tried to add a method called `alloc` to the object `UIView`, otherwise, you will get an exception  when calling the method. This is different from Objective-C runtime since you won't have any chance to pass the method invocation. Based on the analysis above, on calling `require` method, I passed the class name to Objective-C, gave all methods of this class back to JavaScript and then create corresponding JavaScript method. In these JavaScripte method, I used the method name to call corresponding Obejective-C method.
+At the very beginning, in order to comply with JavaScript syntax, I tried to add a method called `alloc` to the object `UIView`, otherwise, you will get an exception  when calling the method. This is different from Objective-C runtime since you won't have any chance to pass the method invocation. Based on the analysis above, on calling `require` method, I passed the class name to Objective-C, gave all methods of this class back to JavaScript and then create corresponding JavaScript methods. In these JavaScripte methods, I used the method name to call corresponding Obejective-C method.
 
 So the `UIView` object now looks like this:
 
@@ -123,7 +123,7 @@ So the `UIView` object now looks like this:
 }
 ```
 
-In fact, I have to get methods from not only  current class itself, but also  its superclass. All methods in the inheritance chain will be added into JavaScript. However, I got a serious problem about memory usage because a class may have several hundred methods. To reduce memory usage, I made some optimization such as using inheritance chain in JavaScript to avoid adding method of superclass repeatedly. However, there is still too much memory consumption.
+In fact, I have to get methods from not only the current class itself, but also its superclass. All methods in the inheritance chain will be added into JavaScript. However, I got a serious problem about memory usage because a class may have several hundred methods. To reduce memory usage, I made some optimization such as using inheritance chain in JavaScript to avoid adding method of superclass repeatedly. However, there is still too much memory consumption.
 
 #### ii. `__c()` Metafunction
 
@@ -205,7 +205,7 @@ For example, think about the code above `view.setAlpha`. The parameter on JS sid
 
 ## Method replacement
 
-In JSPatch, you can use `defineClass` to replace any method of any class. To support this, I made a lot of effort. At the beginning, I use `va_list` to get parameters, which turns out to be infeasible in arm64. It also took some time to add new method to a class, implement property and add support to self/super keyword. Here I will introduce them one by one.
+In JSPatch, you can use `defineClass` to replace any method of any class. To support this, I made a lot of effort. At the beginning, I used `va_list` to get parameters, which turned out to be infeasible in arm64. It also took some time to add new methods to a class, implement property and add support to self/super keyword. Here I will introduce them one by one.
 
 ### 1. Basic theory
 
@@ -328,11 +328,11 @@ The whole process is illustrated as the flow-chart below:
 
 There is one problem left, as we replaced the `-forwardInvocation:` of UIViewController, what if  a method really needs it? First of all, before replacing `-forwardInvocation:`,  we will create a new method called `-ORIGforwardInvocation:` to save the original IMP. There will be a judgement in the new `-forwardInvocation:`: begin method forward if the method is asked to be replaced, otherwise call `-ORIGforwardInvocation:` and work normally.
 
-### 4. Add new method
+### 4. Add new methods
 
 #### i. Plan
 
-When JSPatch becomes open-source, you can't add methods to a class because I think the ability of replacing existing method is all what we need. You can add new method to JS object and run in JS context. Also, the type of parameters and return value should be figured out if we want to add new method to an OC class because these information is necessary in JS. This is a troublesome but wildly-concerned problem since we can't use target-action pattern without adding new method and I started to find a good way to add methods to add methods. Finally, my solution is that all value is of type id because the methods added are used only in JS(except Protocol) and we won't need to worry about the type if all values are of type id.
+When JSPatch becomes open-source, you can't add methods to a class because I think the ability of replacing existing method is all what we need. You can add new methods to JS object and run in JS context. Also, the type of parameters and return value should be figured out if we want to add new methods to an OC class because these information is necessary in JS. This is a troublesome but wildly-concerned problem since we can't use target-action pattern without adding new method and I started to find a good way to add methods to add methods. Finally, my solution is that all value is of type id because the methods added are used only in JS(except Protocol) and we won't need to worry about the type if all values are of type id.
 
 Now, `defineClass` is wrapped in JS, it will create an array with number of parameters and methods themselves, then pass this array to OC. If the method exists in OC, it will be replaced, otherwise `class_addMethod()` is called to add this method. We can create a new Method object with knowing the number of parameters and set the type to id. If the new method is called in JS, you will finally call `forwardInvocation`.
 
