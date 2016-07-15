@@ -1,6 +1,6 @@
 JSPtach is a hot fix framework on iOS platform. You can use JavaScript to call any native Objective-C method just by importing a tiny engine. Now, you will enjoy the advantages of scripting language, such as integrating modules into project dynamically. You can also replace original codes so that you can fix any bug.
 
-I wrote two blogs to explain how JSPatch works. However, with the evolution of JSPatch, they are out-of-date now.In this article, I will show the implementation and details of JSPatch to help you understand and use JSPatch easier.
+In this article, I will show the implementation and details of JSPatch to help you understand and use JSPatch easier.
 
 ## Outline
 
