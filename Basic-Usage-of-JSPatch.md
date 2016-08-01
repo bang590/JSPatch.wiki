@@ -1,12 +1,12 @@
 ## 0. Index
 
 > [1.require](#1-require)  
-> [2.Invoke OC method](#2)  
-> &nbsp;&nbsp;&nbsp;[Invoke class method](#2.1)  
-> &nbsp;&nbsp;&nbsp;[Invoke instance method](#2.2)  
-> &nbsp;&nbsp;&nbsp;[Pass parameters](#2.3)  
-> &nbsp;&nbsp;&nbsp;[Property](#2.4)  
-> &nbsp;&nbsp;&nbsp;[Convert name of method](#2.5)  
+> [2.Invoke OC method](#2invoke-oc-method)  
+> &nbsp;&nbsp;&nbsp;[Invoke class method](#invoke-class-method)  
+> &nbsp;&nbsp;&nbsp;[Invoke instance method](#invoke-instance-method)  
+> &nbsp;&nbsp;&nbsp;[Pass parameters](#pass-parameters)  
+> &nbsp;&nbsp;&nbsp;[Property](#property)  
+> &nbsp;&nbsp;&nbsp;[Convert name of method](#convert-name-of-method)  
 > [3.defineClass](#3)  
 > &nbsp;&nbsp;&nbsp;[API](#3.1)  
 > &nbsp;&nbsp;&nbsp;[Override method](#3.2)  
