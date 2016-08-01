@@ -1,6 +1,6 @@
 ## 0. Index
 
-> [1.require](#1)  
+> [1.require](#require)  
 > [2.Invoke OC method](#2)  
 > &nbsp;&nbsp;&nbsp;[Invoke class method](#2.1)  
 > &nbsp;&nbsp;&nbsp;[Invoke instance method](#2.2)  
@@ -39,7 +39,7 @@
 > [12.Link dynamic library](#12)  
 > [13.Debug](#13)
 
-<h2 id="1">1. require</h2>
+##1. require
 
 You should call `require('className’)` before using Objective-C classes:
 
