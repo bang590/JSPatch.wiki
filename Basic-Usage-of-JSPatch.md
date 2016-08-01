@@ -32,12 +32,12 @@
 > [8.GCD](#8gcd)  
 > [9.Pass parameter of type id*](#pass-parameter-of-type-id)  
 > [10.Constant、Enum、Macros、Global variable](#constantenummacrosglobal-variable)  
-> &nbsp;&nbsp;&nbsp;[Constant/Enum](#10.1)  
-> &nbsp;&nbsp;&nbsp;[Macros](#10.2)  
-> &nbsp;&nbsp;&nbsp;[Global variable](#10.3)  
-> [11.Swift](#11)  
-> [12.Link dynamic library](#12)  
-> [13.Debug](#13)
+> &nbsp;&nbsp;&nbsp;[Constant/Enum](#constantenum)  
+> &nbsp;&nbsp;&nbsp;[Macros](#macros)  
+> &nbsp;&nbsp;&nbsp;[Global variable](#global-variable)  
+> [11.Swift](#11swift)  
+> [12.Link dynamic library](#12link-dynamic-library)  
+> [13.Debug](#13debug)
 
 ##1. require
 
