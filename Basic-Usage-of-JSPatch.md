@@ -1,6 +1,6 @@
 ## 0. Index
 
-> [1.require](#require)  
+> [1.require](#1-require)  
 > [2.Invoke OC method](#2)  
 > &nbsp;&nbsp;&nbsp;[Invoke class method](#2.1)  
 > &nbsp;&nbsp;&nbsp;[Invoke instance method](#2.2)  
