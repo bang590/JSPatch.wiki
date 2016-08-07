@@ -77,6 +77,7 @@ QQ群: 207283178 （群规则：提问前请先看wiki，禁止发表情图，�
 ###Articles
 [How JSPatch works](https://github.com/bang590/JSPatch/wiki/how-JSPatch-works)  
 [Integrate JSPatch Practise](http://www.kidneyband.com/?p=51)  
+[Basic Usage of JSPatch](https://github.com/bang590/JSPatch/wiki/basic-usage-of-jspatch)  
 
 ###Tools
 [JSPatch Convertor](https://github.com/bang590/JSPatchConvertor)  
