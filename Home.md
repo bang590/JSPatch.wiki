@@ -66,8 +66,7 @@ QQ群: 207283178 （群规则：提问前请先看wiki，禁止发表情图，�
 ###Documents
 
 [Quick start](https://github.com/bang590/JSPatch/wiki/Quick-start)  
-[Base usage](https://github.com/bang590/JSPatch/wiki/Base-usage)  
-[Usage of defineClass](https://github.com/bang590/JSPatch/wiki/Usage-of-defineClass)  
+[Basic Usage of JSPatch](https://github.com/bang590/JSPatch/wiki/basic-usage-of-jspatch)  
 [Debugging JavaScript](https://github.com/bang590/JSPatch/wiki/Debugging-JavaScript)  
 
 ###Extension Documents
@@ -76,9 +75,9 @@ QQ群: 207283178 （群规则：提问前请先看wiki，禁止发表情图，�
 
 ###Articles
 [How JSPatch works](https://github.com/bang590/JSPatch/wiki/how-JSPatch-works)  
+[JSPatch New Feature Review](https://github.com/bang590/JSPatch/wiki/JSPatch-New-Features-Review)  
 [Integrate JSPatch Practise](http://www.kidneyband.com/?p=51)  
-[Basic Usage of JSPatch](https://github.com/bang590/JSPatch/wiki/basic-usage-of-jspatch)  
-[JSPatch New Feature Review](https://github.com/bang590/JSPatch/wiki/JSPatch-New-Features-Review)
+
 ###Tools
 [JSPatch Convertor](https://github.com/bang590/JSPatchConvertor)  
 [JSPatchX (XCode Plugin)](https://github.com/bang590/JSPatchX)
