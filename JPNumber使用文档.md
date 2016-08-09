@@ -14,7 +14,6 @@ NSNumber到JS里都变成了数值，不能调用NSNumber的方法，JPNumber提
 ```js
 //js
 var oc_n = toOCNumber(2.14)
-
 console.log(oc_n.compare(2.14) == 0)//true
 
 ```
