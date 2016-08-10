@@ -24,6 +24,7 @@
 [JPMemory 使用文档](https://github.com/bang590/JSPatch/wiki/JPMemory-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
 [创建扩展](https://github.com/bang590/JSPatch/wiki/%E5%88%9B%E5%BB%BA%E6%89%A9%E5%B1%95)   
 [添加 struct 类型支持](https://github.com/bang590/JSPatch/wiki/%E6%B7%BB%E5%8A%A0-struct-%E7%B1%BB%E5%9E%8B%E6%94%AF%E6%8C%81)  
+[JPNumber 使用文档](https://github.com/bang590/JSPatch/wiki/JPNumber%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
 
 ###文章
 
