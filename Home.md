@@ -69,6 +69,7 @@ QQ群: 207283178 （群规则：提问前请先看wiki，禁止发表情图，�
 [Quick start](https://github.com/bang590/JSPatch/wiki/Quick-start)  
 [Basic Usage of JSPatch](https://github.com/bang590/JSPatch/wiki/basic-usage-of-jspatch)  
 [Debugging JavaScript](https://github.com/bang590/JSPatch/wiki/Debugging-JavaScript)  
+[Use JSPatch development of functional modules](https://github.com/bang590/JSPatch/wiki/Use-JSPatch-development-of-functional-modules)
 
 ###Extension Documents
 [Adding new extensions](https://github.com/bang590/JSPatch/wiki/Adding-new-extensions)  
