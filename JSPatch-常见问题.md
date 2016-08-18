@@ -190,3 +190,44 @@ defineClass('JPTestObject', {
 ```
 
 没有被 JS 引用过的 OC 对象不受影响。更多讨论见 [#69](https://github.com/bang590/JSPatch/issues/69)
+
+
+## 修改rootViewController的ViewDidLoad没效果
+
+JSPatch所有动态替换的函数，都必须在JS执行完了之后，第二次再执行，才会全面以新替换的js代码进行工作。
+
+时间顺序
+
+- application:didFinishLaunchingWithOptions:
+- JSPatch发起网络请求拉patch
+- app的rootViewController触发ViewDidload运行完毕，依然是未修正的错误界面
+- JSPatch网络请求拉取回来，执行JS
+- JS已经执行成功ViewDidLoad已经被替换，但是界面已经生成，新的正确的ViewDidLoad并不会再次执行
+
+效果：`我的viewDidLoad为啥不能修改啊？`
+
+比喻：
+
+- viewDidload的函数代码就好比建筑设计图
+- 运行起来后的界面就好比建好的建筑
+
+时间顺序：
+
+- viewDidLoad有bug需要改（建筑设计图图纸错了）
+- 旧viewDidLoad先执行，并且创建好了界面（工人已经按着错图纸把建筑建好了）
+- JSPatch执行了hotfix（设计师修改设计图纸）
+- JSPatch看起来没效果(就算你改好了建筑图纸，已经建好的建筑是不会有任何改变的)
+
+解决办法：2个
+
+- 在建造建筑之前，把图纸改好！
+
+JSPatch在使用的时候，第一次下载网络请求是要时间的，所以才会发生修改图纸，在建筑建好之后。但是补丁已经下载完成，第二次运行app，新的图纸已经存在本地，是可以在创建rootViewController之前，就先把patch运行，让新图纸生效的。
+
+- 不要修改图纸了，直接去修改建筑
+
+当你网络请求在JSPatch下载完Patch之后，通过自定义的callback(JSPatch.h文件里有API)，进行完全自定义的处理，窗户坏了，直接改窗户，门坏了修门
+
+如果你使用的是JSPatchSDK，那么头文件有一个callback的API，JSPatchSDK提供了JS下载完成的这个时机，具体怎么修纯看使用者自己。
+
+如果你是用的是Github源码，那么自己按着这个思路自行处理
