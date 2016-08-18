@@ -192,7 +192,7 @@ defineClass('JPTestObject', {
 没有被 JS 引用过的 OC 对象不受影响。更多讨论见 [#69](https://github.com/bang590/JSPatch/issues/69)
 
 
-## 修改rootViewController的ViewDidLoad没效果
+## JSPatch的执行顺序问题
 
 JSPatch所有动态替换的函数，都必须在JS执行完了之后，第二次再执行，才会全面以新替换的js代码进行工作。
 
