@@ -728,6 +728,8 @@ NSAttributedString.alloc().initWithString_attributes("无效啊", {'NSColor': UI
 
 
 ###宏
+
+####获取宏值
 Objective-C 里的宏同样不能直接在 JS 上使用。若定义的宏是一个值，可以在 JS 定义同样的全局变量代替，若定义的宏是程序，可以在JS展开宏：
 
 ```objc
@@ -758,6 +760,33 @@ view.setWidth_height(UIScreen.mainScreen().bounds().height, 40);
 require('JPEngine').addExtensions(['JPMacroSupport'])
 var floatMin = CGFLOAT_MIN();
 ```
+
+####修改宏值
+
+JSPatch 不支持修改宏的值，若要修改，需要替换所有使用到这个宏的方法。例如：
+
+```objc
+#define VIEW_HEIGHT 40
+@implementation JPMethodDemo
++ (void)func
+{
+  UIView *view = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 100, VIEW_HEIGHT)];
+  ...
+}
+@end
+```
+
+```js
+//JS
+var VIEW_HEIGHT_NEW = 20;
+defineClass('JPMethodDemo', {
+  func: function() {
+    var view = UIView.alloc().initWithFrame({x:0, y:0, width:100, height:VIEW_HEIGHT_NEW});
+    ...
+  }
+});
+```
+
 
 ###全局变量
 在类里定义的 `static` 全局变量无法在 JS 上获取到，若要在 JS 拿到这个变量，需要在 OC 有类方法或实例方法把它返回：
