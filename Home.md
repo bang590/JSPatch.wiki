@@ -60,7 +60,7 @@ QQ群: 207283178 （群规则：提问前请先看wiki，禁止发表情图，�
 
 公众号(JSPatchDev)会持续发布 JSPatch 最新动态以及原理解析/实战应用等文章，欢迎订阅:
 
-![](images/qr.jpg)
+![](./images/qr.jpg)
 
    
 ##English
