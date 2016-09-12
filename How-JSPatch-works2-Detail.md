@@ -1,13 +1,15 @@
 ## Detail
 
 Above is the rough explanation for how JSPatch works, next will be some issue or details encountered when implemented.
-### 1.Special Struct
+
+### 1. Special Struct
 About replacing methods with `_objc_msgForward` mentioned above (Part Method replacement) ,which forward `obj_msg`, there will be a problem: if a method replaced return a “struct”, using `_objc_msgForward` 
 (or `@selector(__JPNONImplementSelector)` mentioned above) to replace this method will cause crash.
 The reason and solution was found after several attemps:
 you must use function  `_objc_msgForward_stret` 
 instead of `_objc_msgForward` for some CPU architectures or some struct.
 The differences between objc_msgSend_stret and objc_msgSend is explained in this articles which also explains why it is necessary to use this function. The main reason is the underlying mechanisms of C language, simply repeat here:
+On most processors, the first few parameters to a function are passed in CPU registers, and return values are handed back in CPU registers. Objective-C methods (such as obj_msgSend) do the same, but with id self and SEL _cmd as the first two parameters.
 ```objc
 -(int) method:(id)arg;
     r3 = self
@@ -15,34 +17,42 @@ The differences between objc_msgSend_stret and objc_msgSend is explained in this
     r5 = arg
     (on exit) r3 = returned int
 ```
-On most processors, the first few parameters to a function are passed in CPU registers, and return values are handed back in CPU registers. Objective-C methods (such as obj_msgSend) do the same, but with id self and SEL _cmd as the first two parameters.
 CPU registers work fine for small return values like ints and pointers, but structure values can be too big to fit. For structs, the caller allocates stack space for the returned struct, passes the address of that storage to the function, and the function writes its return value into that space. The address of the struct is an implicit first parameter just like self and _cmd:
+```objc
  -(struct st) method:(id)arg;
     r3 = &struct_var (in caller's stack frame)
     r4 = self
     r5 = _cmd, @selector(method:)
     r6 = arg
     (on exit) return value written into struct_var
-
+```
 Now consider objc_msgSend's task. It uses _cmd and self->isa to choose the destination. But self and _cmd are in different registers if the method will return a struct, and objc_msgSend can't tell that in advance. Thus objc_msgSend_stret: just like objc_msgSend, but reading its values from different registers.
 What is said “some CPU architectures or some struct” mentioned above?Non-arm64 in ios architectures. And what struct need to go above process with xxx_stret instead of the original methods are no clear rules , OC does not provide an interface , only on a wonderful interface revealed the secret , so there is such a magical judgment :
+```objc
 if ([methodSignature.debugDescription rangeOfString:@"is special struct return? YES"].location != NSNotFound)
+```
 By the method "debugDescription" of class "NSMethodSignature" ,  we can judged, only by this string @"is special struct return? YES".Finally ,using _objc_msgForward_stret if it is special struct, or using _objc_msgForward.
-2. Memory Issue
-i.Double Release
+
+### 2. Memory Issue
+#### i.Double Release
 Some memory issues were encountered when Implementation , starting with Double Release problems. When we read a parameter value From method -forwardInvocation: of NSInvocation object, if the parameter value is of type id , so we read like that :
+```objc
 id arg;
 [invocation getArgument:&arg atIndex:i];
+```
 But it will cause crash because “id arg”equivalent “__strong id arg”at ARC, in this case if the code assign the variable “arg” , according to the mechanism of ARC , it will automatically insert retain statement when assignment, and insert release statement when quit the role domain.
+```objc
 - (void)method {
 id arg = [SomeClass getSomething];
 // [arg retain]
 ...
 // [arg release]  release Out of scope
 }
+```
 However, we did not assign “arg”,but pass “arg” to method “-getArgument: atIndex:”, so it will not insert retain statement when assignment, but insert release statement when quit the role domain.
 This will cause double release and then crash.
 The solution is set “arg” to “__unsafe_unretained”or “__weak”.
+```objc
 __unsafe_unretained id arg;
 [invocation getReturnValue:&arg];
 And you can also set local variable (returnValue) to hold this return object by __bridge transfer, like this:
