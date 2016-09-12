@@ -1,17 +1,20 @@
-Detail
+## Detail
+
 Above is the rough explanation for how JSPatch works, next will be some issue or details encountered when implemented.
-1.Special Struct
-About replacing methods with _objc_msgForward mentioned above (Part Method replacement) ,which forward obj_msg, there will be a problem: if a method replaced return a “struct”,using _objc_msgForward 
-(or @selector(__JPNONImplementSelector) mentioned above) to replace this method will cause crash.
+### 1.Special Struct
+About replacing methods with `_objc_msgForward` mentioned above (Part Method replacement) ,which forward `obj_msg`, there will be a problem: if a method replaced return a “struct”, using `_objc_msgForward` 
+(or `@selector(__JPNONImplementSelector)` mentioned above) to replace this method will cause crash.
 The reason and solution was found after several attemps:
-you must use function  _objc_msgForward_stret 
-instead of _objc_msgForward for some CPU architectures or some struct.
+you must use function  `_objc_msgForward_stret` 
+instead of `_objc_msgForward` for some CPU architectures or some struct.
 The differences between objc_msgSend_stret and objc_msgSend is explained in this articles which also explains why it is necessary to use this function. The main reason is the underlying mechanisms of C language, simply repeat here:
+```objc
 -(int) method:(id)arg;
     r3 = self
     r4 = _cmd, @selector(method:)
     r5 = arg
     (on exit) r3 = returned int
+```
 On most processors, the first few parameters to a function are passed in CPU registers, and return values are handed back in CPU registers. Objective-C methods (such as obj_msgSend) do the same, but with id self and SEL _cmd as the first two parameters.
 CPU registers work fine for small return values like ints and pointers, but structure values can be too big to fit. For structs, the caller allocates stack space for the returned struct, passes the address of that storage to the function, and the function writes its return value into that space. The address of the struct is an implicit first parameter just like self and _cmd:
  -(struct st) method:(id)arg;
@@ -125,7 +128,7 @@ require("JPObject").testNil(nsnull)      //output: NSNull
 This will have a little problem, if we explicit use NSNull.null () as a parameter，it will becomes nil in OC:
 require("JPObject").testNil(require("NSNull").null())     //output: nil
 we should note that you should use nsnull to replace "NSNull", so OC can get NSNull from JS.
-ii.链式调用
+ii.Chained calling
 The second question, if nil in the JS was null / undefined, it can not call the method of nil, and also can not guarantee the security of chain call:
 @implementation JPObject
 + (void)returnNil
