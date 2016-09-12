@@ -685,7 +685,7 @@ id obj2 = [SomeObj someMethod];
 //方法返回的对象是 autorelease，ARC 会再这里自动插入 [obj2 retain] 语句
 ```
 
-而 ARC 并没有处理非显示调用时的情况，这里动态调用这些方法时，ARC 都不会自动插入 retain，这种情况下，alloc / new 等这类方法返回值的 retainCount 是会比其他方法返回值多1的，所以需要特殊处理这类方法。
+而 ARC 并没有处理非显式调用时的情况，这里动态调用这些方法时，ARC 都不会自动插入 retain，这种情况下，alloc / new 等这类方法返回值的 retainCount 是会比其他方法返回值多1的，所以需要特殊处理这类方法。
 
 
 ###3.‘_’的处理
@@ -776,7 +776,7 @@ require("JPObject").testNil(null)      //output: nil
 require("JPObject").testNil(nsnull)      //output: NSNull
 ```
 
-这样做有个小坑，就是显示使用 `NSNull.null()` 作为参数调用时，到 OC 后会变成 `nil`：
+这样做有个小坑，就是显式使用 `NSNull.null()` 作为参数调用时，到 OC 后会变成 `nil`：
 
 ```js
 require("JPObject").testNil(require("NSNull").null())     //output: nil
