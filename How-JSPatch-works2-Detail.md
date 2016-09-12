@@ -8,7 +8,7 @@ About replacing methods with `_objc_msgForward` mentioned above (Part Method rep
 The reason and solution was found after several attemps:
 you must use function  `_objc_msgForward_stret` 
 instead of `_objc_msgForward` for some CPU architectures or some struct.
-The differences between objc_msgSend_stret and objc_msgSend is explained in this articles which also explains why it is necessary to use this function. The main reason is the underlying mechanisms of C language, simply repeat here:
+The differences between `objc_msgSend_stret` and `objc_msgSend` is explained in this [articles](http://sealiesoftware.com/blog/archive/2008/10/30/objc_explain_objc_msgSend_stret.html) which also explains why it is necessary to use this function. The main reason is the underlying mechanisms of C language, simply repeat here:
 On most processors, the first few parameters to a function are passed in CPU registers, and return values are handed back in CPU registers. Objective-C methods (such as obj_msgSend) do the same, but with id self and SEL _cmd as the first two parameters.
 ```objc
 -(int) method:(id)arg;
@@ -26,21 +26,21 @@ CPU registers work fine for small return values like ints and pointers, but stru
     r6 = arg
     (on exit) return value written into struct_var
 ```
-Now consider objc_msgSend's task. It uses _cmd and self->isa to choose the destination. But self and _cmd are in different registers if the method will return a struct, and objc_msgSend can't tell that in advance. Thus objc_msgSend_stret: just like objc_msgSend, but reading its values from different registers.
-What is said "some CPU architectures or some struct" mentioned above?Non-arm64 in ios architectures. And what struct need to go above process with xxx_stret instead of the original methods are no clear rules , OC does not provide an interface , only on a wonderful interface revealed the secret , so there is such a magical judgment :
+Now consider objc_msgSend's task. It uses _cmd and self->isa to choose the destination. But self and _cmd are in different registers if the method will return a struct, and objc_msgSend can't tell that in advance. Thus `objc_msgSend_stret`: just like `objc_msgSend`, but reading its values from different registers.
+What is said "some CPU architectures or some struct" mentioned above?Non-arm64 in ios architectures. And what struct need to go above process with `xxx_stret` instead of the original methods are no clear rules , OC does not provide an interface , only on a wonderful interface revealed the secret , so there is such a magical judgment :
 ```objc
 if ([methodSignature.debugDescription rangeOfString:@"is special struct return? YES"].location != NSNotFound)
 ```
-By the method "debugDescription" of class "NSMethodSignature" ,  we can judged, only by this string @"is special struct return? YES".Finally ,using _objc_msgForward_stret if it is special struct, or using _objc_msgForward.
+By the method `debugDescription` of class `NSMethodSignature` ,  we can judged, only by this string @"is special struct return? YES".Finally ,using `_objc_msgForward_stret` if it is special struct, or using `_objc_msgForward`.
 
 ### 2. Memory Issue
 #### i.Double Release
-Some memory issues were encountered when Implementation , starting with Double Release problems. When we read a parameter value From method -forwardInvocation: of NSInvocation object, if the parameter value is of type id , so we read like that :
+Some memory issues were encountered when Implementation , starting with Double Release problems. When we read a parameter value From method `-forwardInvocation:` of NSInvocation object, if the parameter value is of type id , so we read like that :
 ```objc
 id arg;
 [invocation getArgument:&arg atIndex:i];
 ```
-But it will cause crash because "id arg"equivalent "__strong id arg"at ARC, in this case if the code assign the variable "arg" , according to the mechanism of ARC , it will automatically insert retain statement when assignment, and insert release statement when quit the role domain.
+But it will cause crash because `id arg` equivalent `__strong id arg` at ARC, in this case if the code assign the variable "arg" , according to the mechanism of ARC , it will automatically insert retain statement when assignment, and insert release statement when quit the role domain.
 ```objc
 - (void)method {
 id arg = [SomeClass getSomething];
@@ -49,14 +49,14 @@ id arg = [SomeClass getSomething];
 // [arg release]  release Out of scope
 }
 ```
-However, we did not assign "arg",but pass "arg" to method "-getArgument: atIndex:", so it will not insert retain statement when assignment, but insert release statement when quit the role domain.
+However, we did not assign "arg",but pass "arg" to method `-getArgument: atIndex:`, so it will not insert retain statement when assignment, but insert release statement when quit the role domain.
 This will cause double release and then crash.
 The solution is set "arg" to "__unsafe_unretained"or "__weak".
 ```objc
 __unsafe_unretained id arg;
 [invocation getReturnValue:&arg];
 ```
-And you can also set local variable (returnValue) to hold this return object by __bridge transfer, like this:
+And you can also set local variable (returnValue) to hold this return object by `__bridge` transfer, like this:
 ```objc
 id returnValue;
 void *result;
@@ -65,7 +65,7 @@ returnValue = (__bridge id)result;
 ```
 
 #### ii. Memery Leak
-After Double Release issue , we encountered a memory leak problem: Github issue page mentioned that the object does not release after alloc. After investigation, we locate the problem: when the method NSInvocation call is alloc , the returned object will not be released, causing a memory leak . It must transfer the object memory management rights out , and let the external object release it.
+After Double Release issue , we encountered a memory leak problem: Github issue page mentioned that the object does not release after alloc. After investigation, we locate the problem: when the method `NSInvocation` call is `alloc` , the returned object will not be released, causing a memory leak . It must transfer the object memory management rights out , and let the external object release it.
 ```objc
 id returnValue;
 void *result;
@@ -99,8 +99,8 @@ But if OC method name contains '_' , it appears ambiguous:
 <==>
 set_object_forKey()
 ```
-We Can not distinguish setobject forKey corresponding selector is setobject: forKey: or set: object: forKey :.
-In this regard we need to set a rule: in the JS use other characters instead of '_' in the name of the oc method . JS naming rule leaving only the $ and _when removed letters and numbers. So we have to use $ instead, but that is ugly:
+We Can not distinguish `set_object_forKey` corresponding selector is `set_object:forKey:` or `set:object:forKey:`.
+In this regard we need to set a rule: in the JS use other characters instead of `_` in the name of the oc method . JS naming rule leaving only the `$` and `_` when removed letters and numbers. So we have to use `$` instead, but that is ugly:
 ```objc
 - (void)set_object:(id)anObject forKey:(id)aKey;
 - (void)_privateMethod();
@@ -108,7 +108,7 @@ In this regard we need to set a rule: in the JS use other characters instead of 
 set$object_forKey()
 $privateMethod()
 ```
-So we try another method, instead of using two underscores '__':
+So we try another method, instead of using two underscores `__`:
 ```objc
 set__object_forKey()
 __privateMethod()
@@ -119,10 +119,10 @@ But there will be a problem, the method name end with '_' will not match:
 <==>
 setObject___forKey()
 ```
-So setObject ___ forKey () is matched to the corresponding selector setObject: _forKey :. Because rarely seen such a wonderful way of naming, and Use $ can also have the same problem, finally for look good, use the double-underlined __ replace '_'.
+So `setObject___forKey()` is matched to the corresponding selector `setObject:_forKey:`. Because rarely seen such a wonderful way of naming, and Use `$` can also have the same problem, finally for look good, use the double-underlined `__` replace `_`.
 
 ### 4.JPBoxing
-We found JS cann't modify NSMutableArray / NSMutableDictionary / NSMutableString object by calling their methods in JSPatch. Because these were turned into JS Array / Object / String by JavaScriptCore when return from OC to JS. This conversion is mandatory in JavaScriptCore, can not be cancelled.
+We found JS cann't modify `NSMutableArray` / `NSMutableDictionary` / `NSMutableString` object by calling their methods in JSPatch. Because these were turned into JS `Array` / `Object` / `String` by JavaScriptCore when return from OC to JS. This conversion is mandatory in JavaScriptCore, can not be cancelled.
 If we want object return to the OC can also call the method of this object, we must prevent JavaScriptCore conversion, the only way is to not return the object, but this object encapsulation, JPBoxing is doing that:
 ```objc
 @interface JPBoxing : NSObject
@@ -137,9 +137,9 @@ If we want object return to the OC can also call the method of this object, we m
     return boxing;
 }
 ```
-We save NSMutableArray / NSMutableDictionary / NSMutableString objects as as members of JPBoxing instance, then return to JS, After JS get a pointer JPBoxing object, send it back to the OC, OC can get to the original object members NSMutableArray / NSMutableDictionary / NSMutableString objects, similar to boxing / unboxing operations, thus avoiding these objects are JavaScriptCore converted.
-Actually only variable NSMutableArray / NSMutableDictionary / NSMutableString three classes necessary to call JSBoxing to modify objects, immutable NSArray / NSDictionary / NSString is not necessary to do so, but for simple rules, JSPatch let NSArray / NSDictionary / NSString also return JSBoxing objects, to avoid  distinction. Finally, the entire rule is quite clear: NSArray / NSDictionary / NSString and its subclass were as same as NSObject objects, also can call their OC methods, but if you want to convert then to JS type, you should use .toJS () interface to convert.
-For the parameter and return value is a C pointer or Class type, we can also use the same JPBoxing way, save C pointer or Class as as members of JPBoxing instance to send to JS, unbox them to C pointer or Class when return to OC,So JSPatch supports all data types OC <-> JS cross pass.
+We save `NSMutableArray` / `NSMutableDictionary` / `NSMutableString` objects as as members of `JPBoxing` instance, then return to JS, After JS get a pointer `JPBoxing` object, send it back to the OC, OC can get to the original object members `NSMutableArray` / `NSMutableDictionary` / `NSMutableString` objects, similar to boxing / unboxing operations, thus avoiding these objects are JavaScriptCore converted.
+Actually only variable `NSMutableArray` / `NSMutableDictionary` / `NSMutableString` three classes necessary to call JSBoxing to modify objects, immutable `NSArray` / `NSDictionary` / `NSString` is not necessary to do so, but for simple rules, JSPatch let `NSArray` / `NSDictionary` / `NSString` also return JSBoxing objects, to avoid  distinction. Finally, the entire rule is quite clear: `NSArray` / `NSDictionary` / `NSString` and its subclass were as same as `NSObject` objects, also can call their OC methods, but if you want to convert then to JS type, you should use `.toJS ()` interface to convert.
+For the parameter and return value is a C pointer or Class type, we can also use the same JPBoxing way, save C pointer or Class as as members of `JPBoxing` instance to send to JS, unbox them to C pointer or Class when return to OC,So JSPatch supports all data types OC <-> JS cross pass.
 
 ### 5. About nil
 #### i.distinguish NSNull/nil
