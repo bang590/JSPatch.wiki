@@ -40,7 +40,7 @@ What is said "some CPU architectures or some struct" mentioned above?Non-arm64 i
 if ([methodSignature.debugDescription rangeOfString:@"is special struct return? YES"].location != NSNotFound)
 ```
 
-By the method `debugDescription` of class `NSMethodSignature` ,  we can judged, only by this string @"is special struct return? YES".Finally ,using `_objc_msgForward_stret` if it is special struct, or using `_objc_msgForward`.
+By the method `debugDescription` of class `NSMethodSignature` ,  we can judged, only by this string @"is special struct return? YES". Finally ,using `_objc_msgForward_stret` if it is special struct, or using `_objc_msgForward`.
 
 ### 2. Memory Issue
 
@@ -182,16 +182,16 @@ For the parameter and return value is a C pointer or Class type, we can also use
 
 ### 5. About nil
 
-#### i.distinguish NSNull/nil
+#### i. distinguish NSNull/nil
 
-For the "empty", JS has null / undefined, OC has nil / NSNull, JavaScriptCore process these parameters as follows:
+For the "empty", JS has `null` / `undefined`, OC has `nil` / `NSNull`, JavaScriptCore process these parameters as follows:
 
-- From JS to OC, directly transfer null / undefined, OC will be converted to nil, if we transfer Array contain null / undefined to OC, it will be converted into NSNull.
-- From OC to JS, nil will be converted into null, NSNull return pointer as same as NSObject. 
+- From JS to OC, directly transfer `null` / `undefined`, OC will be converted to `nil`, if we transfer `Array` contain `null` / `undefined` to OC, it will be converted into `NSNull`.
+- From OC to JS, `nil` will be converted into `null`, `NSNull` return pointer as same as NSObject. 
 
-JSPatch pass parameters by array from JS to OC , so all null / undefined will become become NSNull in OC, while the real NSNull passed in is also NSNull, we can not tell which came from JS, so we have to distinguish them.
+JSPatch pass parameters by array from JS to OC , so all `null` / `undefined` will become become `NSNull` in OC, while the real `NSNull` passed in is also `NSNull`, we can not tell which came from JS, so we have to distinguish them.
 
-Considered that manually transfer variable NSNull is rare, and null / undefined and nil(OC) is very common, So, use a special variable nsnull in JS expressed NSNull, other null / undefined represents nil, so the incoming OC can distinguish nil and NSNull, show code below:
+Considered that manually transfer variable NSNull is rare, and `null` / `undefined` and `nil`(OC) is very common, So, use a special variable `nsnull` in JS expressed `NSNull`, other `null` / `undefined` represents `nil`, so the incoming OC can distinguish `nil` and `NSNull`, show code below:
 
 ```objc
 @implementation JPObject
@@ -205,17 +205,17 @@ require("JPObject").testNil(null)      //output: nil
 require("JPObject").testNil(nsnull)      //output: NSNull
 ```
 
-This will have a little problem, if we explicit use NSNull.null () as a parameter，it will becomes nil in OC:
+This will have a little problem, if we explicit use `NSNull.null()` as a parameter，it will becomes `nil` in OC:
 
 ```objc
 require("JPObject").testNil(require("NSNull").null())     //output: nil
 ```
 
-we should note that you should use nsnull to replace "NSNull", so OC can get NSNull from JS.
+we should note that you should use `nsnull` to replace `NSNull`, so OC can get `NSNull` from JS.
 
-#### ii.Chained calling
+#### ii. Chained calling
 
-The second question, if nil in the JS was null / undefined, it can not call the method of nil, and also can not guarantee the security of chain call:
+The second question, if `nil` in the JS was `null` / `undefined`, it can not call the method of `nil`, and also can not guarantee the security of chain call:
 
 ```objc
 @implementation JPObject
@@ -230,7 +230,7 @@ The second question, if nil in the JS was null / undefined, it can not call the 
 require("JPObject").returnNil().hash()     //crash
 ```
 
-The reason is that null / undefined is not an object in JS, unable to call any method, even if __c () method add to add to any object. At the very beginning the only way is using a special object represents nil, in order to solve this problem. But if using a special object represents nil, it will be very complex to determine whether it is nil in JS:
+The reason is that `null` / `undefined` is not an object in JS, unable to call any method, even if` __c()` method add to add to any object. At the very beginning the only way is using a special object represents `nil`, in order to solve this problem. But if using a special object represents `nil`, it will be very complex to determine whether it is `nil` in JS:
 
 ```objc
 //if use a _nil object represents nil in OC
@@ -241,7 +241,7 @@ if (!obj || obj == _nil) {
 }
 ```
 
-Such solution is difficult to accept, continue to look for solutions.Then we found true / false is in JS can call method, if use false representation nil, it will work,it also can directly if (! Obj) to determine whether it is nil, so continue,solved other problems by false representation nil,and finally it is almost perfect solution, except there is a pit, pass false to the OC method which parameter is NSNumber * type, OC will be nil instead NSNumber objects:
+Such solution is difficult to accept, continue to look for solutions.Then we found `true` / `false` is in JS can call method, if use `false` representation `nil`, it will work, it also can directly `if (!obj)` to determine whether it is `nil`, so continue, solved other problems by false representation `nil`, and finally it is almost perfect solution, except there is a pit, pass false to the OC method which parameter is `NSNumber *` type, OC will be nil instead NSNumber objects:
 
 ```objc
 @implementation JPObject
@@ -253,9 +253,9 @@ Such solution is difficult to accept, continue to look for solutions.Then we fou
 require("JPObject").passNSNumber(false) //output: nil
 ```
 
-If the argument type of OC method is BOOL, or pass in true / 0, it work fine.So it is not a big problem.
+If the argument type of OC method is `BOOL`, or pass in `true` / `0`, it work fine. So it is not a big problem.
 
-Digression, the "this" of false in JS is no longer the original false object, but another Boolean object, it is too magic:
+Digression, the `this` of `false` in JS is no longer the original `false` object, but another `Boolean` object, it is too magic:
 
 ```
 Object.prototype.c = function(){console.log(this === false)};
