@@ -571,3 +571,5 @@ require('JPFunctions').memcpy_src_n(des, src, n);
 ```
 
 In this case, you don't need extension or parameter conversion, but you will use runtime mechanism which is only half as fast as using extension. So, for better performance, I decided to provide an extension.
+
+## Detail
