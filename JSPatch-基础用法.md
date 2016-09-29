@@ -244,6 +244,8 @@ defineClass("JPTableViewController", {
 // OC
 @interface JPTableViewController
 @property (nonatomic) NSArray *data;
+@property (nonatomic) NSString *shareURL;
+@property (nonatomic) NSString *shareTitle;
 @end
 @implementation JPTableViewController
 @end
@@ -254,7 +256,11 @@ defineClass("JPTableViewController", {
   viewDidLoad: function() {
      var data = self.data();     //get property value
      self.setData(data.toJS().push("JSPatch"));     //set property value
-  },
+     var sel = self;
+     self.bridge().registerHandler_handler('h5ToNativeShareDialog', block('NSDictionary *',function(data,responseCallback) {         
+         sel.setShareURL(data.objectForKey('url'));
+         sel.setShareTitle(data.objectForKey('title'));
+     }));
 })
 ```
 #### 动态新增 Property
