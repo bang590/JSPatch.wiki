@@ -558,7 +558,7 @@ defineClass("JPViewController", {
 从 JS 传 block 到 OC，有两个限制：
 
 A. block 参数个数最多支持6个。（若需要支持更多，可以修改源码）  
-B. block 参数类型不能是 `double`。
+B. block 参数类型不能是 `double` / `NSBlock` / `struct` 类型。
 
 另外不支持 JS 封装的 block 传到 OC 再传回 JS 去调用（原因见 [issue #155](https://github.com/bang590/JSPatch/issues/155#issuecomment-160302018)）：
 
