@@ -81,6 +81,7 @@ QQ群: 207283178 （群规则：提问前请先看wiki，禁止发表情图，�
 [How JSPatch works](https://github.com/bang590/JSPatch/wiki/how-JSPatch-works)  
 [JSPatch New Feature Review](https://github.com/bang590/JSPatch/wiki/JSPatch-New-Features-Review)  
 [Integrate JSPatch Practise](http://www.kidneyband.com/?p=51)  
+[JSPatch Deployment Security Strategy](https://github.com/bang590/JSPatch/wiki/JSPatch-Deployment-Security-Strategy)
 
 ###Tools
 [JSPatch Convertor](https://github.com/bang590/JSPatchConvertor)  
