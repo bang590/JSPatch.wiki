@@ -45,13 +45,13 @@ require('JPEngine').addExtensions(['JPDispatch']);
 var queue = dispatch_queue_create("com.jspatch", DISPATCH_QUEUE_CONCURRENT);
 var group = dispatch_group_create();
 dispatch_group_async(group, queue, function(){
-    console.log(@"group async 1");
+    console.log("group async 1");
 });
 dispatch_group_wait(group, dispatch_time(5));
 dispatch_group_async(group, queue, function(){
-    console.log(@"group async 2");
+    console.log("group async 2");
 });
-dispatch_group_notify(disgroup, disqueue, function(){
+dispatch_group_notify(group, queue, function(){
     console.log(@"dispatch_group_notify");
 });
 ```
