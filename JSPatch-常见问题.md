@@ -232,3 +232,29 @@ JSPatch在使用的时候，第一次下载网络请求是要时间的，所以�
 如果你使用的是JSPatchSDK，那么头文件有一个callback的API，JSPatchSDK提供了JS下载完成的这个时机，具体怎么修，纯看使用者自己。
 
 如果你是用的是Github源码，那么自己按着这个思路自行处理
+
+## dealloc 问题
+
+可以用 JSPatch 为类添加 dealloc 方法，但无法覆盖原 OC 上的 dealloc 方法，在执行完 JS 的 dealloc 后会自动执行 OC 上的 dealloc 方法，因为若不执行 OC 的 dealloc 方法，对象无法正常释放，会产生内存泄漏：
+
+```objc
+@implementation JPViewController
+- (void)dealloc {
+    NSLog(@"dealloc from OC");
+}
+@end
+```
+
+```js
+defineClass('JPViewController', {
+    dealloc: function() {
+        console.log('dealloc from JS');
+    }
+}
+```
+
+会输出
+```
+dealloc from JS
+dealloc from OC
+```
