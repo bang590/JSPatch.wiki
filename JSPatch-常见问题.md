@@ -1,6 +1,6 @@
 ## 索引
 
-[字符串 / 数组 / 字典 操作问题](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#%E5%AD%97%E7%AC%A6%E4%B8%B2--%E6%95%B0%E7%BB%84--%E5%AD%97%E5%85%B8-%E6%93%8D%E4%BD%9C%E9%97%AE%E9%A2%98)  
+[字符串 / 数组 / 字典 操作问题](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#%E5%AD%97%E7%AC%A6%E4%B8%B2--%E6%95%B0%E7%BB%84--%E5%AD%97%E5%85%B8-%E6%93%8D%E4%BD%9C%E9%97%AE%E9%A2%98)   
 [stringWithFormat](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#stringwithformat)  
 [NSNumber 相关问题](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#nsnumber-%E7%9B%B8%E5%85%B3%E9%97%AE%E9%A2%98)  
 [for...in](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#forin)  
@@ -50,6 +50,8 @@ var ocUsers = JPTestObject.users();
 ocStr.rangeOfString("I'm");   //OK
 ocInfo.addObject_forKey("a", "b");   //OK
 ocUsers.firstObject();    //OK
+ocInfo["a"];  //错误，不能使用[]语法操作OC对象
+ocUsers[0];  //错误，不能使用[]语法操作OC对象
 
 ///////////////////////////////////////
 
@@ -58,9 +60,12 @@ var info = @{"k": "v"};
 var users = ["alex", "bang", "cat"];
 
 //以上三个是 JS 对象，不能调用 OC 方法：
-str.rangeOfString("I'm");   //crash
-info.addObject_forKey("a", "b");   //crash
-users.firstObject();    //crash
+str.rangeOfString("I'm");   //错误
+info.addObject_forKey("a", "b");   //错误
+users.firstObject();    //错误
+
+info["k"]; //正确，可以用[]语法操作JS对象
+user[0]; //正确，可以用[]语法操作JS数组
 ```
 
 2.若要**用JS语法操作**这些类型，要确保它是 JS 对象。
@@ -96,7 +101,6 @@ var transDict = ocInfo.toJS();
 var v = transDict['k'];
 
 ```
-
 
 ## stringWithFormat
 
