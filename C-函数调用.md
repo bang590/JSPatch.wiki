@@ -1,3 +1,11 @@
+##前言
+- 调用 `NSLog()` 请使用 `console.log()` 代替，详见[基础用法-调试](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#13-%E8%B0%83%E8%AF%95)
+- 调用 `CGRectMake` `CGPointMake` `CGSizeMake` `NSMakeRange` 请用 JS 字典对象代替，详见 [基础用法-Struct](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#struct)
+- 调用 `ceil()` `pow()` 等基础 C 函数，可以使用 JS 原生函数代替，具体请查阅 JS 语法文档。
+- 其他调用可以使用 JPCFunction 扩展或 JPCFunctionBinder 里手动绑定的方法进行调用，详见下文。
+
+##JPCFunction扩展
+
 接入扩展 [`Extensions/JPCFunction`](https://github.com/bang590/JSPatch/tree/master/Extensions/JPCFunction) 后，可以调用项目中任意非内联C函数。
 
 ## 使用方法
