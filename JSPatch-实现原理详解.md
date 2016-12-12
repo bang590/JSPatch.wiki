@@ -321,7 +321,7 @@ static void commonIMP(id slf, ...)
 
 2. 为UIViewController添加 `-ORIGviewWillAppear:` 和 `-_JPviewWillAppear:` 两个方法，前者指向原来的IMP实现，后者是新的实现，稍后会在这个实现里回调JS函数。
 
-3. 改写UIViewController的 `-forwardInvocation:` 方法为自定义实现。一旦OC里调用 UIViewController 的 `-viewWillAppear:` 方法，经过上面的处理会把这个调用转发到 `-forwardInvocation:` ，这时已经组装好了一个 NSInvocation，包含了这个调用的参数。在这里把参数从 NSInvocation 反解出来，带着参数调用上述新增加的方法 `-JPviewWillAppear:` ，在这个新方法里取到参数传给JS，调用JS的实现函数。整个调用过程就结束了，整个过程图示如下：
+3. 改写UIViewController的 `-forwardInvocation:` 方法为自定义实现。一旦OC里调用 UIViewController 的 `-viewWillAppear:` 方法，经过上面的处理会把这个调用转发到 `-forwardInvocation:` ，这时已经组装好了一个 NSInvocation，包含了这个调用的参数。在这里把参数从 NSInvocation 反解出来，带着参数调用上述新增加的方法 `-_JPviewWillAppear:` ，在这个新方法里取到参数传给JS，调用JS的实现函数。整个调用过程就结束了，整个过程图示如下：
 
 ![JSPatch方法替换](http://blog.cnbang.net/wp-content/uploads/2015/06/JSPatch2.png)
 
