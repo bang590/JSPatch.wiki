@@ -125,7 +125,7 @@ JPObject.__privateMethod()
 
 ```objc
 // OC
-@implementation JPTestObject
+@implementation JPTableViewController
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
 }
