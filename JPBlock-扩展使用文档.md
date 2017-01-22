@@ -45,8 +45,8 @@ require('JPObject').request(
 
 接入 JPBlock 扩展后，`block()` 接口参数定义必须加上 block 返回值，例如上述例子中，对于 `(void(^)(NSString *content, double num))` 这个 block：
 
-以前只需要写参数类型 `block("NSString * BOOL", function(){})`。
+以前只需要写参数类型 `block("NSString *, double", function(){})`。
 
-使用 JPBlock 扩展后，需要把返回值类型加在最前面：`block("void, NSString * BOOL", function(){})`。
+使用 JPBlock 扩展后，需要把返回值类型加在最前面：`block("void, NSString *, double", function(){})`。
 
 未使用 JPBlock 扩展时仍可以不写返回值类型(写也可以)，对已有代码不影响。
