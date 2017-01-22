@@ -1,0 +1,45 @@
+##JPBlock 是什么
+
+JSPatch 核心支持 block 调用，但使用上有几个限制：
+
+A. block 参数个数最多支持6个。  
+B. block 参数类型不能是 double / NSBlock / struct 类型。  
+C. 不支持 JS 封装的 block 传到 OC 再传回 JS 去调用。（#155）  
+
+JPBlock 扩展解决了这些限制，只要接入 JPBlock 扩展，就可以：
+
+A. block 参数支持任意多个。  
+B. block 参数类型可以是除 struct / union 以外的任意类型，包括 double。  
+C. 支持 JS 封装的 block 传到 OC 再传回 JS 去调用。  
+
+
+##使用示例
+
+```objc
+// Obj-C
+@implementation JPObject
++ (void)request:(void(^)(NSString *content, double num))callback
+{
+  callback(@"I'm content", 4.2);
+}
+@end
+```
+
+```js
+require('JPEngine').addExtensions(['JPDispatch’]);
+require('JPObject').request(
+  block("void, NSString *, BOOL", function(ctn, num) {
+    if (succ) console.log(ctn, num)  //output: I'm content, 4.2
+  })
+)
+```
+
+###使用注意
+
+接入 JPBlock 扩展后，`block()` 接口参数定义必须加上 block 返回值，例如上述例子中，对于 `(void(^)(NSString *content, double num))` 这个 block：
+
+以前只需要写参数类型 `block("NSString * BOOL", function(){})`。
+
+使用 JPBlock 扩展后，需要把返回值类型加在最前面：`block("void, NSString * BOOL", function(){})`。
+
+未使用 JPBlock 扩展时仍可以不写返回值类型(写也可以)，对已有代码不影响。
