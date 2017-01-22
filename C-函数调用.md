@@ -6,11 +6,11 @@
 
 ##JPCFunction扩展
 
-接入扩展 [`Extensions/JPCFunction`](https://github.com/bang590/JSPatch/tree/master/Extensions/JPCFunction) 后，可以调用项目中任意非内联C函数。
+加入 JPCFunction 扩展后，可以调用项目中任意非内联C函数。
 
 ## 使用方法
 
-**1.把 `Extensions/JPCFunction` 加入项目。**
+**1.把[`Extensions/JPCFunction`](https://github.com/bang590/JSPatch/tree/master/Extensions/JPCFunction) 和 [`Extensions/JPLibffi`](https://github.com/bang590/JSPatch/tree/master/Extensions/JPLibffi) 加入项目。**
 
 **2.在 JS 脚本加载这个扩展。**
 
