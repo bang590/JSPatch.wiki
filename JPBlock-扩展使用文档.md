@@ -26,7 +26,7 @@ C. 支持 JS 封装的 block 传到 OC 再传回 JS 去调用。
 ```
 
 ```js
-require('JPEngine').addExtensions(['JPDispatch’]);
+require('JPEngine').addExtensions(['JPDispatch']);
 require('JPObject').request(
   block("void, NSString *, BOOL", function(ctn, num) {
     if (succ) console.log(ctn, num)  //output: I'm content, 4.2
