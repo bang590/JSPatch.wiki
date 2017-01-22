@@ -35,7 +35,7 @@ JPBlock 是在 libffi 的的帮助下根据参数类型去动态创建 block，�
 ```js
 require('JPEngine').addExtensions(['JPBlock']);
 require('JPObject').request(
-  block("void, NSString *, BOOL", function(ctn, num) {
+  block("void, NSString *, double", function(ctn, num) {
     if (succ) console.log(ctn, num)  //output: I'm content, 4.2
   })
 )
