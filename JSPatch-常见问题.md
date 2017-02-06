@@ -175,6 +175,7 @@ for (var o in arr) {
   console.log(arr[o]); //输出 name age，这样才表示数组的值
 }
 ```
+注意：建议不要使用**for...in**来遍历数组，详细原因请参见[mdn](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in)。
 
 ## block 相关问题
 若使用 block 时出现 crash，最常见的原因是在 block 里使用了 `self` 变量，应该在 JS 声明另一个变量持有 self，[详情见这里](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95#block-%E9%87%8C%E4%BD%BF%E7%94%A8-self-%E5%8F%98%E9%87%8F)。
@@ -263,3 +264,13 @@ defineClass('JPViewController', {
 dealloc from JS
 dealloc from OC
 ```
+
+## 特殊类的初始化问题
+
+某些Class的**alloc**方法的返回值是同一值，经过**__bridge_transfer**之后会导致后续初始化混乱（可能由释放alloc返回值引起）。所以建议优先使用Class方法来生成对象，而非Instance方法。
+
+目前已知存在此问题的包括:
+
+1. NSCalendar
+
+2. NSURL
