@@ -268,10 +268,20 @@ dealloc from OC
 
 ## 特殊类的初始化问题
 
-某些Class的**alloc**方法的返回值是同一值，经过**__bridge_transfer**之后会导致后续初始化混乱（可能由释放alloc返回值引起）。所以建议优先使用Class方法来生成对象，而非Instance方法。
+某些Class的**alloc**方法的返回值是同一值，经过**__bridge_transfer**之后可能会导致后续初始化混乱（可能由释放alloc返回值引起）。所以建议优先使用Class方法来生成对象，而非Instance方法。
+
+此现象在不同版本的系统中有不同的表现，某些版本会引起crash，另外一些不会。有兴趣的同学来做详细研究吧。
 
 目前已知存在此问题的包括:
 
 1. NSCalendar
 
 2. NSURL
+
+相关issue：
+
+[NSCalendar初始化问题](https://github.com/bang590/JSPatch/issues/248)
+
+[NSURL 的初始化问题。](https://github.com/bang590/JSPatch/issues/705)
+
+[NSURL初始化容易crash](https://github.com/bang590/JSPatch/issues/711)
