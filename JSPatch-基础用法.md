@@ -536,6 +536,21 @@ blk({v: "0.0.1"});  //output: I'm JSPatch, version: 0.0.1
 require('JPObject').execBlock(block("id", blk));
 ```
 
+或者更常见的情况：
+```oc
++ (void)requestUrl:(NSString *)url withCallback:(void(^)(id data))callback;
+```
+```js
+defineClass('JPTestObject', {
+  requestUrl_withCallback: function(url, callback) {
+    ....
+    //callback需要透传到其他方法，在OC里是：[self handleCallback:callback]
+    //这里callback已是JS函数，需要再包一层block
+    self.handleCallback(block('id', callback));
+  }
+});
+```
+
 总结：JS 没有 block 类型的变量，OC 的 block 对象传到 JS 会变成 JS function，所有要从 JS 传 block 给 OC 都需要用 `block()` 接口包装。
 
 ###block 里使用 self 变量
@@ -555,7 +570,7 @@ defineClass("JPViewController", {
 ```
 
 ###限制
-从 JS 传 block 到 OC，有两个限制：
+如果不接入 [JPBlock 扩展](https://github.com/bang590/JSPatch/wiki/JPBlock-%E6%89%A9%E5%B1%95%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)，从 JS 传 block 到 OC，有两个限制：
 
 A. block 参数个数最多支持6个。（若需要支持更多，可以修改源码）  
 B. block 参数类型不能是 `double` / `NSBlock` / `struct` 类型。
@@ -579,6 +594,8 @@ defineClass('JPTestObject', {
     }
 });
 ```
+
+接入 [JPBlock 扩展](https://github.com/bang590/JSPatch/wiki/JPBlock-%E6%89%A9%E5%B1%95%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3) 可去除以上限制。
 
 ##7. __weak / __strong
 
