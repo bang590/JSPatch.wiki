@@ -544,8 +544,8 @@ require('JPObject').execBlock(block("id", blk));
 defineClass('JPTestObject', {
   requestUrl_withCallback: function(url, callback) {
     ....
-    //callback需要透传到其他方法，在OC里是：[self handleCallback:callback]
-    //这里callback已是JS函数，需要再包一层block
+    //例如callback需要透传到其他方法，在OC里是这样调用：[self handleCallback:callback]
+    //在这里callback已是JS函数，需要再包一层block：
     self.handleCallback(block('id', callback));
   }
 });
