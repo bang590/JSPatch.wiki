@@ -537,7 +537,7 @@ require('JPObject').execBlock(block("id", blk));
 ```
 
 或者更常见的情况：
-```oc
+```objc
 + (void)requestUrl:(NSString *)url withCallback:(void(^)(id data))callback;
 ```
 ```js
