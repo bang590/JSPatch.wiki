@@ -275,13 +275,12 @@ dealloc from OC
 目前已知存在此问题的包括:
 
 1. NSCalendar
-
 2. NSURL
+3. CAShapeLayer
 
 相关issue：
 
 [NSCalendar初始化问题](https://github.com/bang590/JSPatch/issues/248)
-
 [NSURL 的初始化问题。](https://github.com/bang590/JSPatch/issues/705)
-
 [NSURL初始化容易crash](https://github.com/bang590/JSPatch/issues/711)
+[CAShapeLayer初始化问题](https://github.com/bang590/JSPatch/issues/493)
