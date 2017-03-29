@@ -1,4 +1,4 @@
-##JPBlock 是什么
+## JPBlock 是什么
 
 JSPatch 核心支持 block 调用，但使用上有几个限制：
 
@@ -12,7 +12,7 @@ A. block 参数支持任意多个。
 B. block 参数类型可以是除 struct / union 以外的任意类型，包括 double。  
 C. 支持 JS 封装的 block 传到 OC 再传回 JS 去调用。  
 
-##接入
+## 接入
 
 JPBlock 是在 libffi 的的帮助下根据参数类型去动态创建 block，所以需要依赖 libffi 库。目前还未发布到 cocoapods，可以手动接入：
 
@@ -20,7 +20,7 @@ JPBlock 是在 libffi 的的帮助下根据参数类型去动态创建 block，�
 
 在 JS 调用 `require('JPEngine').addExtensions(['JPBlock']);` 即可使用。
 
-##使用示例
+## 使用示例
 
 ```objc
 // Obj-C
@@ -41,7 +41,7 @@ require('JPObject').request(
 )
 ```
 
-###使用注意
+### 使用注意
 
 接入 JPBlock 扩展后，`block()` 接口参数定义必须加上 block 返回值，例如上述例子中，对于 `(void(^)(NSString *content, double num))` 这个 block：
 
