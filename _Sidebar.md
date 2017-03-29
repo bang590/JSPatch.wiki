@@ -1,4 +1,4 @@
-#### 基础 
+#### 基础
 [JSPatch 基础用法](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95)  
 [使用 JSPatch 开发功能模块](https://github.com/bang590/JSPatch/wiki/使用-JSPatch-开发功能模块)  
 [常见问题](https://github.com/bang590/JSPatch/wiki/JSPatch-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)  
