@@ -1,4 +1,4 @@
-##0. 索引
+## 0. 索引
 
 > [1.require](#1-require)  
 > [2.调用OC方法](#2-%E8%B0%83%E7%94%A8oc%E6%96%B9%E6%B3%95)  
@@ -39,7 +39,7 @@
 > [12.加载动态库](#12-加载动态库)  
 > [13.调试](#13-调试)
  
-##1. require
+## 1. require
 在使用Objective-C类之前需要调用 `require('className’)` :
 
 ```js
@@ -61,22 +61,22 @@ var red = UIColor.redColor()
 require('UIView').alloc().init()
 ```
 
-##2. 调用OC方法
+## 2. 调用OC方法
 
-###调用类方法
+### 调用类方法
 
 ```js
 var redColor = UIColor.redColor();
 ```
 
-###调用实例方法
+### 调用实例方法
 
 ```js
 var view = UIView.alloc().init();
 view.setNeedsLayout();
 ```
 
-###参数传递
+### 参数传递
 跟在OC一样传递参数:
 
 ```
@@ -93,7 +93,7 @@ view.setBackgroundColor(redColor);
 var bgColor = view.backgroundColor();
 ```
 
-###方法名转换
+### 方法名转换
 
 多参数方法名使用 `_` 分隔：
 
@@ -110,7 +110,7 @@ JPObject.__privateMethod()
 
 ## 3. defineClass
 
-###API
+### API
 
 `defineClass(classDeclaration, [properties,] instanceMethods, classMethods)`
 
@@ -283,7 +283,7 @@ defineClass("JPTableViewController", ['data', 'totalCount'], {
 })
 ```
 
-###私有成员变量
+### 私有成员变量
 
 使用 `valueForKey()` 和 `setValue_forKey()` 获取/修改私有成员变量:
 
@@ -368,7 +368,7 @@ defineClass("JPViewController: UIViewController <UIAlertViewDelegate>", {
 })
 ```
 
-##4. 特殊类型
+## 4. 特殊类型
 
 ### Struct
 
@@ -397,7 +397,7 @@ var range = {location: 0, length: 1}
 其他 Struct 类型的支持请参照 [添加 struct 类型支持](https://github.com/bang590/JSPatch/wiki/%E6%B7%BB%E5%8A%A0-struct-%E7%B1%BB%E5%9E%8B%E6%94%AF%E6%8C%81)
 
 
-###Selector
+### Selector
 在JS使用字符串代表 Selector:
 
 ```objc
@@ -410,7 +410,7 @@ var range = {location: 0, length: 1}
 self.performSelector_withObject("viewWillAppear:", 1)
 ```
 
-###nil
+### nil
 JS 上的 `null` 和 `undefined` 都代表 OC 的 `nil`，如果要表示 `NSNull`, 用 `nsnull` 代替，如果要表示 `NULL`, 也用 `null` 代替:
 ```objc
 //Obj-C
@@ -435,7 +435,7 @@ if (!rawData){}
 在JSPatch.js源码里_formatOCToJS方法对undefined,null,isNil转换成了false。
 ```
 
-##5. NSArray / NSString / NSDictionary
+## 5. NSArray / NSString / NSDictionary
 
 NSArray / NSString / NSDictionary 不会自动转成对应的JS类型，像普通 NSObject 一样使用它们:
 
@@ -478,9 +478,9 @@ dict = dict.toJS()
 console.log(dict['name'])    //output: JSPatch
 ```
 
-##6. Block
+## 6. Block
 
-###block 传递
+### block 传递
 
 当要把 JS 函数作为 block 参数给 OC时，需要先使用 `block(paramTypes, function)` 接口包装:
 
@@ -553,7 +553,7 @@ defineClass('JPTestObject', {
 
 总结：JS 没有 block 类型的变量，OC 的 block 对象传到 JS 会变成 JS function，所有要从 JS 传 block 给 OC 都需要用 `block()` 接口包装。
 
-###block 里使用 self 变量
+### block 里使用 self 变量
 
 在 block 里无法使用 `self` 变量，需要在进入 block 之前使用临时变量保存它:
 
@@ -569,7 +569,7 @@ defineClass("JPViewController", {
 }
 ```
 
-###限制
+### 限制
 如果不接入 [JPBlock 扩展](https://github.com/bang590/JSPatch/wiki/JPBlock-%E6%89%A9%E5%B1%95%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)，从 JS 传 block 到 OC，有两个限制：
 
 A. block 参数个数最多支持6个。（若需要支持更多，可以修改源码）  
@@ -597,7 +597,7 @@ defineClass('JPTestObject', {
 
 接入 [JPBlock 扩展](https://github.com/bang590/JSPatch/wiki/JPBlock-%E6%89%A9%E5%B1%95%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3) 可去除以上限制。
 
-##7. __weak / __strong
+## 7. __weak / __strong
 
 可以在 JS 通过 `__weak()` 声明一个 weak 变量，主要用于避免循环引用。
 
@@ -627,7 +627,7 @@ self.setCompleteBlock(block(function(){
     strongSelf.blabla();
 }))
 ```
-##8. GCD
+## 8. GCD
 
 使用 `dispatch_after()` `dispatch_async_main()` `dispatch_sync_main()` `dispatch_async_global_queue()` 接口调用GCD方法:
 
@@ -658,7 +658,7 @@ dispatch_async_global_queue(function(){
 })
 ```
 
-##9. 传递 `id*` 参数
+## 9. 传递 `id*` 参数
 
 如果你需要传递 `id*` 参数，像 `NSURLConnection` 里的这个接口里的 `NSError **`:
 ```objc
@@ -710,8 +710,8 @@ defineClass('JPClassName', {
 );
 ```
 
-##10. 常量、枚举、宏、全局变量
-###常量/枚举
+## 10. 常量、枚举、宏、全局变量
+### 常量/枚举
 Objective-C 里的常量/枚举不能直接在 JS 上使用，可以直接在 JS 上用具体值代替：
 
 ```objc
@@ -750,9 +750,9 @@ NSAttributedString.alloc().initWithString_attributes("无效啊", {'NSColor': UI
 ```
 
 
-###宏
+### 宏
 
-####获取宏值
+#### 获取宏值
 Objective-C 里的宏同样不能直接在 JS 上使用。若定义的宏是一个值，可以在 JS 定义同样的全局变量代替，若定义的宏是程序，可以在JS展开宏：
 
 ```objc
@@ -784,7 +784,7 @@ require('JPEngine').addExtensions(['JPMacroSupport'])
 var floatMin = CGFLOAT_MIN();
 ```
 
-####修改宏值
+#### 修改宏值
 
 JSPatch 不支持修改宏的值，若要修改，需要替换所有使用到这个宏的方法。例如：
 
@@ -811,7 +811,7 @@ defineClass('JPMethodDemo', {
 ```
 
 
-###全局变量
+### 全局变量
 在类里定义的 `static` 全局变量无法在 JS 上获取到，若要在 JS 拿到这个变量，需要在 OC 有类方法或实例方法把它返回：
 
 ```objc
@@ -827,7 +827,7 @@ static NSString *name;
 var name = JPTestObject.name() //拿到全局变量值
 ```
 
-##11. Swift
+## 11. Swift
 
 使用 `defineClass()` 覆盖 Swift 类时，类名应为 `项目名.原类名`，例如项目 demo 里用 Swift 定义了 ViewController 类，在 JS 覆盖这个类方法时要这样写：
 
@@ -850,7 +850,7 @@ require('demo.ViewController')
 
 详见[这篇文章](https://mp.weixin.qq.com/s?__biz=MzA3ODg4MDk0Ng==&mid=403153173&idx=1&sn=c631f95b28a0eb4b842a9494e43a30e5&scene=1&srcid=0411nXUTkQ6iwljBxNeAy5jg&key=b28b03434249256b60dcb9aea88dce40e7a1ee0e66963b948073d936b9786aa8046c2a3ba77f72f6cd452d879551fca7&ascene=0&uin=MTIwODIw&devicetype=iMac+MacBookPro12%2C1+OSX+OSX+10.10.5+build(14F1713)&version=11020201&pass_ticket=pKQWNzQ2V2dg3tSKmDrWNBPOSe7PPshsFTP6OHAGVys%3D)
 
-##12. 加载动态库
+## 12. 加载动态库
 
 对于 iOS 内置的动态库，若原 APP 里没有加载，可以通过以下方式动态加载，以加载 `SafariServices.framework` 为例：
 ```
@@ -859,7 +859,7 @@ bundle.load();
 ```
 加载后就可以使用 `SafariServices.framework` 了。
 
-##13. 调试
+## 13. 调试
 
 可以使用 `console.log()` 打印一个对象，作用相当于 `NSLog()`，会直接在 XCode 控制台打出。
 
