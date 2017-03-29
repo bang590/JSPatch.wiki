@@ -1,14 +1,14 @@
 JPMemory 提供了内存操作相关的系列函数，使 JS 脚本可以进行内存/指针操作。
 
-##扩展加载
+## 扩展加载
 
 1. 把 `JPMemory.h` / `JPMemory.m` 加入项目
 2. JS 脚本使用前调用 `require('JPEngine').addExtensions(['JPMemory'])`
 
 
-##接口文档
+## 接口文档
 
-####`memset()` / `memmove()` / `memcpy()` / `malloc()` / `free()`
+#### `memset()` / `memmove()` / `memcpy()` / `malloc()` / `free()`
 
 >与 C 同名函数作用/参数/用法相同：
 
@@ -19,7 +19,7 @@ memset(o, 1, 1024)
 free(o)
 ```
 
-####`pval(pointer)`
+#### `pval(pointer)`
 
 >获取指针对应的 NSObject 对象
 
@@ -44,7 +44,7 @@ defineClass('JPTestObject', {
 ```
 
 
-####`pvalBool(pointer)` 
+#### `pvalBool(pointer)` 
 >获取 BOOL 指针的值
 
 >```objc
@@ -70,7 +70,7 @@ defineClass('JPTestObject', {
 
 >若需要用到取其他类型的指针值，例如 int float double 等，可以自行在 JPMemory 上参照 `pvalBool()` 加上相关函数。
 
-####`getPointer(obj)`
+#### `getPointer(obj)`
 
 >获取指针地址，相当于 `&` 符号
 
@@ -90,7 +90,7 @@ var pool = malloc(1024)
 var poolPointer = getPointer(pool)
 ```
 
-####`sizeof(typename)`
+#### `sizeof(typename)`
 > 获取类型大小
 
 > ```js
