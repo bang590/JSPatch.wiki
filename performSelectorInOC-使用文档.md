@@ -1,10 +1,10 @@
-##问题
+## 问题
 
 JavaScript 语言是单线程的，在 OC 使用 JavaScriptCore 引擎执行 JS 代码时，会对 JS 代码块加锁，保证同个 JSContext 下的 JS 代码都是顺序执行。所以使用 JSPatch 替换的方法都会在这个锁里执行，无法并行执行，这导致如果主线程和子线程同时运行了 JSPatch 替换的方法，子线程就会卡住主线程。
 
 对此可以使用 `.performSelectorInOC(selector, arguments, callback)` 方法，在 JS 使用这个接口调用 OC 方法时，可以脱离 JavaScriptCore 的锁，在释放了 JavaScriptCore 锁后才在 OC 执行这个方法，这样这个方法就可以与其他线程的 JS 方法并行执行。
 
-##API
+## API
 `obj.performSelectorInOC(selector, arguments, callback)`  
 @param `selector`: 调用的方法 selector 字符串  
 @param `arguments`: 方法参数，数组  
@@ -12,7 +12,7 @@ JavaScript 语言是单线程的，在 OC 使用 JavaScriptCore 引擎执行 JS 
 
 `obj` 是执行主体，NSObject 对象。
 
-##范例
+## 范例
 
 ```js
 defineClass('JPClassA', {
@@ -69,7 +69,7 @@ methodB: function() {
 ```
 
 
-##死锁例子
+## 死锁例子
 
 此接口除了用于解决主线程卡顿问题，还可以用于解决因 JavaScriptCore 锁导致的死锁问题。下面举个死锁的例子：
 
@@ -133,7 +133,7 @@ defineClass('ClassA', {
 
 ![](images/deadlock2.png)
 
-##UIWebView例子
+## UIWebView例子
 
 JSPatch 和 UIWebView 都使用了 JavaScriptCore，在 JSPatch 里第一次初始化 UIWebView (在原生 OC 代码没有初始化过 UIWebView)，就会出现 JavaScriptCore 冲突的问题，导致意想不到的结果。遇到这个问题同样可以用 `.performSelectorInOC` 接口解决：
 
@@ -150,7 +150,7 @@ defineClass("JPViewController", {
 }
 ```
 
-##注意点
+## 注意点
 
 1. 只能在 defineClass() 的方法里使用。
 2. 调用时必须 return，否则无法调用到。
