@@ -1,10 +1,10 @@
-##问题
+## 问题
 
 JSPatch 为一个类新增原本 OC 不存在的方法时，所有的参数类型都会定义为 `id` 类型，因为这种在 JS 里新增的方法一般不会在 OC 上调用，而是在 JS 上用，JS 可以认为一切变量都是对象，没有类型之分，所以全部定义为 `id` 类型。
 
 但有种场景，需要让新增的方法参数类型不是 `id`，那就是，在 OC 里 `.h` 文件定义了一个方法，这个方法里的参数和返回值不都是 `id` 类型，但是在 `.m` 文件中由于疏忽没有实现这个方法，导致其他地方调用这个方法时找不到这个方法造成 crash，要用 JSPatch 修复这样的 bug，就需要 JSPatch 可以动态添加指定参数类型的方法。对此可以用 `defineProtocol()` 接口定义参数类型，再在 `defineClass()` 中实现，就可以动态添加指定参数类型的方法了。
 
-##API
+## API
 
 `defineProtocol(protocolDeclaration, instanceMethods , classMethods)`
 
@@ -18,7 +18,7 @@ JSPatch 为一个类新增原本 OC 不存在的方法时，所有的参数类�
 2. 在defineProtocol中`instanceMethods`参数输入协议内实例方法的字典，以方法名为Key，Value也是一个字典，是实例方法的信息
 3. 在defineProtocol中`classMethods`参数输入协议内类方法的字典，以方法名为Key，Value也是一个字典，是类方法的信息
 
-##示例
+## 示例
 
 例如在 JPTestObject 对象中，`.h`头文件定义了这样一个接口：
 ```
@@ -58,7 +58,7 @@ defineClass('JPTestObject : NSObject <JPDemoProtocol>', {
 
 更多使用 Case 参见 demo 工程里的 `newProtocolTest.js`
 
-##更多参数类型
+## 更多参数类型
 
 1.`paramsType` 和 `returnType` 中可以直接使用的参数类型位包括`id`, `BOOL`, `int`, `void`, `char`, `short`, `unsigned short`, `unsigned int`, `long`, `unsigned long`, `long long`, `float`, `double`, `CGFloat`, `CGSize`, `CGRect`, `CGPoint`, `CGSize`, `CGVector`, `UIEdgeInset`, `NSInteger`, `SEL`, `block`。
 
