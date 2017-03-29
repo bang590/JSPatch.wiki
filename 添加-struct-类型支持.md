@@ -8,7 +8,7 @@ require('JPEngine').defineStruct({
 })
 ```
 
-##API
+## API
 `JPEngine` 的 `+defineStruct:` 接口，可以让 JS 支持新的 struct 类型：
 ```objc
 @interface JPEngine : NSObject
@@ -24,7 +24,7 @@ require('JPEngine').defineStruct({
 @end
 ```
 
-###types
+### types
 
 types 字段表示 struct 各字段的类型，每种类型都由一个字母代替，字母含义如下：
 ```
@@ -59,12 +59,12 @@ struct JPDemoStruct {
 
 `JPDemoStruct` 对应的 type 就是 `@"FldB"`。
 
-###keys
+### keys
 
 keys 数组表示 struct 各个字段在 JS 中使用的名字，其顺序必须与 struct 字段顺序一致，拿上述 `JPDemoStruct` 举例，它对应的 keys 数组应该是：`@[@"a", @"b", @"c", @"d"]`.
 
 
-##完整例子
+## 完整例子
 
 OC 里有 `JPDemoStruct` 这个 struct 类型：
 
@@ -103,7 +103,7 @@ var s = require('JPObject').returnStruct();
 ```
 
 
-##动态定义
+## 动态定义
 
 我们也可以在 JS 里动态定义 struct 类型：
 
