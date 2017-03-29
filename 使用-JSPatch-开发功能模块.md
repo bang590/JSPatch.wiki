@@ -2,7 +2,7 @@ JSPatch 可以用于开发功能模块，把一部分业务完全用 JS 开发�
 
 使用 JSPatch 开发功能模块有一些新接口建议使用：
 
-##autoConvertOCType()
+## autoConvertOCType()
 
 JSPatch 对 `NSDictionary` / `NSArray` / `NSString` / `NSDate` 这几个类型从 OC 传递到 JS 时不会自动转为 JS 对应的 `Object` / `Array` / `String` / `Date` 类型，而是当成一个普通的 OC 对象，于是在 JS 端这些类型就存在两种对象，一种 OC 对象一种 JS 原生对象，详见[这里](https://github.com/bang590/JSPatch/wiki/JSPatch-常见问题#字符串 / 数组 / 字典 操作问题)。
 
@@ -49,7 +49,7 @@ console.log(ocInfo.objectForKey('k'))    //OK
 autoConvertOCType(1);
 ```
 
-##defineJSClass()
+## defineJSClass()
 
 开发功能时会创建很多类，有些是需要继承自 OC 类的，例如 VC 层需要继承 UIView 和 UIViewController，有些是不需要继承 OC 类的，例如 M 层用于数据操作的类。在 JS 创建这些类实际上不需要跟 OC 发生关系，建议使用 `defineJSClass()` 定义这些类，性能上会有很大提升。
 
@@ -98,7 +98,7 @@ dataSource.readDataAtIndex(1)
 2. property 不用 getter/setter，直接存取。
 
 
-##include() / resourcePath()
+## include() / resourcePath()
 
 可以用 `include()` 接口引入其他 js 文件，路径为执行的主程序所在目录的相对路径，例如：
 
@@ -134,10 +134,10 @@ var path = resourcePath('img/demo.png');
 var image = require('UIImage').imageWithContentsOfFile(path);
 ```
 
-##其他
+## 其他
 
 `defineClass()` 创建的方法如果确定不会在 OC 调用到 (不是 protocol / target action 方法)，也不会被使用者调用，完全是私有方法，建议以下划线 `_` 开头命名，这样可以减少不必要的 OC 方法注册。
 
-##Demo
+## Demo
 
 其他写法可以参考 [Dribbble Demo](https://github.com/bang590/JSPatch/tree/master/Demo/DribbbleDemo)。
