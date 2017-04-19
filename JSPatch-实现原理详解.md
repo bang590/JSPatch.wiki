@@ -45,8 +45,8 @@ JSPatch 是一个 iOS 动态更新框架，只需在项目中引入极小的引�
 ```
 
 
-基础原理
-===
+### 基础原理
+
 JSPatch 能做到通过 JS 调用和改写 OC 方法最根本的原因是 Objective-C 是动态语言，OC 上所有方法的调用/类的生成都通过 Objective-C Runtime 在运行时进行，我们可以通过类名/方法名反射得到相应的类和方法：
 
 ```objc
@@ -71,8 +71,8 @@ class_addMethod(cls, selector, implement, typedesc);
 
 对于 Objective-C 对象模型和动态消息发送的原理已有很多文章阐述得很详细，这里就不详细阐述了。理论上你可以在运行时通过类名/方法名调用到任何 OC 方法，替换任何类的实现以及新增任意类。所以 JSPatch 的基本原理就是：JS 传递字符串给 OC，OC 通过 Runtime 接口调用和替换 OC 方法。这是最基础的原理，实际实现过程还有很多怪要打，接下来看看具体是怎样实现的。
 
-方法调用
----
+### 方法调用
+
 ```js
 require('UIView')
 var view = UIView.alloc().init()
@@ -82,8 +82,8 @@ view.setAlpha(0.5)
 
 引入 JSPatch 后，可以通过以上 JS 代码创建了一个 UIView 实例，并设置背景颜色和透明度，涵盖了 require 引入类，JS 调用接口，消息传递，对象持有和转换，参数转换这五个方面，接下来逐一看看具体实现。
 
-1.require
----
+### 1.require
+
 调用 `require('UIView')` 后，就可以直接使用 `UIView` 这个变量去调用相应的类方法了，require 做的事很简单，就是在JS全局作用域上创建一个同名变量，变量指向一个对象，对象属性 `__clsName` 保存类名，同时表明这个对象是一个 OC Class。
 
 ```js
@@ -105,11 +105,11 @@ var _require = function(clsName) {
 }
 ```
 
-2.JS接口
----
+### 2.JS接口
+
 接下来看看 `UIView.alloc()` 是怎样调用的。
 
-####i.封装 JS 对象
+#### i.封装 JS 对象
 
 对于这个调用的实现，一开始我的想法是，根据JS特性，若要让 `UIView.alloc()` 这句调用不出错，唯一的方法就是给 `UIView` 这个对象添加 `alloc` 方法，不然是不可能调用成功的，JS 对于调用没定义的属性/变量，只会马上抛出异常，而不像 OC/Lua/ruby 那样会有转发机制。所以做了一个复杂的事，就是在require生成类对象时，把类名传入OC，OC 通过runtime方法找出这个类所有的方法返回给 JS，JS 类对象为每个方法名都生成一个函数，函数内容就是拿着方法名去 OC 调用相应方法。生成的 `UIView` 对象大致是这样的：
 
@@ -125,7 +125,7 @@ var _require = function(clsName) {
 
 实际上不仅要遍历当前类的所有方法，还要循环找父类的方法直到顶层，整个继承链上的所有方法都要加到JS对象上，一个类就有几百个方法，这样把方法全部加到 JS 对象上，碰到了挺严重的问题，引入几个类就内存暴涨，无法使用。后来为了优化内存问题还在 JS 搞了继承关系，不把继承链上所有方法都添加到一个JS对象，避免像基类 NSObject 的几百个方法反复添加在每个 JS 对象上，每个方法只存在一份，JS 对象复制了 OC 对象的继承关系，找方法时沿着继承链往上找，结果内存消耗是小了一些，但还是大到难以接受。
 
-####ii.`__c()`元函数
+#### ii.`__c()`元函数
 
 当时继续苦苦寻找解决方案，若按 JS 语法，这是唯一的方法，但若不按 JS 语法呢？突然脑洞开了下，CoffieScript/JSX 都可以用 JS 实现一个解释器实现自己的语法，我也可以通过类似的方式做到，再进一步想到其实我想要的效果很简单，就是调用一个不存在方法时，能转发到一个指定函数去执行，就能解决一切问题了，这其实可以用简单的字符串替换，把 JS 脚本里的方法调用都替换掉。最后的解决方案是，在 OC 执行 JS 脚本前，通过正则把所有方法调用都改成调用 `__c()` 函数，再执行这个 JS 脚本，做到了类似 OC/Lua/Ruby 等的消息转发机制：
 
@@ -152,7 +152,7 @@ Object.defineProperty(Object.prototype, '__c', {value: function(methodName) {
 
 这样做不用去 OC 遍历对象方法，不用在 JS 对象保存这些方法，内存消耗直降 99%，这一步是做这个项目最爽的时候，用一个非常简单的方法解决了严重的问题，替换之前又复杂效果又差的实现。
 
-###3.消息传递
+### 3.消息传递
 
 解决了 JS 接口问题，接下来看看 JS 和 OC 是怎样互传消息的。这里用到了 JavaScriptCore 的接口，OC 端在启动 JSPatch 引擎时会创建一个 `JSContext` 实例，`JSContext` 是 JS 代码的执行环境，可以给 `JSContext` 添加方法，JS 就可以直接调用这个方法：
 
@@ -166,7 +166,7 @@ context[@"hello"] = ^(NSString *msg) {
 
 JS 通过调用 `JSContext` 定义的方法把数据传给 OC，OC 通过返回值传会给 JS。调用这种方法，它的参数/返回值 JavaScriptCore 都会自动转换，OC 里的 NSArray, NSDictionary, NSString, NSNumber, NSBlock 会分别转为JS端的数组/对象/字符串/数字/函数类型。上述 `_methodFunc` 方法就是这样把要调用的类名和方法名传递给 OC 的。
 
-###4.对象持有/转换
+### 4.对象持有/转换
 
 结合上述几点，可以知道 `UIView.alloc()` 这个类方法调用语句是怎样执行的：
 
@@ -196,7 +196,7 @@ static NSDictionary *_wrapObj(id obj) {
 这样就可以通过判断对象是否有 `__obj` 属性得知这个对象是否表示 OC 对象指针，在 `__c` 函数里若判断到调用者有 `__obj` 属性，取出这个属性，跟调用的实例方法一起传回给 OC，就完成了实例方法的调用。
 
 
-###5.类型转换
+### 5.类型转换
 
 JS 把要调用的类名/方法名/对象传给 OC 后，OC 调用类/对象相应的方法是通过 NSInvocation 实现，要能顺利调用到方法并取得返回值，要做两件事：
 
@@ -205,11 +205,11 @@ b.根据返回值类型取出返回值，包装为对象传回给 JS。
 
 例如开头例子的 `view.setAlpha(0.5)`， JS传递给OC的是一个 NSNumber，OC 需要通过要调用 OC 方法的 `NSMethodSignature` 得知这里参数要的是一个 float 类型值，于是把 NSNumber 转为 float 值再作为参数进行 OC 方法调用。这里主要处理了 int/float/bool 等数值类型，并对 CGRect/CGRange 等类型进行了特殊转换处理，剩下的就是实现细节了。
 
-##方法替换
+## 方法替换
 
 JSPatch 可以用 `defineClass` 接口任意替换一个类的方法，方法替换的实现过程也是颇为曲折，一开始是用 `va_list` 的方式获取参数，结果发现 arm64 下不可用，只能转而用另一种 hack 方式绕道实现。另外在给类新增方法、实现property、支持self/super关键字上也费了些功夫，下面逐个说明。
 
-###1.基础原理
+### 1.基础原理
 
 OC上，每个类都是这样一个结构体：
 ```objc
@@ -271,7 +271,7 @@ static void viewDidAppear (id slf, SEL sel, BOOL animated) {
 
 但我们要的是实现一个通用的IMP，任意方法任意参数都可以通过这个IMP中转，拿到方法的所有参数回调JS的实现。
 
-###2.va_list实现(32位)
+### 2.va_list实现(32位)
 
 最初我是用可变参数 `va_list` 实现：
 
@@ -311,7 +311,7 @@ static void commonIMP(id slf, ...)
 
 这样无论方法参数是什么，有多少个，都可以通过 `va_list`的一组方法一个个取出来，组成 NSArray 在调用 JS 方法时传回。很完美地解决了参数的问题，一直运行正常，直到我跑在 arm64 的机子上测试，一调用就 crash。查了资料，才发现 arm64 下 `va_list` 的结构改变了，导致无法上述这样取参数。详见[这篇文章](https://blog.nelhage.com/2010/10/amd64-and-va_arg)。
 
-###3.ForwardInvocation实现(64位)
+### 3.ForwardInvocation实现(64位)
 
 继续寻找解决方案，最后找到另一种非常 hack 的方法解决参数获取的问题，利用了 OC 消息转发机制。
 
@@ -333,16 +333,16 @@ static void commonIMP(id slf, ...)
 
 
 
-###4.新增方法
+### 4.新增方法
 
-####i.方案
+#### i.方案
 
 在 JSPatch 刚开源时，是不支持为一个类新增方法的，因为觉得能替换原生方法就够了，新的方法纯粹添加在 JS 对象上，只在 JS 端跑就行了。另外 OC 为类新增方法需要知道各个参数和返回值的类型，需要在 JS 定一种方式把这些类型传给 OC 才能完成新增方法，比较麻烦。后来挺多人比较关注这个问题，不能新增方法导致 action-target 模式无法用，我也开始想有没有更好的方法实现添加方法。后来的解决方案是所有类型都用 id 表示，因为反正新增的方法都是 JS 在用(Protocol定义的方法除外)，不如新增的方法返回值和参数全统一成 id 类型，这样就不用传类型了。
 
 现在 `defineClass` 定义的方法会经过 JS 包装，变成一个包含参数个数和方法实体的数组传给OC，OC会判断如果方法已存在，就执行替换的操作，若不存在，就调用 `class_addMethod()` 新增一个方法，通过传过来的参数个数和方法实体生成新的 Method，把 Method 的参数和返回值类型都设为id。这里 JS 调用新增方法走的流程还是 `forwardInvocation` 这一套。
 
 
-####ii.Protocol
+#### ii.Protocol
 
 对于新增的方法还有个问题，若某个类实现了某 protocol，protocol方法里有可选的方法，它的参数不全是 id 类型，例如 `UITableViewDataSource` 的一个方法：
 
@@ -367,7 +367,7 @@ defineClass("JPViewController: UIViewController <UIAlertViewDelegate>", {
 
 
 
-###5.Property实现
+### 5.Property实现
 
 若要在 JS 操作 OC 对象上已定义好的 property，只需要像调用普通 OC 方法一样，调用这个对象的 get/set 方法就行了：
 
@@ -400,7 +400,7 @@ JSPatch可以通过 `-getProp:`， `-setProp:forKey:` 这两个方法给对象�
 
 本来OC有 `class_addIvar()` 可以为类添加成员，但必须在类注册之前添加完，注册完成后无法添加，这意味着可以为在JS新增的类添加成员，但不能为OC上已存在的类添加，所以只能用上述方法模拟。
 
-###6.self关键字
+### 6.self关键字
 ```js
 defineClass("JPViewController: UIViewController", {
   viewDidLoad: function() {
@@ -412,7 +412,7 @@ defineClass("JPViewController: UIViewController", {
 
 JSPatch支持直接在defineClass里的实例方法里直接使用 self 关键字，跟OC一样 self 是指当前对象，这个 self 关键字是怎样实现的呢？实际上这个self是个全局变量，在 defineClass 里对实例方法进行了包装，在调用实例方法之前，会把全局变量 self 设为当前对象，调用完后设回空，就可以在执行实例方法的过程中使用 self 变量了。这是一个小小的trick。
 
-###7.super关键字
+### 7.super关键字
 ```js
 defineClass("JPViewController: UIViewController", {
   viewDidLoad: function() {
@@ -457,10 +457,10 @@ static id callSelector(NSString *className, NSString *selectorName, NSArray *arg
 
 
 
-##扩展
+## 扩展
 
 
-###1.Struct 支持
+### 1.Struct 支持
 
 struct 类型在 JS 与 OC 间传递需要做转换处理，一开始 JSPatch 只处理了原生的 NSRange / CGRect / CGSize / CGPoint 这四个，其他 struct 类型无法在 OC / JS 间传递。对于其他类型的 struct 支持，我是采用扩展的方式，让写扩展的人手动处理每个要支持的 struct 进行类型转换，这种做法没问题，但需要在 OC 代码写好这些扩展，无法动态添加，转换的实现也比较繁琐。于是转为另一种实现：
 
@@ -511,7 +511,7 @@ struct 从 JS 到 OC 的转换同理，只是反过来，先生成整个 struct 
 这种做法效果很好，JS 端要用一个新的 struct 类型，不需要 OC 事先定义好，可以直接动态添加新的 struct 类型支持，但这种方法依赖 struct 各个字段在内存空间上的严格排列，如果某些机器在底层实现上对 struct 的字段进行一些字节对齐之类的处理，这种方式没法用了，不过目前在 iOS 上还没碰到这样的问题。
 
 
-###2.C 函数支持
+### 2.C 函数支持
 
 C 函数没法通过反射去调用，所以只能通过手动转接的方式让 JS 调 C 方法，具体就是通过 JavaScriptCore 的方法在 JS 当前作用域上定义一个 C 函数同名方法，在这个方法实现里调用 C 函数，以支持 `memcpy()` 为例：
 
@@ -587,11 +587,11 @@ require('JPFunctions').memcpy_src_n(des, src, n);
 
 
 
-##细节
+## 细节
 
 整个 JSPatch 的基础原理上面大致阐述完了，接下来在看看一些实现上碰到的坑和的细节问题。
 
-###1.Special Struct
+### 1.Special Struct
 
 上文提到会把要覆盖的方法指向`_objc_msgForward`，进行转发操作，这里出现一个问题，如果替换方法的返回值是某些 struct，使用 `_objc_msgForward`（或者之前的 `@selector(__JPNONImplementSelector)`）会 crash。几经辗转，找到了解决方法：对于某些架构某些 struct，必须使用 `_objc_msgForward_stret` 代替 `_objc_msgForward`。为什么要用 `_objc_msgForward_stret` 呢，找到一篇说明  `objc_msgSend_stret` 和 `objc_msgSend` 区别的[文章](http://sealiesoftware.com/blog/archive/2008/10/30/objc_explain_objc_msgSend_stret.html)：说得比较清楚，原理是一样的，是C的一些底层机制的原因，简单复述一下：
 
@@ -624,9 +624,9 @@ if ([methodSignature.debugDescription rangeOfString:@"is special struct return? 
 
 在 `NSMethodSignature` 的 `debugDescription` 上打出了是否 special struct，只能通过这字符串判断。所以最终的处理是，在非 arm64 下，是 special struct 就走 `_objc_msgForward_stret`，否则走 `_objc_msgForward`。
 
-###2.内存问题
+### 2.内存问题
 
-####i.Double Release
+#### i.Double Release
 
 实现过程中碰到一些内存问题，首先是 Double Release 问题。从 `-forwardInvocation:` 里的 NSInvocation 对象取参数值时，若参数值是id类型，我们会这样取:
 
@@ -662,7 +662,7 @@ void *result;
 returnValue = (__bridge id)result;
 ```
 
-####ii.内存泄露
+#### ii.内存泄露
 
 Double Release 的问题解决了，又碰到内存泄露的坑。某天 github issue 上有人提对象生成后没有释放，几经排查，定位到还是这里 `NSInvocation getReturnValue` 的问题，当 `NSInvocation` 调用的是 `alloc` 时，返回的对象并不会释放，造成内存泄露，只有把返回对象的内存管理权移交出来，让外部对象帮它释放才行：
 
@@ -690,7 +690,7 @@ id obj2 = [SomeObj someMethod];
 而 ARC 并没有处理非显式调用时的情况，这里动态调用这些方法时，ARC 都不会自动插入 retain，这种情况下，alloc / new 等这类方法返回值的 retainCount 是会比其他方法返回值多1的，所以需要特殊处理这类方法。
 
 
-###3.‘_’的处理
+### 3.‘_’的处理
 
 JSPatch 用下划线’_’连接OC方法多个参数间的间隔：
 ```objc
@@ -728,7 +728,7 @@ setObject___forKey()
 
 实际上 `setObject___forKey()` 匹配到对应的 selector 是 `setObject:_forKey:`。虽然有这个坑，但因为很少见到这种奇葩的命名方式，感觉问题不大，使用$也会导致替换不了 OC 方法名包含 `$` 字符的，最终为了代码颜值，使用了双下划线 `__` 表示。
 
-###4.JPBoxing
+### 4.JPBoxing
 
 在使用 JSPatch 过程中发现JS无法调用 `NSMutableArray` / `NSMutableDictionary` / `NSMutableString` 的方法去修改这些对象的数据，因为这三者都在从 OC 返回到 JS 时 JavaScriptCore 把它们转成了 JS 的 `Array` / `Object` / `String`，在返回的时候就脱离了跟原对象的联系，这个转换在 JavaScriptCore 里是强制进行的，无法选择。
 
@@ -753,9 +753,9 @@ setObject___forKey()
 
 对于参数和返回值是C指针和 Class 类型的支持同样是用 JPBoxing 封装的方式，把指针和 Class 作为成员保存在 JPBoxing 对象上返回给 JS，传回 OC 时再解出来拿到原来的指针和 Class，这样 JSPatch 就支持所有数据类型 OC<->JS 的互传了。
 
-###5.nil的处理
+### 5.nil的处理
 
-####i.区分NSNull/nil
+#### i.区分NSNull/nil
 
 对于"空"的表示，JS 有 `null` / `undefined`，OC 有 `nil` / `NSNull`，JavaScriptCore 对这些参数传递处理是这样的：
 
@@ -786,7 +786,7 @@ require("JPObject").testNil(require("NSNull").null())     //output: nil
 
 这个只需注意下用 `nsnull` 代替就行，从 OC 返回的 `NSNull` 再回传回去还是可以识别到 `NSNull`。
 
-####ii.链式调用
+#### ii.链式调用
 
 第二个问题，`nil` 在 JS 里用 `null` / `undefined` 表示，造成的后果是无法用 `nil` 调用方法，也就无法保证链式调用的安全：
 
@@ -836,6 +836,6 @@ false.c() //output false
 
 有人做出了解释 [#351](https://github.com/bang590/JSPatch/issues/351)
 
-##总结
+## 总结
 
 JSPatch 的原理以及一些实现细节就阐述到这里，希望这篇文章对大家了解和使用 JSPatch 有帮助。
