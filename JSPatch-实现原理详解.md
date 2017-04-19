@@ -2,8 +2,8 @@ JSPatch 是一个 iOS 动态更新框架，只需在项目中引入极小的引�
 
 之前在博客上写过两篇 JSPatch 原理解析文章([1](http://blog.cnbang.net/tech/2808/) [2](http://blog.cnbang.net/tech/2855/))，但随着 JSPatch 的改进，有些内容已经跟最新代码对不上，这里重新整理成一篇完整的文章，对原来的两篇做整合和修改，详细阐述 JSPatch 的实现原理和一些细节，以帮助使用者更好地了解和使用 JSPatch。
 
-大纲
-==
+##大纲
+
 ```
 基础原理
 
@@ -82,8 +82,8 @@ view.setAlpha(0.5)
 
 引入 JSPatch 后，可以通过以上 JS 代码创建了一个 UIView 实例，并设置背景颜色和透明度，涵盖了 require 引入类，JS 调用接口，消息传递，对象持有和转换，参数转换这五个方面，接下来逐一看看具体实现。
 
-###1.require
-
+1.require
+---
 调用 `require('UIView')` 后，就可以直接使用 `UIView` 这个变量去调用相应的类方法了，require 做的事很简单，就是在JS全局作用域上创建一个同名变量，变量指向一个对象，对象属性 `__clsName` 保存类名，同时表明这个对象是一个 OC Class。
 
 ```js
@@ -105,8 +105,8 @@ var _require = function(clsName) {
 }
 ```
 
-###2.JS接口
-
+2.JS接口
+---
 接下来看看 `UIView.alloc()` 是怎样调用的。
 
 ####i.封装 JS 对象
