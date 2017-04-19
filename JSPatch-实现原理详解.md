@@ -45,8 +45,8 @@ JSPatch 是一个 iOS 动态更新框架，只需在项目中引入极小的引�
 ```
 
 
-##基础原理
-
+基础原理
+===
 JSPatch 能做到通过 JS 调用和改写 OC 方法最根本的原因是 Objective-C 是动态语言，OC 上所有方法的调用/类的生成都通过 Objective-C Runtime 在运行时进行，我们可以通过类名/方法名反射得到相应的类和方法：
 
 ```objc
@@ -71,7 +71,8 @@ class_addMethod(cls, selector, implement, typedesc);
 
 对于 Objective-C 对象模型和动态消息发送的原理已有很多文章阐述得很详细，这里就不详细阐述了。理论上你可以在运行时通过类名/方法名调用到任何 OC 方法，替换任何类的实现以及新增任意类。所以 JSPatch 的基本原理就是：JS 传递字符串给 OC，OC 通过 Runtime 接口调用和替换 OC 方法。这是最基础的原理，实际实现过程还有很多怪要打，接下来看看具体是怎样实现的。
 
-##方法调用
+方法调用
+---
 ```js
 require('UIView')
 var view = UIView.alloc().init()
