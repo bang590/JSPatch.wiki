@@ -122,7 +122,7 @@ NSString.stringWithFormat("name:%@, age:%@", "alex", 12);
 var ret = "name:" + "alex" + " age:(" + 12 + ")";
 ```
 
-##NSNumber 相关问题
+## NSNumber 相关问题
 
 NSNumber 与上述四个类型**不一样**，所有数值类型以及 NSNumber 对象到 JS 后都会变成数值，不能再调用这个数值的任何方法：
 
