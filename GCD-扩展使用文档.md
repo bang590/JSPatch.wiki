@@ -52,6 +52,6 @@ dispatch_group_async(group, queue, function(){
     console.log("group async 2");
 });
 dispatch_group_notify(group, queue, function(){
-    console.log(@"dispatch_group_notify");
+    console.log("dispatch_group_notify");
 });
 ```
