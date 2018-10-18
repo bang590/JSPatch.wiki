@@ -65,8 +65,8 @@ class_replaceMethod(class, selector, newViewDidLoad, @"");
 还可以新注册一个类，为类添加方法：
 ```objc
 Class cls = objc_allocateClassPair(superCls, "JPObject", 0);
-objc_registerClassPair(cls);
 class_addMethod(cls, selector, implement, typedesc);
+objc_registerClassPair(cls);
 ```
 
 对于 Objective-C 对象模型和动态消息发送的原理已有很多文章阐述得很详细，这里就不详细阐述了。理论上你可以在运行时通过类名/方法名调用到任何 OC 方法，替换任何类的实现以及新增任意类。所以 JSPatch 的基本原理就是：JS 传递字符串给 OC，OC 通过 Runtime 接口调用和替换 OC 方法。这是最基础的原理，实际实现过程还有很多怪要打，接下来看看具体是怎样实现的。
