@@ -54,16 +54,6 @@
 Email: bang590@gmail.com  
 QQ群: 207283178 （群规则：提问前请先看wiki，禁止发表情图，上班时间不闲聊）[wiki上能满足的你的大部分问题]
 
-### 支持 JSPatch
-
-JSPatch 是个人项目，采用 MIT 许可的开源项目，使用完全免费。如果觉得好用，可以 [{打赏}](https://github.com/bang590/JSPatch/wiki/%E6%94%AF%E6%8C%81-JSPatch) 表示谢意。
-
-### 微信公众号
-
-公众号(JSPatchDev)会持续发布 JSPatch 最新动态以及原理解析/实战应用等文章，欢迎订阅:
-
-![](./wiki/images/qr.jpg)
-
    
 ## English
 
